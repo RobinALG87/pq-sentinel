@@ -1,0 +1,10 @@
+include LICENSE NOTICE README.md SECURITY.md CHANGELOG.md SPEC.md SPEC_V2.md Dockerfile .dockerignore
+recursive-include tests *.py
+recursive-include vectors *.py *.json
+recursive-include formal *.spthy *.md *.log
+prune .pytest_cache
+prune .ruff_cache
+prune .mypy_cache
+prune .benchmarks
+prune .hypothesis
+global-exclude __pycache__ *.py[cod] *.sqlite* *.db *.pqk *.pqev1 *.pqev2 *.pem *.key *.pqtmp *.pqktmp

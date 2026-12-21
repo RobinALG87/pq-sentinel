@@ -1,0 +1,221 @@
+/*
+ * Baseline negative control (pre-hardening). Not re-run for this release; its earlier
+ * result is not part of the release log set (formal/PROOF_REPORT.md section 3.6).
+ *
+ * NC4 (Anti-Replay msg_id Uniqueness Negative Control on PQEV2):
+ *   Mutates pqenv_v2.spthy by REMOVING the anti-replay msg_id uniqueness check
+ *   (CheckMsgNotAdmitted / Enforce_Unique_MsgId) from Recipient_Admit_Accept.
+ *   Expected result: L4_unique_msg_id_admission MUST BE FALSIFIED
+ *   (adversary replays an honest envelope or cross-rotation reissue, causing
+ *   Recipient_Admit_Accept to commit the same msg_id twice at distinct timepoints #i != #j).
+ */
+
+theory nc4_no_replay_guard
+begin
+
+builtins: symmetric-encryption, hashing
+
+functions:
+  kem_pk/1,
+  kem_enc_ct/2,
+  kem_enc_ss/2,
+  kem_dec/2,
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/3,
+  verify_cl/4,
+  kdf/10,
+  true/0
+
+equations:
+  kem_dec(kem_enc_ct(kem_pk(sk), r), sk) = kem_enc_ss(kem_pk(sk), r),
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, ctx, sk), m, ctx, sig_pk(sk)) = true
+
+rule Register_Sender_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ SenderKeyGen($S, $Suite, ~sk_pq, ~sk_cl) ]->
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl)
+  , !SenderPubKey($S, $Suite, sig_pk(~sk_pq), sig_pk(~sk_cl))
+  , Out(<$S, $Suite, sig_pk(~sk_pq), sig_pk(~sk_cl)>) ]
+
+rule Register_Recipient_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ RecipientKeyGen($R, $Suite, ~sk_pq, ~sk_cl) ]->
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl)
+  , !RecipientPubKey($R, $Suite, kem_pk(~sk_pq), kem_pk(~sk_cl))
+  , Out(<$R, $Suite, kem_pk(~sk_pq), kem_pk(~sk_cl)>) ]
+
+rule Register_Admin_Key:
+  [ Fr(~ask_pq), Fr(~ask_cl) ]
+  --[ AdminKeyGen($Admin, ~ask_pq, ~ask_cl) ]->
+  [ !AdminSignKey($Admin, ~ask_pq, ~ask_cl)
+  , !AdminPubKey($Admin, sig_pk(~ask_pq), sig_pk(~ask_cl))
+  , Out(<$Admin, sig_pk(~ask_pq), sig_pk(~ask_cl)>) ]
+
+rule Admin_Sign_Policy_Bundle:
+  let
+    bundle = <'PQENV_POL_V2', $R, ep_prev, ~ep_new, $ActionTag, target>
+    sig_pq = sign_pq(bundle, 'pqenv_v2_pol_pq', ~ask_pq)
+    sig_cl = sign_cl(h(bundle), 'pqenv_v2_pol_cl', ~ask_cl)
+  in
+  [ !AdminSignKey($Admin, ~ask_pq, ~ask_cl)
+  , In(ep_prev)
+  , In(target)
+  , Fr(~ep_new) ]
+  --[ OnlyOnce(<'admin_epoch', $Admin, $R, ep_prev>)
+    , AdminSignPolicy($Admin, $R, ep_prev, ~ep_new, $ActionTag, target) ]->
+  [ Out(<bundle, sig_pq, sig_cl>) ]
+
+rule Recipient_Verify_Policy_Bundle:
+  let
+    bundle = <'PQENV_POL_V2', $R, ep_prev, ep_new, $ActionTag, target>
+  in
+  [ !AdminPubKey($Admin, apk_pq, apk_cl)
+  , In(<bundle, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, bundle, 'pqenv_v2_pol_pq', apk_pq), true)
+    , Eq(verify_cl(sig_cl, h(bundle), 'pqenv_v2_pol_cl', apk_cl), true)
+    , VerifiedAdminPolicy($Admin, $R, ep_prev, ep_new, $ActionTag, target) ]->
+  [ VerifiedPolicy($Admin, $R, ep_prev, ep_new, $ActionTag, target) ]
+
+rule Recipient_Apply_Policy_RetireSuite:
+  [ VerifiedPolicy($Admin, $R, ep_prev, ep_new, 'retire_suite', $Suite) ]
+  --[ OnlyOnce(<'recip_epoch_advance', $R, ep_prev>)
+    , CheckEpochMonotonic($R, ep_prev, ep_new)
+    , PolicyApplied($Admin, $R, ep_prev, ep_new)
+    , RetireSuite($R, $Suite, ep_new) ]->
+  [ ]
+
+rule Recipient_Apply_Policy_RevokeKey:
+  [ VerifiedPolicy($Admin, $R, ep_prev, ep_new, 'revoke_key', key_id) ]
+  --[ OnlyOnce(<'recip_epoch_advance', $R, ep_prev>)
+    , CheckEpochMonotonic($R, ep_prev, ep_new)
+    , PolicyApplied($Admin, $R, ep_prev, ep_new)
+    , RevokeKey($R, key_id, ep_new) ]->
+  [ ]
+
+rule Sender_Create_Order:
+  [ Fr(~msg_id), Fr(~m) ]
+  --[ SecretPayload($S, $R, $Suite, ~m) ]->
+  [ !SenderOrder($S, $R, $Suite, $Ctx, ~msg_id, $ChunkIdx, ~m)
+  , Out(~msg_id) ]
+
+rule Sender_Seal_V2:
+  let
+    pk_s_pq = sig_pk(~sk_s_pq)
+    pk_s_cl = sig_pk(~sk_s_cl)
+    sender_id = h(<'keyid', $Suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id  = h(<'keyid', $Suite, 'enc',  pk_r_pq, pk_r_cl>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    ss_pq = kem_enc_ss(pk_r_pq, ~r_pq)
+    ct_cl = kem_enc_ct(pk_r_cl, ~r_cl)
+    ss_cl = kem_enc_ss(pk_r_cl, ~r_cl)
+    hdr   = <'PQEV2', $Suite, sender_id, recip_id, $Ctx, ~msg_id, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    k_base = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, ~msg_id, hdr_h)
+    k_chunk = h(<'pqenv_v2_chunk', k_base, $ChunkIdx>)
+    ct_chunk = senc(<~m, hdr_h, $ChunkIdx>, k_chunk)
+    stream_commit = h(<'pqenv_v2_stream', hdr_h, $ChunkIdx, ct_chunk>)
+    signed_body = <hdr, stream_commit>
+    sig_pq = sign_pq(signed_body, <'pqenv_v2_sig_pq', $Suite>, ~sk_s_pq)
+    sig_cl = sign_cl(h(signed_body), <'pqenv_v2_sig_cl', $Suite>, ~sk_s_cl)
+  in
+  [ !SenderOrder($S, $R, $Suite, $Ctx, ~msg_id, $ChunkIdx, ~m)
+  , !SenderSignKey($S, $Suite, ~sk_s_pq, ~sk_s_cl)
+  , !RecipientPubKey($R, $Suite, pk_r_pq, pk_r_cl)
+  , Fr(~r_pq), Fr(~r_cl) ]
+  --[ StreamCommit(hdr_h, $ChunkIdx, ~m)
+    , Seal($S, $R, $Suite, $Ctx, ~msg_id, $ChunkIdx, ~m)
+    , SignedBody($S, $R, $Suite, $Ctx, ~msg_id, $ChunkIdx, signed_body) ]->
+  [ Out(<hdr, stream_commit, ct_chunk, sig_pq, sig_cl>) ]
+
+rule Recipient_Verify_Sig_V2:
+  let
+    sender_id = h(<'keyid', $Suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id  = h(<'keyid', $Suite, 'enc',  pk_r_pq, pk_r_cl>)
+    hdr = <'PQEV2', $Suite, sender_id, recip_id, $Ctx, msg_id, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    stream_commit = h(<'pqenv_v2_stream', hdr_h, $ChunkIdx, ct_chunk>)
+    signed_body = <hdr, stream_commit>
+  in
+  [ !RecipientPubKey($R, $Suite, pk_r_pq, pk_r_cl)
+  , !SenderPubKey($S, $Suite, pk_s_pq, pk_s_cl)
+  , In(<hdr, stream_commit, ct_chunk, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, signed_body, <'pqenv_v2_sig_pq', $Suite>, pk_s_pq), true)
+    , Eq(verify_cl(sig_cl, h(signed_body), <'pqenv_v2_sig_cl', $Suite>, pk_s_cl), true)
+    , VerifiedSig($S, $R, $Suite, $Ctx, msg_id, $ChunkIdx, signed_body) ]->
+  [ VerifiedStreamChunk($S, $R, $Suite, $Ctx, msg_id, $ChunkIdx, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, ct_chunk) ]
+
+rule Recipient_Admit_Accept:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    pk_r_cl = kem_pk(~sk_r_cl)
+    ss_pq = kem_dec(ct_pq, ~sk_r_pq)
+    ss_cl = kem_dec(ct_cl, ~sk_r_cl)
+    k_base = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, msg_id, hdr_h)
+    k_chunk = h(<'pqenv_v2_chunk', k_base, $ChunkIdx>)
+    ct_chunk = senc(<m, hdr_h, $ChunkIdx>, k_chunk)
+  in
+  [ !RecipientEncKey($R, $Suite, ~sk_r_pq, ~sk_r_cl)
+  , VerifiedStreamChunk($S, $R, $Suite, $Ctx, msg_id, $ChunkIdx, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, ct_chunk)
+  , In(ct_chunk) ]
+  /* MUTATION NC4: CheckMsgNotAdmitted($R, msg_id) REMOVED! */
+  --[ CheckNotRetired($R, $Suite)
+    , CheckKeyNotRevoked($R, sender_id)
+    , CheckKeyNotRevoked($R, recip_id)
+    , AdmitAccept($S, $R, $Suite, $Ctx, msg_id, $ChunkIdx, m, sender_id, recip_id) ]->
+  [ !CommittedMsg($R, msg_id, m) ]
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+restriction OnlyOnceRestriction:
+  "All x #i #j. OnlyOnce(x) @ #i & OnlyOnce(x) @ #j ==> #i = #j"
+
+restriction Enforce_Suite_Not_Retired:
+  "All R Suite #i.
+     CheckNotRetired(R, Suite) @ #i
+   ==> not(Ex ep #r. RetireSuite(R, Suite, ep) @ #r & #r < #i)"
+
+restriction Enforce_Key_Not_Revoked:
+  "All R key_id #i.
+     CheckKeyNotRevoked(R, key_id) @ #i
+   ==> not(Ex ep #rv. RevokeKey(R, key_id, ep) @ #rv & #rv < #i)"
+
+restriction Enforce_Epoch_Monotonic:
+  "All R ep_prev ep_new #i.
+     CheckEpochMonotonic(R, ep_prev, ep_new) @ #i
+   ==> not(ep_prev = ep_new)
+     & not(Ex A ep_x #p. PolicyApplied(A, R, ep_new, ep_x) @ #p & #p < #i)
+     & not(Ex A ep_x #p. PolicyApplied(A, R, ep_x, ep_new) @ #p & #p < #i)"
+
+/* Helper reuse lemmas (unchanged from pqenv_v2; prove cleanly without compromise rules) */
+lemma helper_sender_sk_pq_secrecy [reuse]:
+  "All S Suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, Suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> F"
+
+lemma helper_sender_sk_cl_secrecy [reuse]:
+  "All S Suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, Suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> F"
+
+lemma helper_sig_auth [reuse]:
+  "All S R Suite Ctx msg_id cidx body #i.
+     VerifiedSig(S, R, Suite, Ctx, msg_id, cidx, body) @ #i
+   ==> (Ex #j. SignedBody(S, R, Suite, Ctx, msg_id, cidx, body) @ #j & #j < #i)"
+
+lemma L1_hybrid_confidentiality [reuse]:
+  "All S R Suite m #s #k.
+     SecretPayload(S, R, Suite, m) @ #s & K(m) @ #k
+   ==> F"
+
+/* Target Lemma: MUST BE FALSIFIED by NC4 (duplicate admission of same msg_id) */
+lemma L4_unique_msg_id_admission:
+  "All S1 S2 R Suite1 Suite2 Ctx1 Ctx2 msg_id cidx1 cidx2 m1 m2 sid1 sid2 rid1 rid2 #i #j.
+     AdmitAccept(S1, R, Suite1, Ctx1, msg_id, cidx1, m1, sid1, rid1) @ #i
+   & AdmitAccept(S2, R, Suite2, Ctx2, msg_id, cidx2, m2, sid2, rid2) @ #j
+   ==> #i = #j"
+
+end

@@ -1,0 +1,60 @@
+[build-system]
+# setuptools >= 77 is needed for the PEP 639 SPDX `license` string and `license-files`.
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqenv"
+version = "0.3.0b1"  # PEP 440 beta; keep equal to pqenv.server.SERVICE_VERSION (checked by a test)
+description = "PQ-Sentinel (pqenv): experimental post-quantum/hybrid envelope, posture scanner and admission workbench (beta, not externally audited)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+keywords = ["post-quantum", "cryptography", "ml-kem", "ml-dsa", "hybrid-encryption", "cbom", "tamarin"]
+dependencies = [
+    "cryptography>=48.0.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.urls]
+Homepage = "https://github.com/RobinALG87/pq-sentinel"
+Source = "https://github.com/RobinALG87/pq-sentinel"
+Issues = "https://github.com/RobinALG87/pq-sentinel/issues"
+Changelog = "https://github.com/RobinALG87/pq-sentinel/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.0",
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+pqenv = "pqenv.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pqenv*"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

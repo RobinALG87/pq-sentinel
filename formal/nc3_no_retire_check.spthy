@@ -1,0 +1,150 @@
+/*
+ * Baseline negative control (pre-hardening). Not re-run for this release; its earlier
+ * result is not part of the release log set (formal/PROOF_REPORT.md section 3.6).
+ *
+ * NC3 (Live Suite Retirement Negative Control):
+ *   Mutates pqenv_v1.spthy by REMOVING CheckNotRetired($R, $Suite) from Recipient_Open_Live.
+ *   Expected result: L3_no_suite_resurrection_live MUST BE FALSIFIED
+ *   (a retired suite can still be resurrected and opened in live mode after RetireSuite).
+ */
+
+theory nc3_no_retire_check
+begin
+
+builtins: symmetric-encryption, hashing
+
+functions:
+  kem_pk/1,
+  kem_enc_ct/2,
+  kem_enc_ss/2,
+  kem_dec/2,
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/3,
+  verify_cl/4,
+  kdf/9,
+  true/0
+
+equations:
+  kem_dec(kem_enc_ct(kem_pk(sk), r), sk) = kem_enc_ss(kem_pk(sk), r),
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, ctx, sk), m, ctx, sig_pk(sk)) = true
+
+rule Register_Sender_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ SenderKeyGen($S, $Suite, ~sk_pq, ~sk_cl) ]->
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl)
+  , !SenderPubKey($S, $Suite, sig_pk(~sk_pq), sig_pk(~sk_cl))
+  , Out(<$S, $Suite, sig_pk(~sk_pq), sig_pk(~sk_cl)>) ]
+
+rule Register_Recipient_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ RecipientKeyGen($R, $Suite, ~sk_pq, ~sk_cl) ]->
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl)
+  , !RecipientPubKey($R, $Suite, kem_pk(~sk_pq), kem_pk(~sk_cl))
+  , Out(<$R, $Suite, kem_pk(~sk_pq), kem_pk(~sk_cl)>) ]
+
+rule Admin_Retire_Suite:
+  [ ]
+  --[ RetireSuite($R, $Suite) ]->
+  [ !SuiteRetired($R, $Suite) ]
+
+rule Reveal_Sender_SignKey:
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ RevealSenderKey($S, $Suite) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Reveal_Recipient_EncKey:
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ RevealRecipientKey($R, $Suite) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Break_Classical_KEM:
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalKEM() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_KEM:
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQKEM() ]->
+  [ Out(~sk_pq) ]
+
+rule Break_Classical_Sig:
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalSig() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_Sig:
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQSig() ]->
+  [ Out(~sk_pq) ]
+
+rule Sender_Seal:
+  let
+    pk_s_pq = sig_pk(~sk_s_pq)
+    pk_s_cl = sig_pk(~sk_s_cl)
+    sender_id = h(<'keyid', $Suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id  = h(<'keyid', $Suite, 'enc',  pk_r_pq, pk_r_cl>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    ss_pq = kem_enc_ss(pk_r_pq, ~r_pq)
+    ct_cl = kem_enc_ct(pk_r_cl, ~r_cl)
+    ss_cl = kem_enc_ss(pk_r_cl, ~r_cl)
+    hdr   = <'PQEV1', $Suite, sender_id, recip_id, $Ctx, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    k_aead = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_aead = senc(<~m, hdr_h>, k_aead)
+    signed_body = <hdr, ct_aead>
+    sig_pq = sign_pq(signed_body, <'pqenv_v1_sig', $Suite>, ~sk_s_pq)
+    sig_cl = sign_cl(h(signed_body), <'pqenv_v1_sig_cl', $Suite>, ~sk_s_cl)
+  in
+  [ !SenderSignKey($S, $Suite, ~sk_s_pq, ~sk_s_cl)
+  , !RecipientPubKey($R, $Suite, pk_r_pq, pk_r_cl)
+  , Fr(~r_pq), Fr(~r_cl), Fr(~m) ]
+  --[ Seal($S, $R, $Suite, $Ctx, ~m)
+    , SecretPayload($S, $R, $Suite, ~m) ]->
+  [ Out(<signed_body, sig_pq, sig_cl>) ]
+
+rule Recipient_Verify_Sig:
+  let
+    sender_id = h(<'keyid', $Suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id  = h(<'keyid', $Suite, 'enc',  pk_r_pq, pk_r_cl>)
+    hdr = <'PQEV1', $Suite, sender_id, recip_id, $Ctx, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    signed_body = <hdr, ct_aead>
+  in
+  [ !RecipientPubKey($R, $Suite, pk_r_pq, pk_r_cl)
+  , !SenderPubKey($S, $Suite, pk_s_pq, pk_s_cl)
+  , In(<signed_body, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, signed_body, <'pqenv_v1_sig', $Suite>, pk_s_pq), true)
+    , Eq(verify_cl(sig_cl, h(signed_body), <'pqenv_v1_sig_cl', $Suite>, pk_s_cl), true) ]->
+  [ VerifiedEnvelope($S, $R, $Suite, $Ctx, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, ct_aead) ]
+
+rule Recipient_Open_Live:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    pk_r_cl = kem_pk(~sk_r_cl)
+    ss_pq = kem_dec(ct_pq, ~sk_r_pq)
+    ss_cl = kem_dec(ct_cl, ~sk_r_cl)
+    k_aead = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_aead = senc(<m, hdr_h>, k_aead)
+  in
+  [ !RecipientEncKey($R, $Suite, ~sk_r_pq, ~sk_r_cl)
+  , VerifiedEnvelope($S, $R, $Suite, $Ctx, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, ct_aead)
+  , In(ct_aead) ]
+  /* MUTATION NC3: CheckNotRetired($R, $Suite) removed! */
+  --[ OpenLive($S, $R, $Suite, $Ctx, m) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+/* MUTATION NC3: Enforce_Suite_Not_Retired and CheckNotRetired omitted from live admission */
+
+/* Target Lemma: MUST BE FALSIFIED by NC3 (suite resurrection in live mode) */
+lemma L3_no_suite_resurrection_live:
+  "All S R Suite Ctx m #r #i.
+     RetireSuite(R, Suite) @ #r & OpenLive(S, R, Suite, Ctx, m) @ #i
+   ==> #i < #r"
+
+end

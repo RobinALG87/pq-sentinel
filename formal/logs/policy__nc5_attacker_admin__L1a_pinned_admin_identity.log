@@ -1,0 +1,498 @@
+Run set 2026-12-21 (policy runner) - raw Tamarin log, written by run_policy.sh
+model_file: nc5_attacker_admin.spthy
+model_sha256 (hashed immediately before docker run): 874c84d07f0a215a724707fa14dbee20e0b622e42acf74fd3f2cce146922e961
+lemma: L1a_pinned_admin_identity
+container: tam_nc5_L1a
+lemma_selection: --prove=L1a_pinned_admin_identity
+per_run_cap_s: 480 ; hard deadline epoch: 1797893700 (2026-12-21 23:55:00    )
+start_local: 2026-12-21 23:18:28     ; start_utc: 2026-12-21T22:18:28Z
+command: docker run --rm --name tam_nc5_L1a --cpus=4 -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" infsec/tamarin-prover:latest +RTS -N4 -RTS --prove=L1a_pinned_admin_identity /work/nc5_attacker_admin.spthy
+note: image entrypoint is ["tamarin-prover"], so arguments follow the image name directly.
+--- tamarin stdout+stderr follows ---
+maude tool: 'maude'
+ checking version: 2.7.1. OK.
+ checking installation: OK.
+SAPIC tool: 'sapic'
+Checking availablity ...  solved goal nr. 0 (directly):
+    ProvisionRoute( R.2, A0.1, apk_pq.3, apk_cl.4 ) @ #p.8
+  solved goal nr. 1 (directly):
+    PolicyApplied( A, R.2, ep_cur.5, ep.6, d.7 ) @ #i.9
+  solved goal nr. 0 (directly):
+    !AdminPubKey( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly): !KU( ~t.1 ) @ #i
+  solved goal nr. 0 (directly):
+    RouteState( t.1, t.2, t.3, t.4, t.5 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    !AdminSignKey( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 2 (directly):
+    !AdminPubKey( $A.7, $Suite.7, t.2, t.3 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( fst(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( h(t.1) ) @ #i
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( sig_pk(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( sign_cl(t.1, t.2) ) @ #i
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.10, $Suite.10, apk_pq.10, apk_cl.10 ) ▶₀ #vr.9
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.10, $Suite.10, apk_pq.10, apk_cl.10 ) ▶₀ #vr.9
+  solved goal nr. 4 (directly):
+    !AdminSignKey( $A.7, $Suite.7, ~t.1, ~ask_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 3 (directly):
+    !AdminPubKey( $A.7, $Suite.7, sig_pk(x.33), sig_pk(x.70) ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( sign_pq(t.1, t.2, t.3) ) @ #i
+  solved goal nr. 4 (directly):
+    !AdminSignKey( $A.7, $Suite.7, ~ask_pq.7, ~t.1 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( snd(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( verify_cl(t.1, t.2, t.3) ) @ #i
+  solved goal nr. 4 (directly):
+    !AdminSignKey( $A.7, $Suite.7, ~ask_pq.7, ~t.1 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly):
+    !KU( verify_pq(t.1, t.2, t.3, t.4) ) @ #i
+  solved goal nr. 4 (directly):
+    !AdminSignKey( $A.7, $Suite.7, ~t.1, ~ask_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.13, $Suite.13, apk_pq.13, apk_cl.13 ) ▶₀ #vr.12
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.13, $Suite.13, apk_pq.13, apk_cl.13 ) ▶₀ #vr.12
+  solved goal nr. 4 (directly):
+    !AdminSignKey( $A.10, $Suite.10, ~ask_pq.10, ~ask_cl.10 ) ▶₀ #vr.9
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.7, $Suite.7, apk_pq.7, apk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.13, $Suite.13, apk_pq.13, apk_cl.13 ) ▶₀ #vr.12
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.13, $Suite.13, apk_pq.13, apk_cl.13 ) ▶₀ #vr.12
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.16, $Suite.16, apk_pq.16, apk_cl.16 ) ▶₀ #vr.15
+  solved goal nr. 4 (directly):
+    !AdminSignKey( $A.13, $Suite.13, ~ask_pq.13, ~ask_cl.13 ) ▶₀ #vr.12
+  solved goal nr. 4 (directly):
+    !AdminPubKey( $A.16, $Suite.16, apk_pq.16, apk_cl.16 ) ▶₀ #vr.15
+  solved goal nr. 3 (precomputed):
+    !AdminPubKey( $A, $Suite, apk_pq, apk_cl ) ▶₀ #p
+  solved goal nr. 6 (precomputed):
+    !AdminPubKey( $A, $Suite, sig_pk(x), sig_pk(x.1) ) ▶₁ #i
+  solved goal nr. 40 (precomputed):
+    !KU( sign_pq(<'pqenv_v2_policy', $R, $Suite, issued_at, 
+                  h(<'policy', pid_cur, (ep_cur+z), suites, tombstones, req_ctx>), 
+                  reason>,
+                 <'pqenv_v2_policy_sig', $Suite>, ~ask_pq)
+    ) @ #vk.21
+  solved goal nr. 47 (precomputed): !KU( ~ask_pq ) @ #vk.31
+  solved goal nr. 5 (precomputed):
+    RouteState( $R, rpk_pq, rpk_cl, ep_cur, $R ) ▶₀ #i
+  solved goal nr. 41 (precomputed):
+    !KU( sign_cl(<'pqenv_v2_policy_cl', $Suite, 
+                  h(<'pqenv_v2_policy', $R, $Suite, issued_at, 
+                     h(<'policy', $R, ('1'+z), suites, tombstones, req_ctx>), reason>)
+                 >,
+                 ~ask_cl.1)
+    ) @ #vk.21
+  solved goal nr. 78 (precomputed):
+    !KU( sign_pq(<'pqenv_v2_policy', $R, $Suite.2, issued_at.1, 
+                  h(<'policy', $R, (ep_cur+z), suites.1, tombstones.1, req_ctx.1>), 
+                  reason.1>,
+                 <'pqenv_v2_policy_sig', $Suite.2>, ~ask_pq.2)
+    ) @ #vk.41
+  solved goal nr. 65 (precomputed): !KU( ~ask_cl.1 ) @ #vk.26
+failed with exit code 1
+
+SAPIC not found.
+SAPIC files will not be supported.
+
+Detailed results from testing 'which'
+ command: which sapic
+ stdin:   
+ stdout:
+
+ stderr:
+
+
+theory nc5_attacker_admin begin
+
+// Function signature and definition of the equational theory E
+
+builtins: multiset
+functions: fst/1, h/1, pair/2, sig_pk/1, sign_cl/2, sign_pq/3, snd/1,
+           true/0, verify_cl/3, verify_pq/4
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify_cl(sign_cl(m, sk), m, sig_pk(sk)) = true,
+    verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true
+
+
+
+rule (modulo E) Register_Admin_Key:
+   [ Fr( ~ask_pq ), Fr( ~ask_cl ) ]
+  --[ AdminKeyGen( $A, $Suite, ~ask_pq, ~ask_cl ) ]->
+   [
+   !AdminSignKey( $A, $Suite, ~ask_pq, ~ask_cl ),
+   !AdminPubKey( $A, $Suite, sig_pk(~ask_pq), sig_pk(~ask_cl) ),
+   Out( <$A, $Suite, sig_pk(~ask_pq), sig_pk(~ask_cl)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Provision_Route:
+   [ !AdminPubKey( $A, $Suite, apk_pq, apk_cl ) ]
+  --[
+  ProvisionRoute( $R, $A, apk_pq, apk_cl ), OnlyOnce( <'provision', $R> )
+  ]->
+   [ RouteState( $R, apk_pq, apk_cl, '1', $R ), Out( <$R, apk_pq, apk_cl> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Admin_Sign_Bundle_V2:
+   [
+   !AdminSignKey( $A, $Suite, ~ask_pq, ~ask_cl ), In( $R ), In( pid ),
+   In( ep_new ), In( suites ), In( tombstones ), In( req_ctx ),
+   In( bsuite ), In( issued_at ), In( reason )
+   ]
+  --[
+  Eq( pid, $R ), Eq( bsuite, $Suite ),
+  AdminSignBundle( $A, $R, pid, ep_new,
+                   h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+  )
+  ]->
+   [
+   Out( <
+         <'pqenv_signed_policy_v2', $R, pid, ep_new, suites, tombstones, req_ctx, 
+          bsuite, issued_at, reason>, 
+         sign_pq(<'pqenv_v2_policy', $R, bsuite, issued_at, 
+                  h(<'policy', pid, ep_new, suites, tombstones, req_ctx>), reason>,
+                 <'pqenv_v2_policy_sig', bsuite>, ~ask_pq), 
+         sign_cl(<'pqenv_v2_policy_cl', bsuite, 
+                  h(<'pqenv_v2_policy', $R, bsuite, issued_at, 
+                     h(<'policy', pid, ep_new, suites, tombstones, req_ctx>), reason>)
+                 >,
+                 ~ask_cl)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Store_Apply_Policy_V2:
+   [
+   RouteState( $R, rpk_pq, rpk_cl, ep_cur, pid_cur ),
+   !AdminPubKey( $A, $Suite, apk_pq, apk_cl ),
+   In( <
+        <'pqenv_signed_policy_v2', $R, pid, ep_new, suites, tombstones, req_ctx, 
+         bsuite, issued_at, reason>, 
+        sig_pq, sig_cl>
+   )
+   ]
+  --[
+  Eq( verify_pq(sig_pq,
+                <'pqenv_v2_policy', $R, bsuite, issued_at, 
+                 h(<'policy', pid, ep_new, suites, tombstones, req_ctx>), reason>,
+                <'pqenv_v2_policy_sig', bsuite>, apk_pq),
+      true
+  ),
+  Eq( verify_cl(sig_cl,
+                <'pqenv_v2_policy_cl', bsuite, 
+                 h(<'pqenv_v2_policy', $R, bsuite, issued_at, 
+                    h(<'policy', pid, ep_new, suites, tombstones, req_ctx>), reason>)
+                >,
+                apk_cl),
+      true
+  ),
+  Eq( bsuite, $Suite ), Eq( pid, pid_cur ),
+  CheckEpochGreater( ep_cur, ep_new ), OnlyOnce( <'apply', $R, ep_cur> ),
+  VerifiedAdminBundle( $A, $R, pid, ep_new,
+                       h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+  ),
+  PolicyApplied( $A, $R, ep_cur, ep_new,
+                 h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+  )
+  ]->
+   [ RouteState( $R, rpk_pq, rpk_cl, ep_new, pid_cur ) ]
+
+  // loop breaker: [0]
+  /*
+  rule (modulo AC) Store_Apply_Policy_V2:
+     [
+     RouteState( $R, rpk_pq, rpk_cl, ep_cur, pid_cur ),
+     !AdminPubKey( $A, $Suite, apk_pq, apk_cl ),
+     In( <
+          <'pqenv_signed_policy_v2', $R, pid, ep_new, suites, tombstones, req_ctx, 
+           bsuite, issued_at, reason>, 
+          sig_pq, sig_cl>
+     )
+     ]
+    --[
+    Eq( z, true ), Eq( z.1, true ), Eq( bsuite, $Suite ), Eq( pid, pid_cur ),
+    CheckEpochGreater( ep_cur, ep_new ), OnlyOnce( <'apply', $R, ep_cur> ),
+    VerifiedAdminBundle( $A, $R, pid, ep_new,
+                         h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+    ),
+    PolicyApplied( $A, $R, ep_cur, ep_new,
+                   h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+    )
+    ]->
+     [ RouteState( $R, rpk_pq, rpk_cl, ep_new, pid_cur ) ]
+    variants (modulo AC)
+    1. $R    = $R.41
+       apk_cl
+             = apk_cl.43
+       apk_pq
+             = apk_pq.44
+       bsuite
+             = bsuite.45
+       ep_new
+             = ep_new.47
+       issued_at
+             = issued_at.48
+       pid   = pid.49
+       reason
+             = reason.51
+       req_ctx
+             = req_ctx.52
+       sig_cl
+             = sig_cl.55
+       sig_pq
+             = sig_pq.56
+       suites
+             = suites.57
+       tombstones
+             = tombstones.58
+       z     = verify_pq(sig_pq.56,
+                         <'pqenv_v2_policy', $R.41, bsuite.45, issued_at.48, 
+                          h(<'policy', pid.49, ep_new.47, suites.57, tombstones.58, req_ctx.52>), 
+                          reason.51>,
+                         <'pqenv_v2_policy_sig', bsuite.45>, apk_pq.44)
+       z.1   = verify_cl(sig_cl.55,
+                         <'pqenv_v2_policy_cl', bsuite.45, 
+                          h(<'pqenv_v2_policy', $R.41, bsuite.45, issued_at.48, 
+                             h(<'policy', pid.49, ep_new.47, suites.57, tombstones.58, req_ctx.52>), 
+                             reason.51>)
+                         >,
+                         apk_cl.43)
+    
+    2. $R    = $R.72
+       apk_cl
+             = sig_pk(x.141)
+       apk_pq
+             = apk_pq.75
+       bsuite
+             = bsuite.76
+       ep_new
+             = ep_new.78
+       issued_at
+             = issued_at.79
+       pid   = pid.80
+       reason
+             = reason.82
+       req_ctx
+             = req_ctx.83
+       sig_cl
+             = sign_cl(<'pqenv_v2_policy_cl', bsuite.76, 
+                        h(<'pqenv_v2_policy', $R.72, bsuite.76, issued_at.79, 
+                           h(<'policy', pid.80, ep_new.78, suites.88, tombstones.89, req_ctx.83>), 
+                           reason.82>)
+                       >,
+                       x.141)
+       sig_pq
+             = sig_pq.87
+       suites
+             = suites.88
+       tombstones
+             = tombstones.89
+       z     = verify_pq(sig_pq.87,
+                         <'pqenv_v2_policy', $R.72, bsuite.76, issued_at.79, 
+                          h(<'policy', pid.80, ep_new.78, suites.88, tombstones.89, req_ctx.83>), 
+                          reason.82>,
+                         <'pqenv_v2_policy_sig', bsuite.76>, apk_pq.75)
+       z.1   = true
+    
+    3. $R    = $R.73
+       apk_cl
+             = apk_cl.75
+       apk_pq
+             = sig_pk(x.143)
+       bsuite
+             = bsuite.77
+       ep_new
+             = ep_new.79
+       issued_at
+             = issued_at.80
+       pid   = pid.81
+       reason
+             = reason.83
+       req_ctx
+             = req_ctx.84
+       sig_cl
+             = sig_cl.87
+       sig_pq
+             = sign_pq(<'pqenv_v2_policy', $R.73, bsuite.77, issued_at.80, 
+                        h(<'policy', pid.81, ep_new.79, suites.89, tombstones.90, req_ctx.84>), 
+                        reason.83>,
+                       <'pqenv_v2_policy_sig', bsuite.77>, x.143)
+       suites
+             = suites.89
+       tombstones
+             = tombstones.90
+       z     = true
+       z.1   = verify_cl(sig_cl.87,
+                         <'pqenv_v2_policy_cl', bsuite.77, 
+                          h(<'pqenv_v2_policy', $R.73, bsuite.77, issued_at.80, 
+                             h(<'policy', pid.81, ep_new.79, suites.89, tombstones.90, req_ctx.84>), 
+                             reason.83>)
+                         >,
+                         apk_cl.75)
+    
+    4. $R    = $R.73
+       apk_cl
+             = sig_pk(x.142)
+       apk_pq
+             = sig_pk(x.143)
+       bsuite
+             = bsuite.77
+       ep_new
+             = ep_new.79
+       issued_at
+             = issued_at.80
+       pid   = pid.81
+       reason
+             = reason.83
+       req_ctx
+             = req_ctx.84
+       sig_cl
+             = sign_cl(<'pqenv_v2_policy_cl', bsuite.77, 
+                        h(<'pqenv_v2_policy', $R.73, bsuite.77, issued_at.80, 
+                           h(<'policy', pid.81, ep_new.79, suites.89, tombstones.90, req_ctx.84>), 
+                           reason.83>)
+                       >,
+                       x.142)
+       sig_pq
+             = sign_pq(<'pqenv_v2_policy', $R.73, bsuite.77, issued_at.80, 
+                        h(<'policy', pid.81, ep_new.79, suites.89, tombstones.90, req_ctx.84>), 
+                        reason.83>,
+                       <'pqenv_v2_policy_sig', bsuite.77>, x.143)
+       suites
+             = suites.89
+       tombstones
+             = tombstones.90
+       z     = true
+       z.1   = true
+    // loop breaker: [0]
+  */
+
+rule (modulo E) Reveal_Admin_SignKey:
+   [ !AdminSignKey( $A, $Suite, ~ask_pq, ~ask_cl ) ]
+  --[ RevealAdminKey( $A ) ]->
+   [ Out( <~ask_pq, ~ask_cl> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Break_Classical_AdminSig:
+   [ !AdminSignKey( $A, $Suite, ~ask_pq, ~ask_cl ) ]
+  --[ BreakClassicalAdminSig( ) ]->
+   [ Out( ~ask_cl ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Break_PQ_AdminSig:
+   [ !AdminSignKey( $A, $Suite, ~ask_pq, ~ask_cl ) ]
+  --[ BreakPQAdminSig( ) ]->
+   [ Out( ~ask_pq ) ]
+
+  /* has exactly the trivial AC variant */
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+restriction OnlyOnceRestriction:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+restriction Epoch_Strictly_Greater:
+  "∀ x y #i. (CheckEpochGreater( x, y ) @ #i) ⇒ (∃ z. (x+z) = y)"
+
+lemma L1a_pinned_admin_identity:
+  all-traces
+  "∀ A A0 R apk_pq apk_cl ep_cur ep d #p #i.
+    ((ProvisionRoute( R, A0, apk_pq, apk_cl ) @ #p) ∧
+     (PolicyApplied( A, R, ep_cur, ep, d ) @ #i)) ⇒
+    (((A = A0) ∨ (∃ #r. (RevealAdminKey( A0 ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #c #p2.
+       (((BreakClassicalAdminSig( ) @ #c) ∧ (BreakPQAdminSig( ) @ #p2)) ∧
+        (#c < #i)) ∧
+       (#p2 < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A A0 R apk_pq apk_cl ep_cur ep d #p #i.
+  (ProvisionRoute( R, A0, apk_pq, apk_cl ) @ #p) ∧
+  (PolicyApplied( A, R, ep_cur, ep, d ) @ #i)
+ ∧
+  (¬(A = A0)) ∧
+  (∀ #r. (RevealAdminKey( A0 ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #c #p2.
+    (BreakClassicalAdminSig( ) @ #c) ∧ (BreakPQAdminSig( ) @ #p2)
+   ⇒
+    ((¬(#c < #i)) ∨ (¬(#p2 < #i))))"
+*/
+simplify
+solve( !AdminPubKey( $A, $Suite, apk_pq, apk_cl ) ▶₀ #p )
+  case Register_Admin_Key
+  solve( !AdminPubKey( $A, $Suite, sig_pk(x), sig_pk(x.1) ) ▶₁ #i )
+    case Register_Admin_Key
+    solve( !KU( sign_pq(<'pqenv_v2_policy', $R, $Suite, issued_at, 
+                         h(<'policy', pid_cur, (ep_cur+z), suites, tombstones, req_ctx>), reason>,
+                        <'pqenv_v2_policy_sig', $Suite>, ~ask_pq)
+           ) @ #vk.21 )
+      case Admin_Sign_Bundle_V2
+      solve( RouteState( $R, rpk_pq, rpk_cl, ep_cur, $R ) ▶₀ #i )
+        case Provision_Route
+        solve( !KU( sign_cl(<'pqenv_v2_policy_cl', $Suite, 
+                             h(<'pqenv_v2_policy', $R, $Suite, issued_at, 
+                                h(<'policy', $R, ('1'+z), suites, tombstones, req_ctx>), reason>)
+                            >,
+                            ~ask_cl.1)
+               ) @ #vk.21 )
+          case Admin_Sign_Bundle_V2
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All well-formedness checks were successful. */
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /work/nc5_attacker_admin.spthy
+
+  L1a_pinned_admin_identity (all-traces): falsified - found trace (7 steps)
+
+==============================================================================
+--- end of tamarin output ---
+run_status: COMPLETED
+docker_exit_code: 0
+end_local: 2026-12-21 23:18:32     ; end_utc: 2026-12-21T22:18:32Z
+wall_clock_s: 4
+model_sha256_after_run: 874c84d07f0a215a724707fa14dbee20e0b622e42acf74fd3f2cce146922e961

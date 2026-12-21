@@ -1,0 +1,123 @@
+/*
+ * Negative control (symbolic Tamarin model); results and logs: formal/PROOF_REPORT.md.
+ *
+ * NC8 - non-strict epoch check (accepts bundle.epoch == active_epoch).
+ * Derived mechanically from signed_policy_v2.spthy. ONE mutation: restriction
+ * Epoch_Strictly_Greater also admits x = y (`>=` instead of `>`). (An earlier draft of
+ * this control deleted the restriction, which is itself the content of the lemma, so it
+ * could not test the comparison.) Only the target lemma is kept
+ * (verbatim). Expected: L3_step_epoch_strictly_increasing FALSIFIED. Scope: like its target,
+ * this control is about the single-step comparison, not global monotonicity.
+ */
+
+theory nc8_same_epoch
+begin
+
+builtins: hashing, multiset
+
+functions:
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/2,
+  verify_cl/3,
+  true/0
+
+equations:
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, sk), m, sig_pk(sk)) = true
+
+/* ---------------- Key registration ---------------- */
+
+rule Register_Admin_Key:
+  [ Fr(~ask_pq), Fr(~ask_cl) ]
+  --[ AdminKeyGen($A, $Suite, ~ask_pq, ~ask_cl) ]->
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl)
+  , !AdminPubKey($A, $Suite, sig_pk(~ask_pq), sig_pk(~ask_cl))
+  , Out(<$A, $Suite, sig_pk(~ask_pq), sig_pk(~ask_cl)>) ]
+
+/* ---------------- Route provisioning (store-pinned admin key, epoch 1) ---------- */
+
+rule Provision_Route:
+  [ !AdminPubKey($A, $Suite, apk_pq, apk_cl) ]
+  --[ ProvisionRoute($R, $A, apk_pq, apk_cl)
+    , OnlyOnce(<'provision', $R>) ]->
+  [ RouteState($R, apk_pq, apk_cl, '1', $R)
+  , Out(<$R, apk_pq, apk_cl>) ]
+
+/* ---------------- Admin signs a v2 bundle (signing oracle) ---------------- */
+
+rule Admin_Sign_Bundle_V2:
+  let
+    pol_digest = h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+    msg = <'pqenv_v2_policy', $R, bsuite, issued_at, pol_digest, reason>
+    sig_pq = sign_pq(msg, <'pqenv_v2_policy_sig', bsuite>, ~ask_pq)
+    sig_cl = sign_cl(<'pqenv_v2_policy_cl', bsuite, h(msg)>, ~ask_cl)
+    bundle = <'pqenv_signed_policy_v2', $R, pid, ep_new, suites, tombstones, req_ctx, bsuite, issued_at, reason>
+  in
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl)
+  , In($R), In(pid), In(ep_new), In(suites), In(tombstones), In(req_ctx)
+  , In(bsuite), In(issued_at), In(reason) ]
+  --[ Eq(pid, $R)
+    , Eq(bsuite, $Suite)
+    , AdminSignBundle($A, $R, pid, ep_new, pol_digest) ]->
+  [ Out(<bundle, sig_pq, sig_cl>) ]
+
+/* ---------------- Store apply: pinned-key verify + strict epoch + continuity + CAS ---- */
+
+rule Store_Apply_Policy_V2:
+  let
+    pol_digest = h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+    msg = <'pqenv_v2_policy', $R, bsuite, issued_at, pol_digest, reason>
+    bundle = <'pqenv_signed_policy_v2', $R, pid, ep_new, suites, tombstones, req_ctx, bsuite, issued_at, reason>
+  in
+  [ RouteState($R, apk_pq, apk_cl, ep_cur, pid_cur)
+  , !AdminPubKey($A, $Suite, apk_pq, apk_cl)
+  , In(<bundle, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, msg, <'pqenv_v2_policy_sig', bsuite>, apk_pq), true)
+    , Eq(verify_cl(sig_cl, <'pqenv_v2_policy_cl', bsuite, h(msg)>, apk_cl), true)
+    , Eq(bsuite, $Suite)
+    , Eq(pid, pid_cur)
+    , CheckEpochGreater(ep_cur, ep_new)
+    , OnlyOnce(<'apply', $R, ep_cur>)
+    , VerifiedAdminBundle($A, $R, pid, ep_new, pol_digest)
+    , PolicyApplied($A, $R, ep_cur, ep_new, pol_digest) ]->
+  [ RouteState($R, apk_pq, apk_cl, ep_new, pid_cur) ]
+
+/* ---------------- Compromise rules ---------------- */
+
+rule Reveal_Admin_SignKey:
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl) ]
+  --[ RevealAdminKey($A) ]->
+  [ Out(<~ask_pq, ~ask_cl>) ]
+
+rule Break_Classical_AdminSig:
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl) ]
+  --[ BreakClassicalAdminSig() ]->
+  [ Out(~ask_cl) ]
+
+rule Break_PQ_AdminSig:
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl) ]
+  --[ BreakPQAdminSig() ]->
+  [ Out(~ask_pq) ]
+
+/* ---------------- Restrictions ---------------- */
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+restriction OnlyOnceRestriction:
+  "All x #i #j. OnlyOnce(x) @ #i & OnlyOnce(x) @ #j ==> #i = #j"
+
+/* The code's strict integer comparison (bundle.epoch > active_epoch). */
+restriction Epoch_Strictly_Greater:
+  "All x y #i. CheckEpochGreater(x, y) @ #i ==> (Ex z. x + z = y) | x = y"
+
+/* ---------------- Lemmas kept from the positive model (verbatim) ---------------- */
+
+lemma L3_step_epoch_strictly_increasing:
+  "All A R e n d #i.
+     PolicyApplied(A, R, e, n, d) @ #i
+   ==> Ex z. e + z = n"
+
+end

@@ -1,0 +1,247 @@
+/*
+ * Status: symbolic Tamarin 1.4.1 model; results and logs in formal/PROOF_REPORT.md
+ * section 3.4. Supersedes an earlier draft (sha256 36ce55ca...), whose epoch lemmas
+ * only restated a restriction over unordered epoch names and whose classical
+ * signatures had a context argument the code does not have.
+ *
+ * signed_policy_v2 - symbolic model of the hardened signed-policy bundle format
+ * pqenv-signed-policy-v2 and the AdmissionStore provision/apply path
+ * (pqenv/signed_policy.py, pqenv/admission.py).
+ *
+ * Modelled controls (code mapping):
+ *   - Store-pinned admin key: provision_route stores the admin public key; the apply
+ *     rule takes the verification key from the RouteState fact only.
+ *   - Signed route_id: the signing message binds the route (ROUTE_MISMATCH).
+ *   - policy_id continuity: signed policy_id == route_id == store policy_id.
+ *   - Strictly increasing epoch (EPOCH_ROLLBACK, admission.py `epoch <= active`):
+ *     epochs are unary natural numbers built with the multiset union '+' from the
+ *     constant '1' (provisioning epoch is exactly '1'); the apply rule records
+ *     CheckEpochGreater(ep_cur, ep_new) and the restriction requires
+ *     Ex z. ep_cur + z = ep_new, i.e. ep_new > ep_cur. Any integer epoch sequence of
+ *     the code is representable; terms that are not unary numbers only make the model
+ *     accept less, so all-traces lemmas still cover every integer trace.
+ *   - CAS update (UPDATE ... WHERE active_epoch = ?): OnlyOnce(<'apply', R, ep_cur>).
+ *
+ * Domain constants (code -> model; hyphens are not allowed in Tamarin constants):
+ *   b"pqenv-v2-policy:" || route || suite || issued_at || digest || reason
+ *       -> msg = <'pqenv_v2_policy', R, bsuite, issued_at, pol_digest, reason>
+ *   ML-DSA context b"pqenv-v2-policy-sig:" || u16(suite)
+ *       -> sign_pq(msg, <'pqenv_v2_policy_sig', bsuite>, sk)
+ *   classical message b"pqenv-v2-policy-cl:" || u16(suite) || SHA3-256(msg)
+ *       -> sign_cl(<'pqenv_v2_policy_cl', bsuite, h(msg)>, sk)   (no context argument)
+ *   policy digest -> h(<'policy', pid, ep, suites, tombstones, req_ctx>)
+ *
+ * Adversary: Dolev-Yao network; may reveal any admin key; may break the classical or
+ * PQ signature family globally; the honest admin is a signing oracle for any
+ * attacker-chosen bundle content (route, policy id, epoch, ...), subject only to
+ * policy_id == route and bundle suite == admin key suite.
+ *
+ * NOT modelled: issued_at clock freshness (code-tested only); tombstone-drop,
+ * suite-resurrection, admin-key-revoked and required_context checks of
+ * apply_signed_policy; legacy v1 bundles (no v1 signing oracle exists in this file,
+ * so v1->v2 lifting is NOT analysed); PQ-only (0x0003) admin keys; the standalone
+ * library verify_policy_bundle(current_epoch=None) path.
+ */
+
+theory signed_policy_v2
+begin
+
+builtins: hashing, multiset
+
+functions:
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/2,
+  verify_cl/3,
+  true/0
+
+equations:
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, sk), m, sig_pk(sk)) = true
+
+/* ---------------- Key registration ---------------- */
+
+rule Register_Admin_Key:
+  [ Fr(~ask_pq), Fr(~ask_cl) ]
+  --[ AdminKeyGen($A, $Suite, ~ask_pq, ~ask_cl) ]->
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl)
+  , !AdminPubKey($A, $Suite, sig_pk(~ask_pq), sig_pk(~ask_cl))
+  , Out(<$A, $Suite, sig_pk(~ask_pq), sig_pk(~ask_cl)>) ]
+
+/* ---------------- Route provisioning (store-pinned admin key, epoch 1) ---------- */
+
+rule Provision_Route:
+  [ !AdminPubKey($A, $Suite, apk_pq, apk_cl) ]
+  --[ ProvisionRoute($R, $A, apk_pq, apk_cl)
+    , OnlyOnce(<'provision', $R>) ]->
+  [ RouteState($R, apk_pq, apk_cl, '1', $R)
+  , Out(<$R, apk_pq, apk_cl>) ]
+
+/* ---------------- Admin signs a v2 bundle (signing oracle) ---------------- */
+
+rule Admin_Sign_Bundle_V2:
+  let
+    pol_digest = h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+    msg = <'pqenv_v2_policy', $R, bsuite, issued_at, pol_digest, reason>
+    sig_pq = sign_pq(msg, <'pqenv_v2_policy_sig', bsuite>, ~ask_pq)
+    sig_cl = sign_cl(<'pqenv_v2_policy_cl', bsuite, h(msg)>, ~ask_cl)
+    bundle = <'pqenv_signed_policy_v2', $R, pid, ep_new, suites, tombstones, req_ctx, bsuite, issued_at, reason>
+  in
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl)
+  , In($R), In(pid), In(ep_new), In(suites), In(tombstones), In(req_ctx)
+  , In(bsuite), In(issued_at), In(reason) ]
+  --[ Eq(pid, $R)
+    , Eq(bsuite, $Suite)
+    , AdminSignBundle($A, $R, pid, ep_new, pol_digest) ]->
+  [ Out(<bundle, sig_pq, sig_cl>) ]
+
+/* ---------------- Store apply: pinned-key verify + strict epoch + continuity + CAS ---- */
+
+rule Store_Apply_Policy_V2:
+  let
+    pol_digest = h(<'policy', pid, ep_new, suites, tombstones, req_ctx>)
+    msg = <'pqenv_v2_policy', $R, bsuite, issued_at, pol_digest, reason>
+    bundle = <'pqenv_signed_policy_v2', $R, pid, ep_new, suites, tombstones, req_ctx, bsuite, issued_at, reason>
+  in
+  [ RouteState($R, apk_pq, apk_cl, ep_cur, pid_cur)
+  , !AdminPubKey($A, $Suite, apk_pq, apk_cl)
+  , In(<bundle, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, msg, <'pqenv_v2_policy_sig', bsuite>, apk_pq), true)
+    , Eq(verify_cl(sig_cl, <'pqenv_v2_policy_cl', bsuite, h(msg)>, apk_cl), true)
+    , Eq(bsuite, $Suite)
+    , Eq(pid, pid_cur)
+    , CheckEpochGreater(ep_cur, ep_new)
+    , OnlyOnce(<'apply', $R, ep_cur>)
+    , VerifiedAdminBundle($A, $R, pid, ep_new, pol_digest)
+    , PolicyApplied($A, $R, ep_cur, ep_new, pol_digest) ]->
+  [ RouteState($R, apk_pq, apk_cl, ep_new, pid_cur) ]
+
+/* ---------------- Compromise rules ---------------- */
+
+rule Reveal_Admin_SignKey:
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl) ]
+  --[ RevealAdminKey($A) ]->
+  [ Out(<~ask_pq, ~ask_cl>) ]
+
+rule Break_Classical_AdminSig:
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl) ]
+  --[ BreakClassicalAdminSig() ]->
+  [ Out(~ask_cl) ]
+
+rule Break_PQ_AdminSig:
+  [ !AdminSignKey($A, $Suite, ~ask_pq, ~ask_cl) ]
+  --[ BreakPQAdminSig() ]->
+  [ Out(~ask_pq) ]
+
+/* ---------------- Restrictions ---------------- */
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+restriction OnlyOnceRestriction:
+  "All x #i #j. OnlyOnce(x) @ #i & OnlyOnce(x) @ #j ==> #i = #j"
+
+/* The code's strict integer comparison (bundle.epoch > active_epoch). */
+restriction Epoch_Strictly_Greater:
+  "All x y #i. CheckEpochGreater(x, y) @ #i ==> Ex z. x + z = y"
+
+/* ---------------- Helper lemmas ---------------- */
+
+lemma helper_admin_sk_pq_secrecy [reuse]:
+  "All A Suite sk_pq sk_cl #g #k.
+     AdminKeyGen(A, Suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> (Ex #r. RevealAdminKey(A) @ #r & #r < #k)
+     | (Ex #p. BreakPQAdminSig() @ #p & #p < #k)"
+
+lemma helper_admin_sk_cl_secrecy [reuse]:
+  "All A Suite sk_pq sk_cl #g #k.
+     AdminKeyGen(A, Suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> (Ex #r. RevealAdminKey(A) @ #r & #r < #k)
+     | (Ex #c. BreakClassicalAdminSig() @ #c & #c < #k)"
+
+lemma helper_admin_sig_auth [reuse]:
+  "All A R pid ep d #i.
+     VerifiedAdminBundle(A, R, pid, ep, d) @ #i
+   ==> (Ex #j. AdminSignBundle(A, R, pid, ep, d) @ #j & #j < #i)
+     | (Ex #r. RevealAdminKey(A) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalAdminSig() @ #c & BreakPQAdminSig() @ #p & #c < #i & #p < #i)"
+
+/* ---------------- Executability (anti-vacuity) lemmas ---------------- */
+
+/* L0a: provision -> sign -> apply, no compromise. */
+lemma L0a_reachable:
+  exists-trace
+  "Ex A R apk_pq apk_cl pid ep ep_cur d #p #s #i.
+     ProvisionRoute(R, A, apk_pq, apk_cl) @ #p
+   & AdminSignBundle(A, R, pid, ep, d) @ #s
+   & PolicyApplied(A, R, ep_cur, ep, d) @ #i
+   & #p < #s & #s < #i
+   & not(Ex A2 #r. RevealAdminKey(A2) @ #r)
+   & not(Ex #b. BreakClassicalAdminSig() @ #b)
+   & not(Ex #b. BreakPQAdminSig() @ #b)"
+
+/* L0b: two consecutive honest updates on one route (epoch 1 -> 2 -> 3), no compromise.
+ * Shows the strict-epoch restriction does not block legitimate sequences. */
+lemma L0b_two_updates_reachable:
+  exists-trace
+  "Ex A R d1 d2 #i #j.
+     PolicyApplied(A, R, '1', '1' + '1', d1) @ #i
+   & PolicyApplied(A, R, '1' + '1', '1' + '1' + '1', d2) @ #j
+   & #i < #j
+   & not(Ex A2 #r. RevealAdminKey(A2) @ #r)
+   & not(Ex #b. BreakClassicalAdminSig() @ #b)
+   & not(Ex #b. BreakPQAdminSig() @ #b)"
+
+/* ---------------- Security lemmas ---------------- */
+
+/* L1a: the applying admin is the admin pinned at provisioning.
+ * Negative control: nc5_attacker_admin.spthy. */
+lemma L1a_pinned_admin_identity:
+  "All A A0 R apk_pq apk_cl ep_cur ep d #p #i.
+     ProvisionRoute(R, A0, apk_pq, apk_cl) @ #p
+   & PolicyApplied(A, R, ep_cur, ep, d) @ #i
+   ==> A = A0
+     | (Ex #r. RevealAdminKey(A0) @ #r & #r < #i)
+     | (Ex #c #p2. BreakClassicalAdminSig() @ #c & BreakPQAdminSig() @ #p2 & #c < #i & #p2 < #i)"
+
+/* L1b: an applied policy was signed by that admin for that route and epoch. */
+lemma L1b_policy_content_authentic [reuse]:
+  "All A R ep_cur ep d #i.
+     PolicyApplied(A, R, ep_cur, ep, d) @ #i
+   ==> (Ex pid #j. AdminSignBundle(A, R, pid, ep, d) @ #j & #j < #i)
+     | (Ex #r. RevealAdminKey(A) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalAdminSig() @ #c & BreakPQAdminSig() @ #p & #c < #i & #p < #i)"
+
+/* L2: a bundle signed for route R1 is never applied on a different route R2.
+ * Negative control: nc6_cross_route_replay.spthy. */
+lemma L2_route_binding:
+  "All A R1 R2 pid ep_cur ep d #j #i.
+     AdminSignBundle(A, R1, pid, ep, d) @ #j
+   & PolicyApplied(A, R2, ep_cur, ep, d) @ #i
+   ==> R1 = R2
+     | (Ex #r. RevealAdminKey(A) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalAdminSig() @ #c & BreakPQAdminSig() @ #p & #c < #i & #p < #i)"
+
+/* L3 (RELABELLED - step property only): every single application strictly increases
+ * the route epoch relative to the state it replaced. This follows DIRECTLY from the
+ * restriction Epoch_Strictly_Greater, which encodes the code's comparison
+ * (admission.py: epoch <= active_epoch -> EPOCH_ROLLBACK); it is recorded to show that
+ * the encoded comparison is strict (see NC8), NOT as a proof of global monotonicity.
+ * Global monotonicity / no same-epoch equivocation across a whole trace needs a
+ * route-state uniqueness invariant; the attempted inductive proof did not terminate
+ * (see PROOF_REPORT.md) and is open work. Negative control: nc8_same_epoch.spthy. */
+lemma L3_step_epoch_strictly_increasing:
+  "All A R e n d #i.
+     PolicyApplied(A, R, e, n, d) @ #i
+   ==> Ex z. e + z = n"
+
+/* L4: policy_id continuity: an applied policy was signed with policy_id == route. */
+lemma L4_policy_id_continuity:
+  "All A R ep_cur ep d #i.
+     PolicyApplied(A, R, ep_cur, ep, d) @ #i
+   ==> (Ex #j. AdminSignBundle(A, R, R, ep, d) @ #j & #j < #i)
+     | (Ex #r. RevealAdminKey(A) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalAdminSig() @ #c & BreakPQAdminSig() @ #p & #c < #i & #p < #i)"
+
+end

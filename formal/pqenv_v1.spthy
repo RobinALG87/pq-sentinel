@@ -1,0 +1,282 @@
+/*
+ * >>> PRE-HARDENING BASELINE MODEL -- SCOPE NOTE <<<
+ * Pre-hardening baseline. Not re-run for this release; its earlier results are not part
+ * of the release log set and are not claimed (formal/PROOF_REPORT.md section 3.6).
+ * The hardened v1 wire (pqenv/envelope.py) is construction-identical (hardening changed
+ * only the entry gates: explicit policy required, key-role validation), so this model
+ * remains structurally representative of the hardened v1 crypto path, EXCEPT: (a) domain
+ * constants are symbolic underscore names, not the literal code byte strings, and (b) the
+ * entry gates (explicit policy, key-role validation) are not modelled.
+ */
+/*
+ * pqenv v1 - Symbolic Security Model for Tamarin Prover (1.4.1, pure 7-bit ASCII)
+ *
+ * Models:
+ *   - Hybrid KEM (PQ ML-KEM + Classical ECDH) with explicit (pk_pq, ct_pq, pk_cl, ct_cl,
+ *     sender_id, recip_id, header_hash) binding in the NIST SP 800-227 sec 4.6.2 KDF combiner.
+ *   - Weak-binding KEM modeling discipline (does NOT assume KEM implicitly binds pk/ct for free;
+ *     explicitly includes pk_pq, ct_pq, pk_cl, ct_cl in kdf()).
+ *   - Encrypt-then-Sign with dual hybrid signatures (PQ ML-DSA + Classical Ed25519/ECDSA).
+ *   - Two-phase recipient pipeline matching envelope.py:
+ *       1) Recipient_Verify_Sig: Verify both signatures BEFORE touching decapsulation keys.
+ *       2) Recipient_Open_Live: Decapsulate KEMs, derive KDF key, verify AEAD + AAD, enforce
+ *          live suite retirement check (CheckNotRetired).
+ *   - Separate, strictly time-bounded compromise events (#r < #k / #r < #i) for:
+ *       * Classical KEM break (CRQC / Shor) vs. PQ KEM break (lattice break)
+ *       * Classical Sig break vs. PQ Sig break
+ *       * Endpoint sender/recipient key compromise
+ *   - Monotonic suite retirement (RetireSuite) separating live admission from archive_read.
+ *
+ * Negative controls:
+ *   - NC1 (formal/nc1_no_sender_id.spthy): Remove sender_id from header/AAD & kdf() -> L2b FALSIFIED.
+ *   - NC2 (formal/nc2_no_context.spthy): Remove ctx from header -> L2 FALSIFIED.
+ *   - NC3 (formal/nc3_no_retire_check.spthy): Remove live retirement check -> L3 FALSIFIED.
+ */
+
+theory pqenv_v1
+begin
+
+builtins: symmetric-encryption, hashing
+
+functions:
+  /* KEM primitives modeled with explicit encapsulation/decapsulation equations */
+  kem_pk/1,
+  kem_enc_ct/2,
+  kem_enc_ss/2,
+  kem_dec/2,
+  /* Signatures */
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/3,
+  verify_cl/4,
+  /* NIST SP 800-227 sec 4.6.2 context-bound KDF combiner */
+  kdf/9,
+  true/0
+
+equations:
+  kem_dec(kem_enc_ct(kem_pk(sk), r), sk) = kem_enc_ss(kem_pk(sk), r),
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, ctx, sk), m, ctx, sig_pk(sk)) = true
+
+/* ---------------- Key Generation (Suite- and Role-Pinned Seeds) ---------------- */
+
+rule Register_Sender_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ SenderKeyGen($S, $Suite, ~sk_pq, ~sk_cl) ]->
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl)
+  , !SenderPubKey($S, $Suite, sig_pk(~sk_pq), sig_pk(~sk_cl))
+  , Out(<$S, $Suite, sig_pk(~sk_pq), sig_pk(~sk_cl)>) ]
+
+rule Register_Recipient_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ RecipientKeyGen($R, $Suite, ~sk_pq, ~sk_cl) ]->
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl)
+  , !RecipientPubKey($R, $Suite, kem_pk(~sk_pq), kem_pk(~sk_cl))
+  , Out(<$R, $Suite, kem_pk(~sk_pq), kem_pk(~sk_cl)>) ]
+
+/* ---------------- Monotonic Suite Retirement ---------------- */
+
+rule Admin_Retire_Suite:
+  [ ]
+  --[ RetireSuite($R, $Suite) ]->
+  [ !SuiteRetired($R, $Suite) ]
+
+/* ---------------- Adversary Compromise / Cryptanalytic Break Rules ---------------- */
+
+rule Reveal_Sender_SignKey:
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ RevealSenderKey($S, $Suite) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Reveal_Recipient_EncKey:
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ RevealRecipientKey($R, $Suite) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+/* Separate mathematical-family breaks (CRQC breaks classical; lattice break breaks PQ) */
+rule Break_Classical_KEM:
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalKEM() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_KEM:
+  [ !RecipientEncKey($R, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQKEM() ]->
+  [ Out(~sk_pq) ]
+
+rule Break_Classical_Sig:
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalSig() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_Sig:
+  [ !SenderSignKey($S, $Suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQSig() ]->
+  [ Out(~sk_pq) ]
+
+/* ---------------- Protocol: Seal (Encrypt-then-Sign) ---------------- */
+
+rule Sender_Seal:
+  let
+    pk_s_pq = sig_pk(~sk_s_pq)
+    pk_s_cl = sig_pk(~sk_s_cl)
+    sender_id = h(<'keyid', $Suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id  = h(<'keyid', $Suite, 'enc',  pk_r_pq, pk_r_cl>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    ss_pq = kem_enc_ss(pk_r_pq, ~r_pq)
+    ct_cl = kem_enc_ct(pk_r_cl, ~r_cl)
+    ss_cl = kem_enc_ss(pk_r_cl, ~r_cl)
+    hdr   = <'PQEV1', $Suite, sender_id, recip_id, $Ctx, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    k_aead = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_aead = senc(<~m, hdr_h>, k_aead)
+    signed_body = <hdr, ct_aead>
+    sig_pq = sign_pq(signed_body, <'pqenv_v1_sig', $Suite>, ~sk_s_pq)
+    sig_cl = sign_cl(h(signed_body), <'pqenv_v1_sig_cl', $Suite>, ~sk_s_cl)
+  in
+  [ !SenderSignKey($S, $Suite, ~sk_s_pq, ~sk_s_cl)
+  , !RecipientPubKey($R, $Suite, pk_r_pq, pk_r_cl)
+  , Fr(~r_pq), Fr(~r_cl), Fr(~m) ]
+  --[ Seal($S, $R, $Suite, $Ctx, ~m)
+    , SignedBody($S, $R, $Suite, $Ctx, signed_body)
+    , SecretPayload($S, $R, $Suite, ~m)
+    , SealedFor($S, $R, $Suite, sender_id, recip_id, ~m) ]->
+  [ Out(<signed_body, sig_pq, sig_cl>) ]
+
+/* ---------------- Protocol: Open (Two-Phase: Verify Sigs, then Decapsulate & Open) ---------------- */
+
+rule Recipient_Verify_Sig:
+  let
+    sender_id = h(<'keyid', $Suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id  = h(<'keyid', $Suite, 'enc',  pk_r_pq, pk_r_cl>)
+    hdr = <'PQEV1', $Suite, sender_id, recip_id, $Ctx, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    signed_body = <hdr, ct_aead>
+  in
+  [ !RecipientPubKey($R, $Suite, pk_r_pq, pk_r_cl)
+  , !SenderPubKey($S, $Suite, pk_s_pq, pk_s_cl)
+  , In(<signed_body, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, signed_body, <'pqenv_v1_sig', $Suite>, pk_s_pq), true)
+    , Eq(verify_cl(sig_cl, h(signed_body), <'pqenv_v1_sig_cl', $Suite>, pk_s_cl), true)
+    , VerifiedSig($S, $R, $Suite, $Ctx, signed_body) ]->
+  [ VerifiedEnvelope($S, $R, $Suite, $Ctx, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, ct_aead) ]
+
+rule Recipient_Open_Live:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    pk_r_cl = kem_pk(~sk_r_cl)
+    ss_pq = kem_dec(ct_pq, ~sk_r_pq)
+    ss_cl = kem_dec(ct_cl, ~sk_r_cl)
+    k_aead = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_aead = senc(<m, hdr_h>, k_aead)
+  in
+  [ !RecipientEncKey($R, $Suite, ~sk_r_pq, ~sk_r_cl)
+  , VerifiedEnvelope($S, $R, $Suite, $Ctx, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, ct_aead)
+  , In(ct_aead) ]
+  --[ CheckNotRetired($R, $Suite)
+    , OpenLive($S, $R, $Suite, $Ctx, m) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+restriction Enforce_Suite_Not_Retired:
+  "All R Suite #i. CheckNotRetired(R, Suite) @ #i ==> not(Ex #r. RetireSuite(R, Suite) @ #r & #r < #i)"
+
+/* ---------------- Helper Reuse Lemmas ---------------- */
+
+lemma helper_sender_sk_pq_secrecy [reuse]:
+  "All S Suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, Suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> (Ex #r. RevealSenderKey(S, Suite) @ #r & #r < #k)
+     | (Ex #p. BreakPQSig() @ #p & #p < #k)"
+
+lemma helper_sender_sk_cl_secrecy [reuse]:
+  "All S Suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, Suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> (Ex #r. RevealSenderKey(S, Suite) @ #r & #r < #k)
+     | (Ex #c. BreakClassicalSig() @ #c & #c < #k)"
+
+lemma helper_recip_sk_pq_secrecy [reuse]:
+  "All R Suite sk_pq sk_cl #g #k.
+     RecipientKeyGen(R, Suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> (Ex #r. RevealRecipientKey(R, Suite) @ #r & #r < #k)
+     | (Ex #p. BreakPQKEM() @ #p & #p < #k)"
+
+lemma helper_recip_sk_cl_secrecy [reuse]:
+  "All R Suite sk_pq sk_cl #g #k.
+     RecipientKeyGen(R, Suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> (Ex #r. RevealRecipientKey(R, Suite) @ #r & #r < #k)
+     | (Ex #c. BreakClassicalKEM() @ #c & #c < #k)"
+
+lemma helper_sig_auth [reuse]:
+  "All S R Suite Ctx body #i.
+     VerifiedSig(S, R, Suite, Ctx, body) @ #i
+   ==> (Ex #j. SignedBody(S, R, Suite, Ctx, body) @ #j & #j < #i)
+     | (Ex #r. RevealSenderKey(S, Suite) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalSig() @ #c & BreakPQSig() @ #p & #c < #i & #p < #i)"
+
+/* ---------------- Security Lemmas ---------------- */
+
+/* L0: Anti-vacuity reachability sanity check */
+lemma L0_reachable_open:
+  exists-trace
+  "Ex S R Suite Ctx m #i #j.
+     Seal(S, R, Suite, Ctx, m) @ #i
+   & OpenLive(S, R, Suite, Ctx, m) @ #j
+   & #i < #j
+   & not(Ex #r. RevealSenderKey(S, Suite) @ #r)
+   & not(Ex #r. RevealRecipientKey(R, Suite) @ #r)"
+
+/* L0b: Post-facto compromise reachability (confirming #j < #r does not break L1/L2) */
+lemma L0b_post_facto_compromise_reachable:
+  exists-trace
+  "Ex S R Suite Ctx m #i #j #rs #rr.
+     Seal(S, R, Suite, Ctx, m) @ #i
+   & OpenLive(S, R, Suite, Ctx, m) @ #j
+   & RevealSenderKey(S, Suite) @ #rs
+   & RevealRecipientKey(R, Suite) @ #rr
+   & #i < #j
+   & #j < #rs
+   & #j < #rr"
+
+/* L1: Hybrid HNDL Confidentiality (strongest-link: breaking ONLY classical OR ONLY PQ is insufficient) */
+lemma L1_hybrid_confidentiality [reuse]:
+  "All S R Suite m #s #k.
+     SecretPayload(S, R, Suite, m) @ #s & K(m) @ #k
+   ==> (Ex #r. RevealRecipientKey(R, Suite) @ #r & #r < #k)
+     | (Ex #c #p. BreakClassicalKEM() @ #c & BreakPQKEM() @ #p & #c < #k & #p < #k)"
+
+lemma helper_aead_binds_parties [reuse]:
+  "All S1 R1 Suite m sid2 rid2 hdr2 k_pq k_cl pk_pq ct_pq pk_cl ct_cl #s #k.
+     SecretPayload(S1, R1, Suite, m) @ #s
+   & K(senc(<m, hdr2>, kdf(k_pq, k_cl, pk_pq, ct_pq, pk_cl, ct_cl, sid2, rid2, hdr2))) @ #k
+   ==> (Ex #j. SealedFor(S1, R1, Suite, sid2, rid2, m) @ #j & #j < #k)
+     | (Ex #r. RevealRecipientKey(R1, Suite) @ #r & #r < #k)
+     | (Ex #c #p. BreakClassicalKEM() @ #c & BreakPQKEM() @ #p & #c < #k & #p < #k)"
+
+/* L2: Sender Authentication & Context Binding */
+lemma L2_sender_auth_and_context_agreement:
+  "All S R Suite Ctx m #i.
+     OpenLive(S, R, Suite, Ctx, m) @ #i
+   ==> (Ex #j. Seal(S, R, Suite, Ctx, m) @ #j & #j < #i)
+     | (Ex #r. RevealSenderKey(S, Suite) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalSig() @ #c & BreakPQSig() @ #p & #c < #i & #p < #i)"
+
+/* L2b: Anti-Surreptitious-Forwarding (even if S2 is compromised, S2 cannot re-sign S1's confidential ciphertext) */
+lemma L2b_anti_surreptitious_forwarding:
+  "All S1 S2 R1 R2 Suite Ctx m #s #i.
+     SecretPayload(S1, R1, Suite, m) @ #s
+   & OpenLive(S2, R2, Suite, Ctx, m) @ #i
+   ==> (S1 = S2 & R1 = R2)
+     | (Ex #r. RevealRecipientKey(R1, Suite) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalKEM() @ #c & BreakPQKEM() @ #p & #c < #i & #p < #i)"
+
+/* L3: Monotonic Suite Retirement (No-Resurrection in live mode) */
+lemma L3_no_suite_resurrection_live:
+  "All S R Suite Ctx m #r #i.
+     RetireSuite(R, Suite) @ #r & OpenLive(S, R, Suite, Ctx, m) @ #i
+   ==> #i < #r"
+
+end

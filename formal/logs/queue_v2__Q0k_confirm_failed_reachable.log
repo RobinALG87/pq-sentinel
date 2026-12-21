@@ -1,0 +1,1247 @@
+Run set 2026-12-21 (queue runner) - raw Tamarin log, written by the queue run script
+model_file: queue_outbox_v1.spthy
+model_sha256: d144f316be3cc1e0f194698d4fc691a11d11900c6f5fb664a19beb32431fd6bd
+container: tam_queue__Q0k_confirm_
+lemma_selection: --prove=Q0k_confirm_failed_reachable
+timeout_s: 120 (hard deadline 23:55 local)
+start_local: 2026-12-21T23:34:24
+command: docker run --rm --name tam_queue__Q0k_confirm_ --cpus=4 -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" infsec/tamarin-prover:latest +RTS -N4 -RTS --prove=Q0k_confirm_failed_reachable /work/queue_outbox_v1.spthy
+--- tamarin stdout+stderr follows ---
+maude tool: 'maude'
+ checking version: 2.7.1. OK.
+ checking installation: OK.
+SAPIC tool: 'sapic'
+Checking availablity ...  solved goal nr. 0 (directly):
+    ReplayConfirmIntent( m, d.1, v.2 ) @ #q.3
+  solved goal nr. 1 (directly): ConfirmFailed( m, d.1, v.2 ) @ #x.4
+  solved goal nr. 0 (directly): AdmitDone( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    ConfirmIntent( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly): Fenced( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    Outbox( t.1, t.2, t.3, t.4, t.5 ) ▶₀ #i
+  solved goal nr. 2 (directly):
+    Fenced( ~c.6, $m.6, f.6, t.4 ) ▶₀ #vr.5
+  solved goal nr. 2 (directly):
+    Outbox( $m.7, 'PENDING', t.3, t.4, t.5 ) ▶₀ #vr.6
+  solved goal nr. 2 (directly):
+    AdmitDone( ~c.6, $m.6, t.3, t.4 ) ▶₀ #vr.5
+  solved goal nr. 4 (directly):
+    Fenced( ~c.6, $m.6, f.10, t.4 ) ▶₀ #vr.9
+  solved goal nr. 0 (directly): ReplayDone( t.1, t.2, t.3 ) ▶₀ #i
+  solved goal nr. 2 (directly):
+    Fenced( ~c.5, $m.5, f.5, v.5 ) ▶₀ #vr.4
+  solved goal nr. 4 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.13, v.13, env.13 ) ▶₀ #vr.12
+  solved goal nr. 2 (directly):
+    ReplayDone( ~c.6, $m.6, t.3 ) ▶₀ #vr.5
+  solved goal nr. 0 (directly): !KU( ~t.1 ) @ #i
+  solved goal nr. 6 (directly):
+    Fenced( ~c.6, $m.6, f.10, v.10 ) ▶₀ #vr.9
+  solved goal nr. 0 (directly): !KU( fst(t.1) ) @ #i
+  solved goal nr. 2 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.7, v.7, env.7 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( h(t.1) ) @ #i
+  solved goal nr. 2 (directly):
+    Outbox( $m.7, 'PUBLISHED', t.3, t.4, t.5 ) ▶₀ #vr.6
+  solved goal nr. 9 (directly):
+    Outbox( $m.7, 'PENDING', t.3, t.4, t.5 ) ▶₀ #vr.12
+  solved goal nr. 4 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.7, v.7, env.7 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( snd(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( vnext(t.1) ) @ #i
+  solved goal nr. 11 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.15, v.15, env.15 ) ▶₀ #vr.14
+  solved goal nr. 2 (directly):
+    ConfirmIntent( ~c.7, $m.7, t.3, t.4 ) ▶₀ #vr.6
+  solved goal nr. 3 (directly):
+    Outbox( $m.7, 'PUBLISHED', t.3, t.4, t.5 ) ▶₁ #vr.6
+  solved goal nr. 5 (directly):
+    AdmitDone( ~c.7, $m.7, t.3, t.4 ) ▶₀ #vr.12
+  solved goal nr. 7 (directly):
+    Outbox( $m.7, 'PENDING', h(f.17), t.4, t.5 ) ▶₀ #vr.14
+  solved goal nr. 9 (directly):
+    Fenced( ~c.7, $m.7, ~env.19, 'v0' ) ▶₀ #vr.16
+  solved goal nr. 9 (directly):
+    Fenced( ~c.7, $m.7, ~new.19, vnext(v.19) ) ▶₀ #vr.16
+  solved goal nr. 9 (directly):
+    Fenced( ~c.7, $m.7, ~new.19, vnext(v.19) ) ▶₀ #vr.16
+  solved goal nr. 9 (directly):
+    Fenced( ~c.7, $m.7, ~new.19, vnext(v.19) ) ▶₀ #vr.16
+  solved goal nr. 9 (directly):
+    Fenced( ~c.7, $m.7, ~new.19, vnext(v.19) ) ▶₀ #vr.16
+  solved goal nr. 11 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.19, v.19, env.19 ) ▶₀ #vr.18
+  solved goal nr. 11 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.19, v.19, env.19 ) ▶₀ #vr.18
+  solved goal nr. 11 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.19, v.19, env.19 ) ▶₀ #vr.18
+  solved goal nr. 11 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.19, v.19, env.19 ) ▶₀ #vr.18
+  solved goal nr. 3 (directly):
+    Outbox( $m.7, 'PUBLISHED', t.3, t.4, t.5 ) ▶₁ #vr.6
+  solved goal nr. 5 (directly):
+    ReplayDone( ~c.7, $m.7, t.3 ) ▶₀ #vr.12
+  solved goal nr. 9 (directly):
+    Outbox( $m.7, 'PENDING', h(f.19), t.4, t.5 ) ▶₀ #vr.16
+  solved goal nr. 11 (directly):
+    Fenced( ~c.7, $m.7, ~env.21, v.19 ) ▶₀ #vr.18
+  solved goal nr. 11 (directly):
+    Fenced( ~c.7, $m.7, ~new.21, v.19 ) ▶₀ #vr.18
+  solved goal nr. 11 (directly):
+    Fenced( ~c.7, $m.7, ~new.21, v.19 ) ▶₀ #vr.18
+  solved goal nr. 13 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.21, v.21, env.21 ) ▶₀ #vr.20
+  solved goal nr. 13 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.21, v.21, env.21 ) ▶₀ #vr.20
+  solved goal nr. 11 (precomputed): !KU( h(~env.15) ) @ #vk.10
+  solved goal nr. 12 (precomputed): !KU( h(~new.15) ) @ #vk.10
+  solved goal nr. 12 (precomputed): !KU( h(~new.15) ) @ #vk.10
+  solved goal nr. 12 (precomputed): !KU( h(~new.15) ) @ #vk.10
+  solved goal nr. 3 (precomputed): ReplayDone( ~c, $m, d ) ▶₀ #q
+  solved goal nr. 16 (directly): InboxCommit( h(f.3) ) @ #a.13
+  solved goal nr. 16 (directly): InboxCommit( h(f.3) ) @ #a.13
+  solved goal nr. 6 (precomputed):
+    ConfirmIntent( ~c.1, $m, h(f), v ) ▶₀ #x
+  solved goal nr. 6 (precomputed):
+    ConfirmIntent( ~c.1, $m, h(f), v ) ▶₀ #x
+  solved goal nr. 29 (directly): InboxCommit( h(f) ) @ #a.19
+  solved goal nr. 29 (directly): InboxCommit( h(f) ) @ #a.19
+  solved goal nr. 29 (directly): InboxCommit( h(f) ) @ #a.19
+  solved goal nr. 29 (directly): InboxCommit( h(f) ) @ #a.19
+  solved goal nr. 7 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v ) @ #w
+  solved goal nr. 19 (precomputed): Fenced( ~c, $m, f, v ) ▶₀ #a
+  solved goal nr. 19 (precomputed): Fenced( ~c, $m, f, v ) ▶₀ #a
+  solved goal nr. 7 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v ) @ #w
+  solved goal nr. 31 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v, env ) ▶₀ #w
+  solved goal nr. 31 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v, env ) ▶₀ #w
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 7 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v ) @ #w
+  solved goal nr. 7 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v ) @ #w
+  solved goal nr. 19 (precomputed): Fenced( ~c, $m, f, v ) ▶₀ #a
+  solved goal nr. 19 (precomputed): Fenced( ~c, $m, f, v ) ▶₀ #a
+  solved goal nr. 31 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 36 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), v, env.1 ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.1
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 36 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), v, env.1 ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.1
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), 'v0' ) @ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 31 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), v ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 36 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~env), v ) ▶₀ #w.1
+  solved goal nr. 36 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), v, env.1 ) ▶₀ #w.1
+  solved goal nr. 47 (directly): InboxCommit( h(~env) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.2
+  solved goal nr. 47 (directly): InboxCommit( h(~env) ) @ #a.21
+  solved goal nr. 46 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #w.2
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), v, env.1 ) ▶₁ #w.1
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), v, env.1 ) ▶₁ #w.1
+  solved goal nr. 37 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~new), v.1 ) ▶₀ #w.1
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 48 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 48 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.2
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 38 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~new), v.1 ) ▶₀ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.2
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 38 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~new), v.1 ) ▶₀ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.2
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), v ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.2
+  solved goal nr. 36 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~env), v ) ▶₀ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v.1 ) @ #w.1
+  solved goal nr. 36 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), v, env.1 ) ▶₀ #w.1
+  solved goal nr. 47 (directly): InboxCommit( h(~env) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.2
+  solved goal nr. 47 (directly): InboxCommit( h(~env) ) @ #a.21
+  solved goal nr. 46 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #w.2
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), v, env.1 ) ▶₁ #w.1
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), v, env.1 ) ▶₁ #w.1
+  solved goal nr. 37 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~new), v.1 ) ▶₀ #w.1
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 48 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 48 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.2
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 38 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~new), v.1 ) ▶₀ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.2
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 38 (precomputed):
+    ConfirmIntent( ~c.2, $m, h(~new), v.1 ) ▶₀ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₀ #w.1
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 49 (directly): InboxCommit( h(~new) ) @ #a.21
+  solved goal nr. 28 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.2
+  solved goal nr. 50 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), vnext(v), env ) ▶₀ #w.2
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~new), v.1, env ) ▶₁ #w.1
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~env), v.1 ) ▶₀ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), 'v0' ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~env), v.1 ) ▶₀ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), 'v0' ) @ #w.2
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 48 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 7 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v.1 ) @ #w
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~env), v.1 ) ▶₀ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), 'v0' ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), v, env.1 ) ▶₁ #w.1
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 42 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v.1, env ) ▶₀ #w
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~env), v.1 ) @ #w.1
+  solved goal nr. 17 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~env), v.1 ) ▶₀ #w.1
+  solved goal nr. 47 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~env), v.1, env.1 ) ▶₀ #w.1
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 58 (directly): InboxCommit( h(~env) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), 'v0' ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 59 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PUBLISHED', h(~new), v.2, env ) ▶₀ #w.1
+  solved goal nr. 49 (precomputed):
+    ConfirmIntent( ~c.3, $m.1, h(~new), v.2 ) ▶₀ #w.1
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 60 (directly): InboxCommit( h(~new) ) @ #a.26
+  solved goal nr. 30 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 40 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #w.1
+  solved goal nr. 29 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.1
+  solved goal nr. 43 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #w.1
+  solved goal nr. 34 (precomputed): !KU( ~env ) @ #vk.4
+failed with exit code 1
+
+SAPIC not found.
+SAPIC files will not be supported.
+
+Detailed results from testing 'which'
+ command: which sapic
+ stdin:   
+ stdout:
+
+ stderr:
+
+
+theory queue_outbox_v1 begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, snd/1, vnext/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+
+
+rule (modulo E) Enqueue_Outbox:
+   [ Fr( ~env ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~env), 'v0' ), Enqueued( $m, h(~env) ),
+  OnlyOnce( <'enqueue', $m> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~env), 'v0', ~env ), Out( <$m, ~env> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ) ]
+  --[ RowWrite( $m, 'PUBLISHED', d, v ), Published( $m, d, v ) ]->
+   [ Outbox( $m, 'PUBLISHED', d, v, env ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Mark_Unresolved_From_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ) ]
+  --[ RowWrite( $m, 'UNRESOLVED', d, v ), MarkedUnresolved( $m, d, v ) ]->
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Mark_Unresolved_From_Published:
+   [ Outbox( $m, 'PUBLISHED', d, v, env ) ]
+  --[ RowWrite( $m, 'UNRESOLVED', d, v ), MarkedUnresolved( $m, d, v ) ]->
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reissue_From_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ), Fr( ~new ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~new), vnext(v) ),
+  Reissued( $m, h(~new), vnext(v) ), OnlyOnce( <'reissue', $m, v> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~new), vnext(v), ~new ), Out( <$m, ~new> ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reissue_From_Unresolved:
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ), Fr( ~new ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~new), vnext(v) ),
+  Reissued( $m, h(~new), vnext(v) ), OnlyOnce( <'reissue', $m, v> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~new), vnext(v), ~new ), Out( <$m, ~new> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Confirm_Fenced:
+   [ Outbox( $m, 'PUBLISHED', d, v, env ), In( <d_in, v_in> ) ]
+  --[
+  RowWrite( $m, 'CONFIRMED', d, v ), Eq( d_in, d ), Eq( v_in, v ),
+  Confirmed( $m, d, v )
+  ]->
+   [ Outbox( $m, 'CONFIRMED', d, v, env ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Pass_Published:
+   [ In( <$m, f, v> ), Fr( ~c ) ]
+  --[ ReadRow( $m, 'PUBLISHED', h(f), v ), FencePassed( $m, h(f), v ) ]->
+   [ Fenced( ~c, $m, f, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Pass_Confirmed:
+   [ In( <$m, f, v> ), Fr( ~c ) ]
+  --[ ReadRow( $m, 'CONFIRMED', h(f), v ), FencePassed( $m, h(f), v ) ]->
+   [ Fenced( ~c, $m, f, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Ack_Unresolved_InInbox:
+   [ In( <$m, f, d, v> ) ]
+  --[
+  ReadRow( $m, 'UNRESOLVED', d, v ), InboxHas( h(f) ),
+  AckDuplicateUnresolved( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Ack_Stale_InInbox:
+   [ In( <$m, f, st, d, v> ) ]
+  --[
+  ReadRow( $m, st, d, v ), Neq( st, 'UNRESOLVED' ), Neq( d, h(f) ),
+  InboxHas( h(f) ), AckStaleInInbox( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Reject_Stale:
+   [ In( <$m, f, st, d, v> ) ]
+  --[ ReadRow( $m, st, d, v ), Neq( d, h(f) ), RejectedStale( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Reject_Unknown:
+   [ In( <$m, f> ) ]
+  --[ ReadNoRow( $m ), RejectedUnknown( $m, h(f) ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Inbox_Admit:
+   [ Fenced( ~c, $m, f, v ) ]
+  --[
+  InboxCommit( h(f) ), OnlyOnce( <'inbox', h(f)> ), Admitted( $m, h(f) ),
+  AdmittedAtVersion( $m, h(f), v )
+  ]->
+   [ AdmitDone( ~c, $m, h(f), v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Inbox_Replay:
+   [ Fenced( ~c, $m, f, v ) ]
+  --[ InboxHas( h(f) ), ReplayDetected( $m, h(f) ) ]->
+   [ ReplayDone( ~c, $m, h(f) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Match_Published:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'PUBLISHED', d, v ) ]->
+   [ ConfirmIntent( ~c, $m, d, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Already_Confirmed:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'CONFIRMED', d, v ), ConsumerIdempotent( $m, d, v ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Changed:
+   [ AdmitDone( ~c, $m, d, v ), In( <st2, d2, v2> ) ]
+  --[
+  ReadRow( $m, st2, d2, v2 ), Neq( <d2, v2>, <d, v> ),
+  AdmittedUnresolved( $m, d )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Same_Unresolved:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'UNRESOLVED', d, v ), AdmittedUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Same_Pending:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'PENDING', d, v ), AdmittedUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Published:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'PUBLISHED', d, v ), ReplayConfirmIntent( $m, d, v ) ]->
+   [ ConfirmIntent( ~c, $m, d, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Confirmed:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'CONFIRMED', d, v ), DuplicateSafe( $m, d, v ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Pending:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'PENDING', d, v ), DuplicateUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Unresolved:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'UNRESOLVED', d, v ), DuplicateUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Moved:
+   [ ReplayDone( ~c, $m, d ), In( <st, d2, v2> ) ]
+  --[ ReadRow( $m, st, d2, v2 ), Neq( d2, d ), DuplicateUnresolved( $m, d )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Consumer_Confirm:
+   [ ConfirmIntent( ~c, $m, d, v ), Outbox( $m, 'PUBLISHED', d, v, env ) ]
+  --[
+  RowWrite( $m, 'CONFIRMED', d, v ), Confirmed( $m, d, v ),
+  ConsumerConfirmed( $m, d, v )
+  ]->
+   [ Outbox( $m, 'CONFIRMED', d, v, env ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Consumer_Confirm_Failed:
+   [ ConfirmIntent( ~c, $m, d, v ) ] --[ ConfirmFailed( $m, d, v ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+restriction Read_Returns_Written:
+  "∀ m st d v #r.
+    (ReadRow( m, st, d, v ) @ #r) ⇒
+    (∃ #w. (RowWrite( m, st, d, v ) @ #w) ∧ (#w < #r))"
+
+restriction Inbox_Lookup:
+  "∀ d #r.
+    (InboxHas( d ) @ #r) ⇒ (∃ #a. (InboxCommit( d ) @ #a) ∧ (#a < #r))"
+
+restriction No_Row_Yet:
+  "∀ m #r.
+    (ReadNoRow( m ) @ #r) ⇒
+    (¬(∃ st d v #w. (RowWrite( m, st, d, v ) @ #w) ∧ (#w < #r)))"
+  // safety formula
+
+restriction Inequality:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+restriction OnlyOnceRestriction:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+lemma Q0a_reachable:
+  exists-trace
+  "∃ m d #e #p #a #c.
+    ((((((Enqueued( m, d ) @ #e) ∧ (Published( m, d, 'v0' ) @ #p)) ∧
+        (Admitted( m, d ) @ #a)) ∧
+       (ConsumerConfirmed( m, d, 'v0' ) @ #c)) ∧
+      (#e < #p)) ∧
+     (#p < #a)) ∧
+    (#a < #c)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d #e #p #a #c.
+  (Enqueued( m, d ) @ #e) ∧
+  (Published( m, d, 'v0' ) @ #p) ∧
+  (Admitted( m, d ) @ #a) ∧
+  (ConsumerConfirmed( m, d, 'v0' ) @ #c)
+ ∧
+  (#e < #p) ∧ (#p < #a) ∧ (#a < #c)"
+*/
+by sorry
+
+lemma Q0b_reissue_then_confirm_reachable:
+  exists-trace
+  "∃ m d2 #k #p #a #c.
+    ((((((Reissued( m, d2, vnext('v0') ) @ #k) ∧
+         (Published( m, d2, vnext('v0') ) @ #p)) ∧
+        (Admitted( m, d2 ) @ #a)) ∧
+       (ConsumerConfirmed( m, d2, vnext('v0') ) @ #c)) ∧
+      (#k < #p)) ∧
+     (#p < #a)) ∧
+    (#a < #c)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d2 #k #p #a #c.
+  (Reissued( m, d2, vnext('v0') ) @ #k) ∧
+  (Published( m, d2, vnext('v0') ) @ #p) ∧
+  (Admitted( m, d2 ) @ #a) ∧
+  (ConsumerConfirmed( m, d2, vnext('v0') ) @ #c)
+ ∧
+  (#k < #p) ∧ (#p < #a) ∧ (#a < #c)"
+*/
+by sorry
+
+lemma Q0c_replay_path_confirms_reachable:
+  exists-trace
+  "∃ m d #a #r #q #c.
+    ((((((Admitted( m, d ) @ #a) ∧ (ReplayDetected( m, d ) @ #r)) ∧
+        (ReplayConfirmIntent( m, d, 'v0' ) @ #q)) ∧
+       (ConsumerConfirmed( m, d, 'v0' ) @ #c)) ∧
+      (#a < #r)) ∧
+     (#r < #q)) ∧
+    (#q < #c)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d #a #r #q #c.
+  (Admitted( m, d ) @ #a) ∧
+  (ReplayDetected( m, d ) @ #r) ∧
+  (ReplayConfirmIntent( m, d, 'v0' ) @ #q) ∧
+  (ConsumerConfirmed( m, d, 'v0' ) @ #c)
+ ∧
+  (#a < #r) ∧ (#r < #q) ∧ (#q < #c)"
+*/
+by sorry
+
+lemma Q0d_ack_duplicate_unresolved_reachable:
+  exists-trace
+  "∃ m d #a #u #x.
+    ((((AdmittedAtVersion( m, d, 'v0' ) @ #a) ∧
+       (MarkedUnresolved( m, d, 'v0' ) @ #u)) ∧
+      (AckDuplicateUnresolved( m, d ) @ #x)) ∧
+     (#a < #u)) ∧
+    (#u < #x)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d #a #u #x.
+  (AdmittedAtVersion( m, d, 'v0' ) @ #a) ∧
+  (MarkedUnresolved( m, d, 'v0' ) @ #u) ∧
+  (AckDuplicateUnresolved( m, d ) @ #x)
+ ∧
+  (#a < #u) ∧ (#u < #x)"
+*/
+by sorry
+
+lemma Q0e_ack_stale_in_inbox_reachable:
+  exists-trace
+  "∃ m d d2 #a #k #x.
+    ((((AdmittedAtVersion( m, d, 'v0' ) @ #a) ∧
+       (Reissued( m, d2, vnext('v0') ) @ #k)) ∧
+      (AckStaleInInbox( m, d ) @ #x)) ∧
+     (#a < #k)) ∧
+    (#k < #x)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d d2 #a #k #x.
+  (AdmittedAtVersion( m, d, 'v0' ) @ #a) ∧
+  (Reissued( m, d2, vnext('v0') ) @ #k) ∧
+  (AckStaleInInbox( m, d ) @ #x)
+ ∧
+  (#a < #k) ∧ (#k < #x)"
+*/
+by sorry
+
+lemma Q0f_superseded_payload_admitted_reachable:
+  exists-trace
+  "∃ m d d2 #j #f #u #k #a #x.
+    ((((((((((Published( m, d, 'v0' ) @ #j) ∧
+             (FencePassed( m, d, 'v0' ) @ #f)) ∧
+            (MarkedUnresolved( m, d, 'v0' ) @ #u)) ∧
+           (Reissued( m, d2, vnext('v0') ) @ #k)) ∧
+          (AdmittedAtVersion( m, d, 'v0' ) @ #a)) ∧
+         (AdmittedUnresolved( m, d ) @ #x)) ∧
+        (#j < #f)) ∧
+       (#f < #u)) ∧
+      (#u < #k)) ∧
+     (#k < #a)) ∧
+    (#a < #x)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d d2 #j #f #u #k #a #x.
+  (Published( m, d, 'v0' ) @ #j) ∧
+  (FencePassed( m, d, 'v0' ) @ #f) ∧
+  (MarkedUnresolved( m, d, 'v0' ) @ #u) ∧
+  (Reissued( m, d2, vnext('v0') ) @ #k) ∧
+  (AdmittedAtVersion( m, d, 'v0' ) @ #a) ∧
+  (AdmittedUnresolved( m, d ) @ #x)
+ ∧
+  (#j < #f) ∧ (#f < #u) ∧ (#u < #k) ∧ (#k < #a) ∧ (#a < #x)"
+*/
+by sorry
+
+lemma Q0f2_superseded_admitted_minimal_reachable:
+  exists-trace
+  "∃ m d d2 #k #a #x.
+    (((Reissued( m, d2, vnext('v0') ) @ #k) ∧
+      (AdmittedAtVersion( m, d, 'v0' ) @ #a)) ∧
+     (AdmittedUnresolved( m, d ) @ #x)) ∧
+    (#k < #a)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d d2 #k #a #x.
+  (Reissued( m, d2, vnext('v0') ) @ #k) ∧
+  (AdmittedAtVersion( m, d, 'v0' ) @ #a) ∧
+  (AdmittedUnresolved( m, d ) @ #x)
+ ∧
+  #k < #a"
+*/
+by sorry
+
+lemma Q0g_two_digests_of_one_msg_admitted_reachable:
+  exists-trace
+  "∃ m d d2 #a1 #k #a2.
+    ((((AdmittedAtVersion( m, d, 'v0' ) @ #a1) ∧
+       (Reissued( m, d2, vnext('v0') ) @ #k)) ∧
+      (AdmittedAtVersion( m, d2, vnext('v0') ) @ #a2)) ∧
+     (#a1 < #k)) ∧
+    (#k < #a2)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d d2 #a1 #k #a2.
+  (AdmittedAtVersion( m, d, 'v0' ) @ #a1) ∧
+  (Reissued( m, d2, vnext('v0') ) @ #k) ∧
+  (AdmittedAtVersion( m, d2, vnext('v0') ) @ #a2)
+ ∧
+  (#a1 < #k) ∧ (#k < #a2)"
+*/
+by sorry
+
+lemma Q0h_duplicate_safe_reachable:
+  exists-trace
+  "∃ m d v #c #x.
+    ((ConsumerConfirmed( m, d, v ) @ #c) ∧ (DuplicateSafe( m, d, v ) @ #x)) ∧
+    (#c < #x)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d v #c #x.
+  (ConsumerConfirmed( m, d, v ) @ #c) ∧ (DuplicateSafe( m, d, v ) @ #x)
+ ∧
+  #c < #x"
+*/
+by sorry
+
+lemma Q0i_replay_duplicate_unresolved_reachable:
+  exists-trace
+  "∃ m d #a #x.
+    ((Admitted( m, d ) @ #a) ∧ (DuplicateUnresolved( m, d ) @ #x)) ∧
+    (#a < #x)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d #a #x.
+  (Admitted( m, d ) @ #a) ∧ (DuplicateUnresolved( m, d ) @ #x) ∧ #a < #x"
+*/
+by sorry
+
+lemma Q0j_admit_idempotent_reachable:
+  exists-trace "∃ m d v #x. ConsumerIdempotent( m, d, v ) @ #x"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d v #x. (ConsumerIdempotent( m, d, v ) @ #x)"
+*/
+by sorry
+
+lemma Q0k_confirm_failed_reachable:
+  exists-trace
+  "∃ m d v #q #x.
+    (ReplayConfirmIntent( m, d, v ) @ #q) ∧ (ConfirmFailed( m, d, v ) @ #x)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d v #q #x.
+  (ReplayConfirmIntent( m, d, v ) @ #q) ∧ (ConfirmFailed( m, d, v ) @ #x)"
+*/
+simplify
+solve( ReplayDone( ~c, $m, d ) ▶₀ #q )
+  case Inbox_Replay_case_1
+  solve( ConfirmIntent( ~c.1, $m, h(f), v ) ▶₀ #x )
+    case Reread_Admit_Match_Published_case_1
+    solve( RowWrite( $m, 'PUBLISHED', h(f), v ) @ #w )
+      case Publish_Pending
+      solve( Outbox( $m, 'PENDING', h(f), v, env ) ▶₀ #w )
+        case Enqueue_Outbox
+        solve( RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.1 )
+          case Publish_Pending
+          solve( Outbox( $m, 'PENDING', h(~env), v, env.1 ) ▶₀ #w.1 )
+            case Enqueue_Outbox
+            solve( RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.1 )
+              case Publish_Pending
+              solve( Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #w.1 )
+                case Enqueue_Outbox
+                solve( RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.1 )
+                  case Publish_Pending
+                  solve( Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #w.1 )
+                    case Enqueue_Outbox
+                    solve( !KU( ~env ) @ #vk.4 )
+                      case Enqueue_Outbox
+                      SOLVED // trace found
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma Q0l_rejected_stale_reachable:
+  exists-trace
+  "∃ m d d2 #e #k #x.
+    (((Enqueued( m, d ) @ #e) ∧ (Reissued( m, d2, vnext('v0') ) @ #k)) ∧
+     (RejectedStale( m, d ) @ #x)) ∧
+    (#k < #x)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d d2 #e #k #x.
+  (Enqueued( m, d ) @ #e) ∧
+  (Reissued( m, d2, vnext('v0') ) @ #k) ∧
+  (RejectedStale( m, d ) @ #x)
+ ∧
+  #k < #x"
+*/
+by sorry
+
+lemma Q0m_rejected_unknown_reachable:
+  exists-trace "∃ m d #x. RejectedUnknown( m, d ) @ #x"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d #x. (RejectedUnknown( m, d ) @ #x)"
+*/
+by sorry
+
+lemma Q0n_mark_unresolved_from_pending_reachable:
+  exists-trace
+  "∃ m d d2 #e #u #k.
+    (((((Enqueued( m, d ) @ #e) ∧ (MarkedUnresolved( m, d, 'v0' ) @ #u)) ∧
+       (Reissued( m, d2, vnext('v0') ) @ #k)) ∧
+      (#e < #u)) ∧
+     (#u < #k)) ∧
+    (¬(∃ v #p. Published( m, d, v ) @ #p))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d d2 #e #u #k.
+  (Enqueued( m, d ) @ #e) ∧
+  (MarkedUnresolved( m, d, 'v0' ) @ #u) ∧
+  (Reissued( m, d2, vnext('v0') ) @ #k)
+ ∧
+  (#e < #u) ∧ (#u < #k) ∧ (∀ v #p. (Published( m, d, v ) @ #p) ⇒ ⊥)"
+*/
+by sorry
+
+lemma Q0o_operator_confirm_reachable:
+  exists-trace
+  "∃ m d v #c.
+    (Confirmed( m, d, v ) @ #c) ∧
+    (¬(∃ #k. ConsumerConfirmed( m, d, v ) @ #k))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ m d v #c.
+  (Confirmed( m, d, v ) @ #c)
+ ∧
+  ∀ #k. (ConsumerConfirmed( m, d, v ) @ #k) ⇒ ⊥"
+*/
+by sorry
+
+lemma Q1_confirm_requires_publish:
+  all-traces
+  "∀ m d v #i.
+    (Confirmed( m, d, v ) @ #i) ⇒
+    (∃ #j. (Published( m, d, v ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v #i.
+  (Confirmed( m, d, v ) @ #i)
+ ∧
+  ∀ #j. (Published( m, d, v ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma Q2_no_confirm_after_supersede:
+  all-traces
+  "∀ m d v d2 #k #i.
+    ((Reissued( m, d2, vnext(v) ) @ #k) ∧ (Confirmed( m, d, v ) @ #i)) ⇒
+    (#i < #k)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v d2 #k #i.
+  (Reissued( m, d2, vnext(v) ) @ #k) ∧ (Confirmed( m, d, v ) @ #i)
+ ∧
+  ¬(#i < #k)"
+*/
+by sorry
+
+lemma Q5_admitted_digest_was_published:
+  all-traces
+  "∀ m d #a.
+    (Admitted( m, d ) @ #a) ⇒
+    (∃ v #j. (Published( m, d, v ) @ #j) ∧ (#j < #a))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d #a.
+  (Admitted( m, d ) @ #a)
+ ∧
+  ∀ v #j. (Published( m, d, v ) @ #j) ⇒ ¬(#j < #a)"
+*/
+by sorry
+
+lemma Q5b_superseded_admission_never_confirmed:
+  all-traces
+  "∀ m d v d2 #k #a.
+    (((Reissued( m, d2, vnext(v) ) @ #k) ∧
+      (AdmittedAtVersion( m, d, v ) @ #a)) ∧
+     (#k < #a)) ⇒
+    (¬(∃ #c. ConsumerConfirmed( m, d, v ) @ #c))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v d2 #k #a.
+  (Reissued( m, d2, vnext(v) ) @ #k) ∧ (AdmittedAtVersion( m, d, v ) @ #a)
+ ∧
+  (#k < #a) ∧ (∃ #c. (ConsumerConfirmed( m, d, v ) @ #c))"
+*/
+by sorry
+
+lemma Q6_consumer_confirms_only_inbox_digests:
+  all-traces
+  "∀ m d v #i.
+    (ConsumerConfirmed( m, d, v ) @ #i) ⇒
+    (∃ #a. (InboxCommit( d ) @ #a) ∧ (#a < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v #i.
+  (ConsumerConfirmed( m, d, v ) @ #i)
+ ∧
+  ∀ #a. (InboxCommit( d ) @ #a) ⇒ ¬(#a < #i)"
+*/
+by sorry
+
+/* All well-formedness checks were successful. */
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /work/queue_outbox_v1.spthy
+
+  Q0a_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0b_reissue_then_confirm_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0c_replay_path_confirms_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0d_ack_duplicate_unresolved_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0e_ack_stale_in_inbox_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0f_superseded_payload_admitted_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0f2_superseded_admitted_minimal_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0g_two_digests_of_one_msg_admitted_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0h_duplicate_safe_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0i_replay_duplicate_unresolved_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0j_admit_idempotent_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0k_confirm_failed_reachable (exists-trace): verified (13 steps)
+  Q0l_rejected_stale_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0m_rejected_unknown_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0n_mark_unresolved_from_pending_reachable (exists-trace): analysis incomplete (1 steps)
+  Q0o_operator_confirm_reachable (exists-trace): analysis incomplete (1 steps)
+  Q1_confirm_requires_publish (all-traces): analysis incomplete (1 steps)
+  Q2_no_confirm_after_supersede (all-traces): analysis incomplete (1 steps)
+  Q5_admitted_digest_was_published (all-traces): analysis incomplete (1 steps)
+  Q5b_superseded_admission_never_confirmed (all-traces): analysis incomplete (1 steps)
+  Q6_consumer_confirms_only_inbox_digests (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
+--- end of tamarin output ---
+EXIT_CODE=0
+run_status: COMPLETED
+end_local: 2026-12-21T23:34:32
+wall_clock_s: 7

@@ -1,0 +1,16 @@
+Run set 2026-12-21 (probe runner) - partial-deconstruction probe, written by pd_one.sh
+model_file: nc9_no_chunk_count.spthy
+model_sha256: 6c1b581f707b83b0dd81651160c6ed874f89a9ef340f40961ffada6db95137c9
+container: tam_pd_nc9_no_chunk
+start_utc: 2026-12-21T22:46:34Z
+command: docker run --rm --name tam_pd_nc9_no_chunk -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" -v "<local-path>\run\pd:/pd:ro" --cpus=4 --entrypoint /bin/sh infsec/tamarin-prover:latest /pd/pdcheck2.sh nc9_no_chunk_count.spthy
+method: tamarin-prover interactive on the file, then GET /thy/trace/1/overview/help; the Raw/Refined sources lines state whether deconstructions are complete
+--- probe output follows ---
+theory_file=nc9_no_chunk_count.spthy
+Raw sources (22 cases, deconstructions complete) 
+Refined sources (22 cases, deconstructions complete) 
+--- end of probe output ---
+EXIT_CODE=0
+run_status: COMPLETED
+end_utc: 2026-12-21T22:46:43Z
+wall_clock_s: 9

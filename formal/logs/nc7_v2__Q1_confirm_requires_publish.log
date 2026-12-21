@@ -1,0 +1,461 @@
+Run set 2026-12-21 (queue runner) - raw Tamarin log, written by the queue run script
+model_file: nc7_no_confirm_fence.spthy
+model_sha256: 16bc6bcb478e8a90dc7ea503dae5db8c8ee08dee774e3e0f13e93e43f0fda0ab
+container: tam_nc7_no_Q1_confirm_r
+lemma_selection: --prove=Q1_confirm_requires_publish
+timeout_s: 240 (hard deadline 23:55 local)
+start_local: 2026-12-21T23:37:28
+command: docker run --rm --name tam_nc7_no_Q1_confirm_r --cpus=4 -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" infsec/tamarin-prover:latest +RTS -N4 -RTS --prove=Q1_confirm_requires_publish /work/nc7_no_confirm_fence.spthy
+--- tamarin stdout+stderr follows ---
+maude tool: 'maude'
+ checking version: 2.7.1. OK.
+ checking installation: OK.
+SAPIC tool: 'sapic'
+Checking availablity ...  solved goal nr. 0 (directly): AdmitDone( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    ConfirmIntent( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly): Fenced( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    Outbox( t.1, t.2, t.3, t.4, t.5 ) ▶₀ #i
+  solved goal nr. 0 (directly): ReplayDone( t.1, t.2, t.3 ) ▶₀ #i
+  solved goal nr. 0 (directly): !KU( ~t.1 ) @ #i
+  solved goal nr. 0 (directly): !KU( fst(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( h(t.1) ) @ #i
+  solved goal nr. 2 (directly):
+    Outbox( $m.7, 'PENDING', t.3, t.4, t.5 ) ▶₀ #vr.6
+  solved goal nr. 2 (directly):
+    Fenced( ~c.6, $m.6, f.6, t.4 ) ▶₀ #vr.5
+  solved goal nr. 4 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.13, v.13, env.13 ) ▶₀ #vr.12
+  solved goal nr. 0 (directly): !KU( snd(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( vnext(t.1) ) @ #i
+  solved goal nr. 2 (directly):
+    Fenced( ~c.5, $m.5, f.5, v.5 ) ▶₀ #vr.4
+  solved goal nr. 2 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.7, v.7, env.7 ) ▶₀ #vr.6
+  solved goal nr. 2 (directly):
+    AdmitDone( ~c.6, $m.6, t.3, t.4 ) ▶₀ #vr.5
+  solved goal nr. 2 (directly):
+    ConfirmIntent( ~c.7, $m.7, d_in.7, v_in.7 ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    AdmitDone( ~c.7, $m.7, d_in.7, v_in.7 ) ▶₀ #vr.12
+  solved goal nr. 4 (directly):
+    Fenced( ~c.6, $m.6, f.10, t.4 ) ▶₀ #vr.9
+  solved goal nr. 7 (directly):
+    Fenced( ~c.7, $m.7, f.15, v_in.7 ) ▶₀ #vr.14
+  solved goal nr. 2 (directly):
+    ReplayDone( ~c.6, $m.6, t.3 ) ▶₀ #vr.5
+  solved goal nr. 4 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.7, v.7, env.7 ) ▶₀ #vr.6
+  solved goal nr. 6 (directly):
+    Fenced( ~c.6, $m.6, f.10, v.10 ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    ReplayDone( ~c.7, $m.7, d_in.7 ) ▶₀ #vr.12
+  solved goal nr. 9 (directly):
+    Fenced( ~c.7, $m.7, f.17, v.17 ) ▶₀ #vr.16
+  solved goal nr. 0 (directly): Confirmed( m, d, v ) @ #i
+  solved goal nr. 2 (precomputed):
+    ConfirmIntent( ~c, $m, d_in, v_in ) ▶₀ #i
+  solved goal nr. 2 (precomputed): Outbox( $m, st, d, v, env ) ▶₀ #i
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 8 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 9 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  solved goal nr. 13 (directly): InboxCommit( h(f.2) ) @ #a.15
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 10 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 10 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  solved goal nr. 13 (directly): InboxCommit( h(f.2) ) @ #a.15
+  solved goal nr. 17 (directly): InboxCommit( h(f.5) ) @ #a.21
+  solved goal nr. 17 (directly): InboxCommit( h(f.5) ) @ #a.21
+  solved goal nr. 10 (precomputed):
+    Outbox( $m, st, d, v, env ) ▶₀ #vr
+  solved goal nr. 16 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w
+  solved goal nr. 16 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w
+  solved goal nr. 21 (precomputed):
+    Fenced( ~c.1, $m.1, f, v.2 ) ▶₀ #a
+  simplified formula:
+      "((#vr.6 = #i) ∨ (#i < #vr.6))"
+    to
+      "⊥"
+  solved goal nr. 13 (simplified): (#vr.6 = #i)  ∥ (#i < #vr.6)
+  simplified formula:
+      "((#vr.6 = #i) ∨ (#i < #vr.6))"
+    to
+      "⊥"
+  solved goal nr. 14 (simplified): (#vr.6 = #i)  ∥ (#i < #vr.6)
+  simplified formula:
+      "((#vr.6 = #i) ∨ (#i < #vr.6))"
+    to
+      "⊥"
+  solved goal nr. 15 (simplified): (#vr.6 = #i)  ∥ (#i < #vr.6)
+  solved goal nr. 7 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr
+  solved goal nr. 7 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr
+  solved goal nr. 21 (precomputed):
+    Fenced( ~c.1, $m.1, f, v.2 ) ▶₀ #a
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 10 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  simplified formula:
+      "((#vr.6 = #i) ∨ (#i < #vr.6))"
+    to
+      "⊥"
+  solved goal nr. 15 (simplified): (#vr.6 = #i)  ∥ (#i < #vr.6)
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 11 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 12 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  simplified formula:
+      "((#vr.3 = #i) ∨ (#i < #vr.3))"
+    to
+      "⊥"
+  solved goal nr. 12 (simplified): (#vr.3 = #i)  ∥ (#i < #vr.3)
+  solved goal nr. 7 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr
+  solved goal nr. 8 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.1
+  solved goal nr. 8 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.1
+  solved goal nr. 22 (directly): InboxCommit( h(f.8) ) @ #a.24
+  solved goal nr. 22 (directly): InboxCommit( h(f.8) ) @ #a.24
+failed with exit code 1
+
+SAPIC not found.
+SAPIC files will not be supported.
+
+Detailed results from testing 'which'
+ command: which sapic
+ stdin:   
+ stdout:
+
+ stderr:
+
+
+theory nc7_no_confirm_fence begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, snd/1, vnext/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+
+
+rule (modulo E) Enqueue_Outbox:
+   [ Fr( ~env ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~env), 'v0' ), Enqueued( $m, h(~env) ),
+  OnlyOnce( <'enqueue', $m> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~env), 'v0', ~env ), Out( <$m, ~env> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ) ]
+  --[ RowWrite( $m, 'PUBLISHED', d, v ), Published( $m, d, v ) ]->
+   [ Outbox( $m, 'PUBLISHED', d, v, env ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Mark_Unresolved_From_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ) ]
+  --[ RowWrite( $m, 'UNRESOLVED', d, v ), MarkedUnresolved( $m, d, v ) ]->
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Mark_Unresolved_From_Published:
+   [ Outbox( $m, 'PUBLISHED', d, v, env ) ]
+  --[ RowWrite( $m, 'UNRESOLVED', d, v ), MarkedUnresolved( $m, d, v ) ]->
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reissue_From_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ), Fr( ~new ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~new), vnext(v) ),
+  Reissued( $m, h(~new), vnext(v) ), OnlyOnce( <'reissue', $m, v> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~new), vnext(v), ~new ), Out( <$m, ~new> ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reissue_From_Unresolved:
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ), Fr( ~new ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~new), vnext(v) ),
+  Reissued( $m, h(~new), vnext(v) ), OnlyOnce( <'reissue', $m, v> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~new), vnext(v), ~new ), Out( <$m, ~new> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Confirm_Fenced:
+   [ Outbox( $m, st, d, v, env ), In( <d_in, v_in> ) ]
+  --[ RowWrite( $m, 'CONFIRMED', d, v ), Confirmed( $m, d, v ) ]->
+   [ Outbox( $m, 'CONFIRMED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Pass_Published:
+   [ In( <$m, f, v> ), Fr( ~c ) ]
+  --[ ReadRow( $m, 'PUBLISHED', h(f), v ), FencePassed( $m, h(f), v ) ]->
+   [ Fenced( ~c, $m, f, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Pass_Confirmed:
+   [ In( <$m, f, v> ), Fr( ~c ) ]
+  --[ ReadRow( $m, 'CONFIRMED', h(f), v ), FencePassed( $m, h(f), v ) ]->
+   [ Fenced( ~c, $m, f, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Ack_Unresolved_InInbox:
+   [ In( <$m, f, d, v> ) ]
+  --[
+  ReadRow( $m, 'UNRESOLVED', d, v ), InboxHas( h(f) ),
+  AckDuplicateUnresolved( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Ack_Stale_InInbox:
+   [ In( <$m, f, st, d, v> ) ]
+  --[
+  ReadRow( $m, st, d, v ), Neq( st, 'UNRESOLVED' ), Neq( d, h(f) ),
+  InboxHas( h(f) ), AckStaleInInbox( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Reject_Stale:
+   [ In( <$m, f, st, d, v> ) ]
+  --[ ReadRow( $m, st, d, v ), Neq( d, h(f) ), RejectedStale( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Reject_Unknown:
+   [ In( <$m, f> ) ]
+  --[ ReadNoRow( $m ), RejectedUnknown( $m, h(f) ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Inbox_Admit:
+   [ Fenced( ~c, $m, f, v ) ]
+  --[
+  InboxCommit( h(f) ), OnlyOnce( <'inbox', h(f)> ), Admitted( $m, h(f) ),
+  AdmittedAtVersion( $m, h(f), v )
+  ]->
+   [ AdmitDone( ~c, $m, h(f), v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Inbox_Replay:
+   [ Fenced( ~c, $m, f, v ) ]
+  --[ InboxHas( h(f) ), ReplayDetected( $m, h(f) ) ]->
+   [ ReplayDone( ~c, $m, h(f) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Match_Published:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'PUBLISHED', d, v ) ]->
+   [ ConfirmIntent( ~c, $m, d, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Already_Confirmed:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'CONFIRMED', d, v ), ConsumerIdempotent( $m, d, v ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Changed:
+   [ AdmitDone( ~c, $m, d, v ), In( <st2, d2, v2> ) ]
+  --[
+  ReadRow( $m, st2, d2, v2 ), Neq( <d2, v2>, <d, v> ),
+  AdmittedUnresolved( $m, d )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Same_Unresolved:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'UNRESOLVED', d, v ), AdmittedUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Same_Pending:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'PENDING', d, v ), AdmittedUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Published:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'PUBLISHED', d, v ), ReplayConfirmIntent( $m, d, v ) ]->
+   [ ConfirmIntent( ~c, $m, d, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Confirmed:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'CONFIRMED', d, v ), DuplicateSafe( $m, d, v ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Pending:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'PENDING', d, v ), DuplicateUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Unresolved:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'UNRESOLVED', d, v ), DuplicateUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Moved:
+   [ ReplayDone( ~c, $m, d ), In( <st, d2, v2> ) ]
+  --[ ReadRow( $m, st, d2, v2 ), Neq( d2, d ), DuplicateUnresolved( $m, d )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Consumer_Confirm:
+   [ ConfirmIntent( ~c, $m, d_in, v_in ), Outbox( $m, st, d, v, env ) ]
+  --[
+  RowWrite( $m, 'CONFIRMED', d, v ), Confirmed( $m, d, v ),
+  ConsumerConfirmed( $m, d, v )
+  ]->
+   [ Outbox( $m, 'CONFIRMED', d, v, env ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Consumer_Confirm_Failed:
+   [ ConfirmIntent( ~c, $m, d, v ) ] --[ ConfirmFailed( $m, d, v ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction Read_Returns_Written:
+  "∀ m st d v #r.
+    (ReadRow( m, st, d, v ) @ #r) ⇒
+    (∃ #w. (RowWrite( m, st, d, v ) @ #w) ∧ (#w < #r))"
+
+restriction Inbox_Lookup:
+  "∀ d #r.
+    (InboxHas( d ) @ #r) ⇒ (∃ #a. (InboxCommit( d ) @ #a) ∧ (#a < #r))"
+
+restriction No_Row_Yet:
+  "∀ m #r.
+    (ReadNoRow( m ) @ #r) ⇒
+    (¬(∃ st d v #w. (RowWrite( m, st, d, v ) @ #w) ∧ (#w < #r)))"
+  // safety formula
+
+restriction Inequality:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+restriction OnlyOnceRestriction:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+lemma Q1_confirm_requires_publish:
+  all-traces
+  "∀ m d v #i.
+    (Confirmed( m, d, v ) @ #i) ⇒
+    (∃ #j. (Published( m, d, v ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v #i.
+  (Confirmed( m, d, v ) @ #i)
+ ∧
+  ∀ #j. (Published( m, d, v ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( Confirmed( m, d, v ) @ #i )
+  case Confirm_Fenced
+  solve( Outbox( $m, st, d, v, env ) ▶₀ #i )
+    case Enqueue_Outbox
+    SOLVED // trace found
+  qed
+qed
+
+lemma Q6_consumer_confirms_only_inbox_digests:
+  all-traces
+  "∀ m d v #i.
+    (ConsumerConfirmed( m, d, v ) @ #i) ⇒
+    (∃ #a. (InboxCommit( d ) @ #a) ∧ (#a < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v #i.
+  (ConsumerConfirmed( m, d, v ) @ #i)
+ ∧
+  ∀ #a. (InboxCommit( d ) @ #a) ⇒ ¬(#a < #i)"
+*/
+by sorry
+
+/* All well-formedness checks were successful. */
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /work/nc7_no_confirm_fence.spthy
+
+  Q1_confirm_requires_publish (all-traces): falsified - found trace (4 steps)
+  Q6_consumer_confirms_only_inbox_digests (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
+--- end of tamarin output ---
+EXIT_CODE=0
+run_status: COMPLETED
+end_local: 2026-12-21T23:37:31
+wall_clock_s: 3

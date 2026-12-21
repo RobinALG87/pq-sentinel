@@ -1,0 +1,224 @@
+/*
+ * Negative control (symbolic Tamarin model); results and logs: formal/PROOF_REPORT.md.
+ *
+ * NC11 - hybrid verification without the classical signature check. Derived mechanically
+ * from pqenv_v2_suite_class.spthy. ONE mutation: the Eq(verify_cl(...)) check is
+ * deleted from Verify_Hybrid (code: verify_classical_message for hybrid suites), i.e. a hybrid
+ * stream is accepted on the ML-DSA signature alone (hybrid stripping on the verifier side).
+ * Only the target lemma is kept (verbatim). Expected: L10h FALSIFIED (forgery after revealing
+ * the PQ-only key that reuses the ML-DSA secret, or after a PQ signature break alone).
+ */
+
+theory nc11_no_classical_sig_check
+begin
+
+builtins: symmetric-encryption, hashing
+
+functions:
+  kem_pk/1,
+  kem_enc_ct/2,
+  kem_enc_ss/2,
+  kem_dec/2,
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/2,
+  verify_cl/3,
+  kdf/9,
+  true/0
+
+equations:
+  kem_dec(kem_enc_ct(kem_pk(sk), r), sk) = kem_enc_ss(kem_pk(sk), r),
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, sk), m, sig_pk(sk)) = true
+
+/* ---------------- Hybrid key registration ---------------- */
+
+rule Register_Sender_Hybrid:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ SenderKeyGen($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]->
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl)
+  , !SenderPubKey($S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl))
+  , Out(<$S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl)>) ]
+
+rule Register_Recipient_Hybrid:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ RecipientKeyGen($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]->
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl)
+  , !RecipientPubKey($R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl))
+  , Out(<$R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl)>) ]
+
+/* ---------------- PQ-only key registration (worst case: PQ key reused) ---------- */
+
+rule Register_Sender_PQOnly_Reuse:
+  [ !SenderSignKey($S, hsuite, ~sk_pq, ~sk_cl) ]
+  --[ SenderPQOnlyKey($S, <'pqo', $Sid>, ~sk_pq) ]->
+  [ !SenderSignKey($S, <'pqo', $Sid>, ~sk_pq, 'empty')
+  , !SenderPubKey($S, <'pqo', $Sid>, sig_pk(~sk_pq), 'empty')
+  , Out(<$S, <'pqo', $Sid>, sig_pk(~sk_pq)>) ]
+
+rule Register_Recipient_PQOnly_Reuse:
+  [ !RecipientEncKey($R, hsuite, ~sk_pq, ~sk_cl) ]
+  --[ RecipientPQOnlyKey($R, <'pqo', $Sid>, ~sk_pq) ]->
+  [ !RecipientEncKey($R, <'pqo', $Sid>, ~sk_pq, 'empty')
+  , !RecipientPubKey($R, <'pqo', $Sid>, kem_pk(~sk_pq), 'empty')
+  , Out(<$R, <'pqo', $Sid>, kem_pk(~sk_pq)>) ]
+
+/* ---------------- Compromise rules (key-level events) ---------------- */
+
+rule Reveal_Sender_Hybrid:
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ LeakSig(~sk_pq), LeakSig(~sk_cl) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Reveal_Sender_PQOnly:
+  [ !SenderSignKey($S, <'pqo', $Sid>, ~sk_pq, 'empty') ]
+  --[ LeakSig(~sk_pq) ]->
+  [ Out(~sk_pq) ]
+
+rule Reveal_Recipient_Hybrid:
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ LeakKem(~sk_pq), LeakKem(~sk_cl) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Reveal_Recipient_PQOnly:
+  [ !RecipientEncKey($R, <'pqo', $Sid>, ~sk_pq, 'empty') ]
+  --[ LeakKem(~sk_pq) ]->
+  [ Out(~sk_pq) ]
+
+rule Break_PQ_KEM:
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQKEM() ]->
+  [ Out(~sk_pq) ]
+
+rule Break_Classical_KEM:
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalKEM() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_Sig:
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQSig() ]->
+  [ Out(~sk_pq) ]
+
+rule Break_Classical_Sig:
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalSig() ]->
+  [ Out(~sk_cl) ]
+
+/* ---------------- Hybrid stream (one chunk) ---------------- */
+
+rule Seal_Hybrid:
+  let
+    suite = <'hyb', $Sid>
+    pk_s_pq = sig_pk(~sk_s_pq)
+    pk_s_cl = sig_pk(~sk_s_cl)
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    ct_cl = kem_enc_ct(pk_r_cl, ~r_cl)
+    hdr = <'PQEV2', suite, sender_id, recip_id, ~msg_id, $Ctx, ct_pq, ct_cl>
+    k = kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, h(hdr))
+    rec = <'i0', 'f1', senc(<~m, h(hdr), 'i0', 'f1'>, k)>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !SenderSignKey($S, suite, ~sk_s_pq, ~sk_s_cl)
+  , !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , Fr(~r_pq), Fr(~r_cl), Fr(~msg_id), Fr(~m) ]
+  --[ SecretPayload($S, $R, suite, pk_r_pq, pk_r_cl, ~m)
+    , SignedBody(suite, pk_s_pq, body)
+    , Sealed($S, $R, suite, hdr, rec, ~m) ]->
+  [ Out(<hdr, rec, sign_pq(body, <'pqenv_v2_stream', suite>, ~sk_s_pq), sign_cl(<'pqenv_v2_stream', suite, body>, ~sk_s_cl)>) ]
+
+rule Verify_Hybrid:
+  let
+    suite = <'hyb', $Sid>
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    hdr = <'PQEV2', suite, sender_id, recip_id, msg_id, ctx, ct_pq, ct_cl>
+    rec = <'i0', 'f1', ct>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , !SenderPubKey($S, suite, pk_s_pq, pk_s_cl)
+  , In(<hdr, rec, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, body, <'pqenv_v2_stream', suite>, pk_s_pq), true)
+    , Verified($S, $R, suite, pk_s_pq, pk_s_cl, hdr, rec, body) ]->
+  [ VerifiedHybrid($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, h(hdr), hdr, ct) ]
+
+rule Open_Hybrid:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    pk_r_cl = kem_pk(~sk_r_cl)
+    k = kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct = senc(<m, hdr_h, 'i0', 'f1'>, k)
+  in
+  [ !RecipientEncKey($R, suite, ~sk_r_pq, ~sk_r_cl)
+  , VerifiedHybrid($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, hdr, ct) ]
+  --[ Opened($S, $R, suite, hdr, m) ]->
+  [ ]
+
+/* ---------------- PQ-only stream (one chunk), suite 0x0003 ---------------- */
+
+rule Seal_PQOnly:
+  let
+    suite = <'pqo', $Sid>
+    pk_s_pq = sig_pk(~sk_s_pq)
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, 'empty'>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, 'empty'>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    hdr = <'PQEV2', suite, sender_id, recip_id, ~msg_id, $Ctx, ct_pq, 'empty'>
+    k = kdf(kem_enc_ss(pk_r_pq, ~r_pq), 'empty', pk_r_pq, ct_pq, 'empty', 'empty', sender_id, recip_id, h(hdr))
+    rec = <'i0', 'f1', senc(<~m, h(hdr), 'i0', 'f1'>, k)>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !SenderSignKey($S, suite, ~sk_s_pq, 'empty')
+  , !RecipientPubKey($R, suite, pk_r_pq, 'empty')
+  , Fr(~r_pq), Fr(~msg_id), Fr(~m) ]
+  --[ SecretPayload($S, $R, suite, pk_r_pq, 'empty', ~m)
+    , SignedBody(suite, pk_s_pq, body)
+    , Sealed($S, $R, suite, hdr, rec, ~m) ]->
+  [ Out(<hdr, rec, sign_pq(body, <'pqenv_v2_stream', suite>, ~sk_s_pq), 'empty'>) ]
+
+rule Verify_PQOnly:
+  let
+    suite = <'pqo', $Sid>
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, 'empty'>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, 'empty'>)
+    hdr = <'PQEV2', suite, sender_id, recip_id, msg_id, ctx, ct_pq, 'empty'>
+    rec = <'i0', 'f1', ct>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !RecipientPubKey($R, suite, pk_r_pq, 'empty')
+  , !SenderPubKey($S, suite, pk_s_pq, 'empty')
+  , In(<hdr, rec, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, body, <'pqenv_v2_stream', suite>, pk_s_pq), true)
+    , Verified($S, $R, suite, pk_s_pq, 'empty', hdr, rec, body) ]->
+  [ VerifiedPQOnly($S, $R, suite, sender_id, recip_id, pk_r_pq, ct_pq, h(hdr), hdr, ct) ]
+
+rule Open_PQOnly:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    k = kdf(kem_dec(ct_pq, ~sk_r_pq), 'empty', pk_r_pq, ct_pq, 'empty', 'empty', sender_id, recip_id, hdr_h)
+    ct = senc(<m, hdr_h, 'i0', 'f1'>, k)
+  in
+  [ !RecipientEncKey($R, suite, ~sk_r_pq, 'empty')
+  , VerifiedPQOnly($S, $R, suite, sender_id, recip_id, pk_r_pq, ct_pq, hdr_h, hdr, ct) ]
+  --[ Opened($S, $R, suite, hdr, m) ]->
+  [ ]
+
+/* ---------------- Restrictions ---------------- */
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+/* ---------------- Lemmas kept from the positive model (verbatim) ---------------- */
+
+lemma L10h_hybrid_auth_needs_both_families:
+  "All S R hs skq skc hdr rec body #i.
+     Verified(S, R, <'hyb', hs>, sig_pk(skq), sig_pk(skc), hdr, rec, body) @ #i
+   ==> (Ex #j. SignedBody(<'hyb', hs>, sig_pk(skq), body) @ #j & #j < #i)
+     | (((Ex #r. LeakSig(skq) @ #r & #r < #i) | (Ex #b. BreakPQSig() @ #b & #b < #i))
+       & ((Ex #r. LeakSig(skc) @ #r & #r < #i) | (Ex #b. BreakClassicalSig() @ #b & #b < #i)))"
+
+end

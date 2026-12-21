@@ -1,0 +1,354 @@
+/*
+ * Status: symbolic Tamarin 1.4.1 model; results and logs in formal/PROOF_REPORT.md
+ * section 3.2.
+ *
+ * pqenv_v2_suite_class - hybrid suites versus the PQ-only suite 0x0003 in the PQEV2
+ * stream format (pqenv/stream.py, pqenv/suites.py, pqenv/envelope.py). Separate
+ * file because every other stream/envelope model treats all suites as hybrid.
+ *
+ * Code facts modelled:
+ *   - suites.py: 0x0001/0x0002/0x0004 are hybrid (PQ + classical KEM and signature);
+ *     0x0003 is PQ-only (ML-KEM-1024 + ML-DSA-87, is_hybrid=False). The model uses
+ *     the term <'hyb', $Sid> for a hybrid suite and <'pqo', $Sid> for a PQ-only suite,
+ *     so the suite id in the header determines the suite class, as SUITE_BY_ID does.
+ *   - For a PQ-only suite the classical KEM ciphertext, classical shared secret,
+ *     classical public keys and classical signature are empty (encapsulate_classical,
+ *     sign_classical_message and verify_classical_message return early when
+ *     is_hybrid is False); modelled by the constant 'empty'.
+ *   - key_id = h(<'keyid', suite, role, pk_pq, pk_cl>) (keys.py compute_key_id, with
+ *     pk_cl empty for PQ-only keys).
+ *   - Signatures: sign_pq(body, <'pqenv_v2_stream', suite>, sk) and, for hybrid suites
+ *     only, sign_cl(<'pqenv_v2_stream', suite, body>, sk).
+ *   - The verifier's suite class comes from the registered key / header suite (stream.py
+ *     checks header suite == key suite); hybrid verification checks both signatures.
+ *
+ * Worst-case key reuse (deliberately stronger than intended use): a PQ-only key may
+ * reuse the ML-DSA / ML-KEM private key of an existing hybrid key of the same party
+ * (rules Register_*_PQOnly_Reuse). This makes the hybrid-stripping attack expressible:
+ * the attacker sees hybrid streams signed with the same ML-DSA key and tries to have
+ * them (or anything derived) accepted as PQ-only streams, or compromises the PQ-only
+ * key and tries to forge hybrid streams.
+ *
+ * Simplifications: one-chunk streams only (chunk structure is analysed in
+ * pqenv_v2_hardened.spthy); no policy gates (retire/revoke are analysed there);
+ * IDEAL KEM binding; clock checks not modelled.
+ *
+ * Adversary: Dolev-Yao network; reveals of individual long-term keys (key-level
+ * Leak* events); global breaks of each primitive family (Break* events).
+ */
+
+theory pqenv_v2_suite_class
+begin
+
+builtins: symmetric-encryption, hashing
+
+functions:
+  kem_pk/1,
+  kem_enc_ct/2,
+  kem_enc_ss/2,
+  kem_dec/2,
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/2,
+  verify_cl/3,
+  kdf/9,
+  true/0
+
+equations:
+  kem_dec(kem_enc_ct(kem_pk(sk), r), sk) = kem_enc_ss(kem_pk(sk), r),
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, sk), m, sig_pk(sk)) = true
+
+/* ---------------- Hybrid key registration ---------------- */
+
+rule Register_Sender_Hybrid:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ SenderKeyGen($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]->
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl)
+  , !SenderPubKey($S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl))
+  , Out(<$S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl)>) ]
+
+rule Register_Recipient_Hybrid:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ RecipientKeyGen($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]->
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl)
+  , !RecipientPubKey($R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl))
+  , Out(<$R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl)>) ]
+
+/* ---------------- PQ-only key registration (worst case: PQ key reused) ---------- */
+
+rule Register_Sender_PQOnly_Reuse:
+  [ !SenderSignKey($S, hsuite, ~sk_pq, ~sk_cl) ]
+  --[ SenderPQOnlyKey($S, <'pqo', $Sid>, ~sk_pq) ]->
+  [ !SenderSignKey($S, <'pqo', $Sid>, ~sk_pq, 'empty')
+  , !SenderPubKey($S, <'pqo', $Sid>, sig_pk(~sk_pq), 'empty')
+  , Out(<$S, <'pqo', $Sid>, sig_pk(~sk_pq)>) ]
+
+rule Register_Recipient_PQOnly_Reuse:
+  [ !RecipientEncKey($R, hsuite, ~sk_pq, ~sk_cl) ]
+  --[ RecipientPQOnlyKey($R, <'pqo', $Sid>, ~sk_pq) ]->
+  [ !RecipientEncKey($R, <'pqo', $Sid>, ~sk_pq, 'empty')
+  , !RecipientPubKey($R, <'pqo', $Sid>, kem_pk(~sk_pq), 'empty')
+  , Out(<$R, <'pqo', $Sid>, kem_pk(~sk_pq)>) ]
+
+/* ---------------- Compromise rules (key-level events) ---------------- */
+
+rule Reveal_Sender_Hybrid:
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ LeakSig(~sk_pq), LeakSig(~sk_cl) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Reveal_Sender_PQOnly:
+  [ !SenderSignKey($S, <'pqo', $Sid>, ~sk_pq, 'empty') ]
+  --[ LeakSig(~sk_pq) ]->
+  [ Out(~sk_pq) ]
+
+rule Reveal_Recipient_Hybrid:
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ LeakKem(~sk_pq), LeakKem(~sk_cl) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Reveal_Recipient_PQOnly:
+  [ !RecipientEncKey($R, <'pqo', $Sid>, ~sk_pq, 'empty') ]
+  --[ LeakKem(~sk_pq) ]->
+  [ Out(~sk_pq) ]
+
+rule Break_PQ_KEM:
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQKEM() ]->
+  [ Out(~sk_pq) ]
+
+rule Break_Classical_KEM:
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalKEM() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_Sig:
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQSig() ]->
+  [ Out(~sk_pq) ]
+
+rule Break_Classical_Sig:
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalSig() ]->
+  [ Out(~sk_cl) ]
+
+/* ---------------- Hybrid stream (one chunk) ---------------- */
+
+rule Seal_Hybrid:
+  let
+    suite = <'hyb', $Sid>
+    pk_s_pq = sig_pk(~sk_s_pq)
+    pk_s_cl = sig_pk(~sk_s_cl)
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    ct_cl = kem_enc_ct(pk_r_cl, ~r_cl)
+    hdr = <'PQEV2', suite, sender_id, recip_id, ~msg_id, $Ctx, ct_pq, ct_cl>
+    k = kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, h(hdr))
+    rec = <'i0', 'f1', senc(<~m, h(hdr), 'i0', 'f1'>, k)>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !SenderSignKey($S, suite, ~sk_s_pq, ~sk_s_cl)
+  , !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , Fr(~r_pq), Fr(~r_cl), Fr(~msg_id), Fr(~m) ]
+  --[ SecretPayload($S, $R, suite, pk_r_pq, pk_r_cl, ~m)
+    , SignedBody(suite, pk_s_pq, body)
+    , Sealed($S, $R, suite, hdr, rec, ~m) ]->
+  [ Out(<hdr, rec, sign_pq(body, <'pqenv_v2_stream', suite>, ~sk_s_pq), sign_cl(<'pqenv_v2_stream', suite, body>, ~sk_s_cl)>) ]
+
+rule Verify_Hybrid:
+  let
+    suite = <'hyb', $Sid>
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    hdr = <'PQEV2', suite, sender_id, recip_id, msg_id, ctx, ct_pq, ct_cl>
+    rec = <'i0', 'f1', ct>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , !SenderPubKey($S, suite, pk_s_pq, pk_s_cl)
+  , In(<hdr, rec, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, body, <'pqenv_v2_stream', suite>, pk_s_pq), true)
+    , Eq(verify_cl(sig_cl, <'pqenv_v2_stream', suite, body>, pk_s_cl), true)
+    , Verified($S, $R, suite, pk_s_pq, pk_s_cl, hdr, rec, body) ]->
+  [ VerifiedHybrid($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, h(hdr), hdr, ct) ]
+
+rule Open_Hybrid:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    pk_r_cl = kem_pk(~sk_r_cl)
+    k = kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct = senc(<m, hdr_h, 'i0', 'f1'>, k)
+  in
+  [ !RecipientEncKey($R, suite, ~sk_r_pq, ~sk_r_cl)
+  , VerifiedHybrid($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, hdr, ct) ]
+  --[ Opened($S, $R, suite, hdr, m) ]->
+  [ ]
+
+/* ---------------- PQ-only stream (one chunk), suite 0x0003 ---------------- */
+
+rule Seal_PQOnly:
+  let
+    suite = <'pqo', $Sid>
+    pk_s_pq = sig_pk(~sk_s_pq)
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, 'empty'>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, 'empty'>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    hdr = <'PQEV2', suite, sender_id, recip_id, ~msg_id, $Ctx, ct_pq, 'empty'>
+    k = kdf(kem_enc_ss(pk_r_pq, ~r_pq), 'empty', pk_r_pq, ct_pq, 'empty', 'empty', sender_id, recip_id, h(hdr))
+    rec = <'i0', 'f1', senc(<~m, h(hdr), 'i0', 'f1'>, k)>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !SenderSignKey($S, suite, ~sk_s_pq, 'empty')
+  , !RecipientPubKey($R, suite, pk_r_pq, 'empty')
+  , Fr(~r_pq), Fr(~msg_id), Fr(~m) ]
+  --[ SecretPayload($S, $R, suite, pk_r_pq, 'empty', ~m)
+    , SignedBody(suite, pk_s_pq, body)
+    , Sealed($S, $R, suite, hdr, rec, ~m) ]->
+  [ Out(<hdr, rec, sign_pq(body, <'pqenv_v2_stream', suite>, ~sk_s_pq), 'empty'>) ]
+
+rule Verify_PQOnly:
+  let
+    suite = <'pqo', $Sid>
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, 'empty'>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, 'empty'>)
+    hdr = <'PQEV2', suite, sender_id, recip_id, msg_id, ctx, ct_pq, 'empty'>
+    rec = <'i0', 'f1', ct>
+    body = h(<hdr, 'c1', rec>)
+  in
+  [ !RecipientPubKey($R, suite, pk_r_pq, 'empty')
+  , !SenderPubKey($S, suite, pk_s_pq, 'empty')
+  , In(<hdr, rec, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, body, <'pqenv_v2_stream', suite>, pk_s_pq), true)
+    , Verified($S, $R, suite, pk_s_pq, 'empty', hdr, rec, body) ]->
+  [ VerifiedPQOnly($S, $R, suite, sender_id, recip_id, pk_r_pq, ct_pq, h(hdr), hdr, ct) ]
+
+rule Open_PQOnly:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    k = kdf(kem_dec(ct_pq, ~sk_r_pq), 'empty', pk_r_pq, ct_pq, 'empty', 'empty', sender_id, recip_id, hdr_h)
+    ct = senc(<m, hdr_h, 'i0', 'f1'>, k)
+  in
+  [ !RecipientEncKey($R, suite, ~sk_r_pq, 'empty')
+  , VerifiedPQOnly($S, $R, suite, sender_id, recip_id, pk_r_pq, ct_pq, hdr_h, hdr, ct) ]
+  --[ Opened($S, $R, suite, hdr, m) ]->
+  [ ]
+
+/* ---------------- Restrictions ---------------- */
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+/* ---------------- Helper lemmas ---------------- */
+
+lemma helper_sig_sk_pq_secrecy [reuse]:
+  "All S suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> (Ex #r. LeakSig(sk_pq) @ #r & #r < #k)
+     | (Ex #b. BreakPQSig() @ #b & #b < #k)"
+
+lemma helper_sig_sk_cl_secrecy [reuse]:
+  "All S suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> (Ex #r. LeakSig(sk_cl) @ #r & #r < #k)
+     | (Ex #b. BreakClassicalSig() @ #b & #b < #k)"
+
+lemma helper_kem_sk_pq_secrecy [reuse]:
+  "All R suite sk_pq sk_cl #g #k.
+     RecipientKeyGen(R, suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> (Ex #r. LeakKem(sk_pq) @ #r & #r < #k)
+     | (Ex #b. BreakPQKEM() @ #b & #b < #k)"
+
+lemma helper_kem_sk_cl_secrecy [reuse]:
+  "All R suite sk_pq sk_cl #g #k.
+     RecipientKeyGen(R, suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> (Ex #r. LeakKem(sk_cl) @ #r & #r < #k)
+     | (Ex #b. BreakClassicalKEM() @ #b & #b < #k)"
+
+/* ---------------- Executability (anti-vacuity) lemmas ---------------- */
+
+lemma L0a_hybrid_reachable:
+  exists-trace
+  "Ex S R sid hdr rec m #s #o.
+     Sealed(S, R, <'hyb', sid>, hdr, rec, m) @ #s
+   & Opened(S, R, <'hyb', sid>, hdr, m) @ #o & #s < #o
+   & not(Ex x #r. LeakSig(x) @ #r) & not(Ex x #r. LeakKem(x) @ #r)
+   & not(Ex #b. BreakPQSig() @ #b) & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b) & not(Ex #b. BreakClassicalKEM() @ #b)"
+
+lemma L0b_pqonly_reachable:
+  exists-trace
+  "Ex S R sid hdr rec m #s #o.
+     Sealed(S, R, <'pqo', sid>, hdr, rec, m) @ #s
+   & Opened(S, R, <'pqo', sid>, hdr, m) @ #o & #s < #o
+   & not(Ex x #r. LeakSig(x) @ #r) & not(Ex x #r. LeakKem(x) @ #r)
+   & not(Ex #b. BreakPQSig() @ #b) & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b) & not(Ex #b. BreakClassicalKEM() @ #b)"
+
+/* L0c: the key-reuse scenario is live: the same ML-DSA public key has signed a body
+ * under a hybrid suite and a body under a PQ-only suite, and both were verified. */
+lemma L0c_pq_key_reuse_reachable:
+  exists-trace
+  "Ex S R hs ps pk pkc b1 b2 h1 h2 r1 r2 #s1 #s2 #v1 #v2.
+     SignedBody(<'hyb', hs>, pk, b1) @ #s1
+   & SignedBody(<'pqo', ps>, pk, b2) @ #s2
+   & Verified(S, R, <'hyb', hs>, pk, pkc, h1, r1, b1) @ #v1
+   & Verified(S, R, <'pqo', ps>, pk, 'empty', h2, r2, b2) @ #v2
+   & not(Ex x #r. LeakSig(x) @ #r)
+   & not(Ex #b. BreakPQSig() @ #b) & not(Ex #b. BreakClassicalSig() @ #b)"
+
+/* L0d: for the PQ-only suite ONE family break suffices: a PQ-only payload becomes
+ * known after a PQ KEM break with no classical break and no key reveal. This is the
+ * intended, documented 0x0003 property, and shows that the "both families" claims
+ * of the hybrid lemmas must not be generalised to 0x0003. */
+lemma L0d_pqonly_single_family_break_reachable:
+  exists-trace
+  "Ex S R sid pk m #s #k.
+     SecretPayload(S, R, <'pqo', sid>, pk, 'empty', m) @ #s & K(m) @ #k
+   & not(Ex x #r. LeakKem(x) @ #r)
+   & not(Ex #b. BreakClassicalKEM() @ #b)"
+
+/* ---------------- Security lemmas ---------------- */
+
+/* L1h: hybrid confidentiality with per-key compromise and PQ key reuse: a hybrid
+ * payload becomes known only if BOTH the PQ and the classical KEM secrets of the
+ * recipient are obtained (each by key reveal, including the reveal of a PQ-only key
+ * that reuses the PQ secret, or by a family break). */
+lemma L1h_hybrid_confidentiality:
+  "All S R hs skq skc m #s #k.
+     SecretPayload(S, R, <'hyb', hs>, kem_pk(skq), kem_pk(skc), m) @ #s & K(m) @ #k
+   ==> ((Ex #r. LeakKem(skq) @ #r & #r < #k) | (Ex #b. BreakPQKEM() @ #b & #b < #k))
+     & ((Ex #r. LeakKem(skc) @ #r & #r < #k) | (Ex #b. BreakClassicalKEM() @ #b & #b < #k))"
+
+/* L1p: PQ-only confidentiality: a PQ-only payload becomes known only if the PQ KEM
+ * secret is obtained (reveal of either key holding it, or a PQ KEM break). */
+lemma L1p_pqonly_confidentiality:
+  "All S R ps skq m #s #k.
+     SecretPayload(S, R, <'pqo', ps>, kem_pk(skq), 'empty', m) @ #s & K(m) @ #k
+   ==> (Ex #r. LeakKem(skq) @ #r & #r < #k) | (Ex #b. BreakPQKEM() @ #b & #b < #k)"
+
+/* L10h: hybrid authenticity holds against a PQ-only compromise: a body accepted under
+ * a hybrid suite with ML-DSA key sig_pk(skq) and classical key sig_pk(skc) was signed
+ * under that hybrid suite by that key, unless BOTH the PQ and the classical signing
+ * secrets were obtained. In particular, revealing the PQ-only key that reuses skq, or a
+ * PQ signature break alone, does not allow forging hybrid streams. */
+lemma L10h_hybrid_auth_needs_both_families:
+  "All S R hs skq skc hdr rec body #i.
+     Verified(S, R, <'hyb', hs>, sig_pk(skq), sig_pk(skc), hdr, rec, body) @ #i
+   ==> (Ex #j. SignedBody(<'hyb', hs>, sig_pk(skq), body) @ #j & #j < #i)
+     | (((Ex #r. LeakSig(skq) @ #r & #r < #i) | (Ex #b. BreakPQSig() @ #b & #b < #i))
+       & ((Ex #r. LeakSig(skc) @ #r & #r < #i) | (Ex #b. BreakClassicalSig() @ #b & #b < #i)))"
+
+/* L10p: no hybrid stripping: a body accepted under a PQ-only suite was signed under
+ * THAT PQ-only suite with that ML-DSA key (never a hybrid-signed body re-labelled as
+ * PQ-only), unless the ML-DSA secret was obtained. */
+lemma L10p_no_hybrid_stripping:
+  "All S R ps skq hdr rec body #i.
+     Verified(S, R, <'pqo', ps>, sig_pk(skq), 'empty', hdr, rec, body) @ #i
+   ==> (Ex #j. SignedBody(<'pqo', ps>, sig_pk(skq), body) @ #j & #j < #i)
+     | (Ex #r. LeakSig(skq) @ #r & #r < #i)
+     | (Ex #b. BreakPQSig() @ #b & #b < #i)"
+
+end

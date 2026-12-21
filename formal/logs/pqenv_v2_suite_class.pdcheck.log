@@ -1,0 +1,16 @@
+Run set 2026-12-21 (probe runner) - partial-deconstruction probe, written by pd_one.sh
+model_file: pqenv_v2_suite_class.spthy
+model_sha256: 51d4b42844e7c744db7a33239dd01e6cd248f7551a2e170e02e5bbe086e798ab
+container: tam_pd_pqenv_v2_sui
+start_utc: 2026-12-21T22:34:58Z
+command: docker run --rm --name tam_pd_pqenv_v2_sui -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" -v "<local-path>\run\pd:/pd:ro" --cpus=4 --entrypoint /bin/sh infsec/tamarin-prover:latest /pd/pdcheck2.sh pqenv_v2_suite_class.spthy
+method: tamarin-prover interactive on the file, then GET /thy/trace/1/overview/help; the Raw/Refined sources lines state whether deconstructions are complete
+--- probe output follows ---
+theory_file=pqenv_v2_suite_class.spthy
+Raw sources (22 cases, deconstructions complete) 
+Refined sources (22 cases, deconstructions complete) 
+--- end of probe output ---
+EXIT_CODE=0
+run_status: COMPLETED
+end_utc: 2026-12-21T22:35:05Z
+wall_clock_s: 7

@@ -1,0 +1,518 @@
+/*
+ * Status: symbolic Tamarin 1.4.1 model; results and logs in formal/PROOF_REPORT.md
+ * section 3.5. Written against
+ * pqenv/queue_sim.py SHA-256 337C1ACD2F9DEC1CACD865CCCA814D1F2A7A31E9FBCBD93DB942A817522F93E1
+ * (2618 lines), each transition checked against the code. Supersedes an earlier draft
+ * (sha256 e294d711...), which fused fence, inbox commit and confirm into one atomic rule
+ * and claimed Q5 ("stale frame never admitted"), which the code does not guarantee.
+ *
+ * Code anchors (line numbers in queue_sim.py at the hash above): _fence (l.1897),
+ * process_next (l.2047), _after_replay (l.2140), _after_admit (l.2221),
+ * _unresolved_after_admission (l.1836), mark_unresolved (l.1181), mark_confirmed
+ * (l.1286). Details matched to the code: the F3a ack is restricted to rows that are NOT
+ * UNRESOLVED (the code checks UNRESOLVED first, so an UNRESOLVED row + in-inbox frame is
+ * DUPLICATE_UNRESOLVED, never the stale-ack); the ack/reject-only fence paths
+ * REJECTED_STALE (Fence_Reject_Stale) and REJECTED_UNKNOWN (Fence_Reject_Unknown) are
+ * modelled; Q5b restates Q5 (a payload admitted after its version was superseded is
+ * never confirmed); every consumer outcome has an exists-trace lemma.
+ * Honest labels: Q1 is a rule-level check (the confirm rules match the PUBLISHED row
+ * with the presented digest/version) - it is NOT a restated restriction. On the
+ * replay branch, Q6 follows directly from restriction Inbox_Lookup (the inbox lookup
+ * is ASSUMED sound); only its admit branch is derived from the rules. There is no Q3
+ * or Q4 in this file.
+ * Consumer-initiated C-UNRES stays SUBSUMED by the operator rules Mark_Unresolved_From_*
+ * (same state change, enabled at any time; sound for every all-traces lemma here). An
+ * explicit Consumer_Mark_Unresolved_* variant was tried in exploration runs and
+ * made Q2 / Q5b / nc7-Q6
+ * not terminate within 120-240 s, so it is not the reference model.
+ *
+ * queue_outbox_v1 - transactional outbox (producer DB), inbox (consumer DB) and consumer
+ * step of the PQEV1 queue gateway. The outbox DB, the inbox DB and the broker are three
+ * independent stores; every rule below is ONE atomic step; there is no distributed
+ * transaction.
+ *
+ * Code mapping (queue_sim.py; the step labels O*, F*, I*, A*, C-UNRES are local names
+ * used in the comments of this file and its variants):
+ *   Outbox row Outbox(m, status, digest, version, envelope); digest = SHA3-256(envelope)
+ *   = h(env). Every row write emits the action RowWrite(m, status, d, v); every
+ *   non-transactional get_record() read is the action ReadRow(m, status, d, v), and
+ *   restriction Read_Returns_Written lets a read return ANY earlier-written row state
+ *   (reads may be arbitrarily stale; this over-approximates the code's read-then-act
+ *   gap). The outbox row itself is the linear fact Outbox(...); every CAS write
+ *   consumes it, so writes are atomic and see the current row.
+ *   O1 enqueue_envelope            -> Enqueue_Outbox (OnlyOnce per msg_id)
+ *   O2a-c publish_pending          -> Publish_Pending (the broker copy is modelled as
+ *                                     known to the attacker from enqueue / reissue on,
+ *                                     which covers the publish crash window and every
+ *                                     recover_published / reconcile_relay re-enqueue:
+ *                                     the broker is untrusted and keeps every copy)
+ *   O5 mark_unresolved (operator)  -> Mark_Unresolved_From_Pending / _From_Published
+ *                                     (unfenced: status != CONFIRMED; UNRESOLVED ->
+ *                                     UNRESOLVED is a no-op and is omitted)
+ *   O6 authorize_reissue           -> Reissue_From_Pending / _From_Unresolved, version
+ *                                     vnext(v), with a FRESH envelope. The code also
+ *                                     accepts an OLDER envelope of the same msg_id
+ *                                     (digest reuse); that case is NOT in this
+ *                                     file (proof search for Q2 and the exists-trace
+ *                                     lemmas did not terminate with it) and is checked
+ *                                     for Q1/Q5/Q6 only in
+ *                                     queue_outbox_v1_digest_reuse.spthy
+ *   O7 mark_confirmed              -> Confirm_Fenced (operator) and Consumer_Confirm
+ *                                     (CAS: row PUBLISHED with the presented digest
+ *                                     AND version; the CONFIRMED same-digest no-op
+ *                                     changes nothing and is omitted)
+ *   Consumer process_next:
+ *     F  fence read (get_record)   -> Fence_Pass_Published / Fence_Pass_Confirmed;
+ *                                     ack-only paths (no state change):
+ *                                     F2a Fence_Ack_Unresolved_InInbox,
+ *                                     F3a Fence_Ack_Stale_InInbox
+ *     I1 admit: digest pre-check BEFORE any crypto and the in-transaction
+ *        re-check                  -> Inbox_Replay (digest already in the inbox)
+ *        inbox commit (inbox DB)   -> Inbox_Admit (OnlyOnce per digest = the inbox
+ *                                     PRIMARY KEY on envelope_sha3; an ASSUMPTION)
+ *     A6 re-read + confirm         -> Reread_Admit_* then Consumer_Confirm
+ *     A2' replay re-read + confirm -> Reread_Replay_* then Consumer_Confirm
+ *     C-UNRES (_unresolved_after_admission): unfenced mark_unresolved of whatever the
+ *        row is NOW (deliberately not fixed): subsumed by the operator rules
+ *        Mark_Unresolved_From_* (same state change, enabled at any time).
+ *
+ * NOT modelled: envelope cryptography and policy (a frame that fails open_envelope
+ * changes no state; failures only drop the consumer step); the header-hash conflict
+ * check (no header term here); leases, defers, retention bounds, DLQ, broker depth,
+ * relay horizon (liveness/resource only); transient errors (modelled as steps that
+ * may not happen); delivery semantics beyond the inbox (by design; see Q0g).
+ */
+
+theory queue_outbox_v1
+begin
+
+builtins: hashing
+
+functions:
+  vnext/1
+
+/* ---------------- Outbox (producer / operator) ---------------- */
+
+rule Enqueue_Outbox:
+  [ Fr(~env) ]
+  --[ RowWrite($m, 'PENDING', h(~env), 'v0')
+    , Enqueued($m, h(~env))
+    , OnlyOnce(<'enqueue', $m>) ]->
+  [ Outbox($m, 'PENDING', h(~env), 'v0', ~env)
+  , Out(<$m, ~env>) ]
+
+rule Publish_Pending:
+  [ Outbox($m, 'PENDING', d, v, env) ]
+  --[ RowWrite($m, 'PUBLISHED', d, v)
+    , Published($m, d, v) ]->
+  [ Outbox($m, 'PUBLISHED', d, v, env) ]
+
+rule Mark_Unresolved_From_Pending:
+  [ Outbox($m, 'PENDING', d, v, env) ]
+  --[ RowWrite($m, 'UNRESOLVED', d, v)
+    , MarkedUnresolved($m, d, v) ]->
+  [ Outbox($m, 'UNRESOLVED', d, v, env) ]
+
+rule Mark_Unresolved_From_Published:
+  [ Outbox($m, 'PUBLISHED', d, v, env) ]
+  --[ RowWrite($m, 'UNRESOLVED', d, v)
+    , MarkedUnresolved($m, d, v) ]->
+  [ Outbox($m, 'UNRESOLVED', d, v, env) ]
+
+rule Reissue_From_Pending:
+  [ Outbox($m, 'PENDING', d, v, env), Fr(~new) ]
+  --[ RowWrite($m, 'PENDING', h(~new), vnext(v))
+    , Reissued($m, h(~new), vnext(v))
+    , OnlyOnce(<'reissue', $m, v>) ]->
+  [ Outbox($m, 'PENDING', h(~new), vnext(v), ~new)
+  , Out(<$m, ~new>) ]
+
+rule Reissue_From_Unresolved:
+  [ Outbox($m, 'UNRESOLVED', d, v, env), Fr(~new) ]
+  --[ RowWrite($m, 'PENDING', h(~new), vnext(v))
+    , Reissued($m, h(~new), vnext(v))
+    , OnlyOnce(<'reissue', $m, v>) ]->
+  [ Outbox($m, 'PENDING', h(~new), vnext(v), ~new)
+  , Out(<$m, ~new>) ]
+
+/* (marker: digest-reuse reissue rules are inserted here in queue_outbox_v1_digest_reuse) */
+
+/* mark_confirmed called by an operator / any caller that presents (d_in, v_in). */
+rule Confirm_Fenced:
+  [ Outbox($m, 'PUBLISHED', d, v, env), In(<d_in, v_in>) ]
+  --[ RowWrite($m, 'CONFIRMED', d, v)
+    , Eq(d_in, d)
+    , Eq(v_in, v)
+    , Confirmed($m, d, v) ]->
+  [ Outbox($m, 'CONFIRMED', d, v, env) ]
+
+/* ---------------- Consumer: fence (separate, non-transactional outbox read) --------
+ * Every get_record() read is the action ReadRow(m, st, d, v); restriction
+ * Read_Returns_Written requires that the row state (st, d, v) was written before the
+ * read (RowWrite). The read may return any earlier-written state, i.e. reads may be
+ * arbitrarily stale; this over-approximates the code's read-then-act gap and keeps the
+ * proof search free of fact cycles. The values read are supplied through In() and
+ * constrained by the restriction (they are not secret). */
+
+rule Fence_Pass_Published:
+  [ In(<$m, f, v>), Fr(~c) ]
+  --[ ReadRow($m, 'PUBLISHED', h(f), v)
+    , FencePassed($m, h(f), v) ]->
+  [ Fenced(~c, $m, f, v) ]
+
+rule Fence_Pass_Confirmed:
+  [ In(<$m, f, v>), Fr(~c) ]
+  --[ ReadRow($m, 'CONFIRMED', h(f), v)
+    , FencePassed($m, h(f), v) ]->
+  [ Fenced(~c, $m, f, v) ]
+
+/* F2a: row UNRESOLVED and the exact bytes are already in the inbox: ack, never confirm. */
+rule Fence_Ack_Unresolved_InInbox:
+  [ In(<$m, f, d, v>) ]
+  --[ ReadRow($m, 'UNRESOLVED', d, v)
+    , InboxHas(h(f))
+    , AckDuplicateUnresolved($m, h(f)) ]->
+  [ ]
+
+/* F3a: digest differs from the row (row not UNRESOLVED: that branch is checked first
+ * in _fence) but the bytes are already in the inbox: REJECTED_STALE, acked. */
+rule Fence_Ack_Stale_InInbox:
+  [ In(<$m, f, st, d, v>) ]
+  --[ ReadRow($m, st, d, v)
+    , Neq(st, 'UNRESOLVED')
+    , Neq(d, h(f))
+    , InboxHas(h(f))
+    , AckStaleInInbox($m, h(f)) ]->
+  [ ]
+
+/* F3b / F2b: digest differs from the row -> REJECTED_STALE (dead-lettered). The code
+ * additionally requires "not in inbox" on this branch; that negative lookup is not
+ * modelled (over-approximation: the rule changes no state, so it only adds traces
+ * with an extra RejectedStale action). */
+rule Fence_Reject_Stale:
+  [ In(<$m, f, st, d, v>) ]
+  --[ ReadRow($m, st, d, v)
+    , Neq(d, h(f))
+    , RejectedStale($m, h(f)) ]->
+  [ ]
+
+/* F1: no outbox row for the broker msg_id -> REJECTED_UNKNOWN (never admitted or
+ * confirmed). Restriction No_Row_Yet: no row write for m before this read. */
+rule Fence_Reject_Unknown:
+  [ In(<$m, f>) ]
+  --[ ReadNoRow($m)
+    , RejectedUnknown($m, h(f)) ]->
+  [ ]
+
+/* ---------------- Consumer: inbox (separate database) ----------------
+ * SqliteInboxAdmitter.admit: digest pre-check (before open_envelope) and the
+ * in-transaction duplicate check both map to InboxHas (replay) or to the insert,
+ * which OnlyOnce restricts to one row per digest (inbox PRIMARY KEY, an ASSUMPTION). */
+
+rule Inbox_Admit:
+  [ Fenced(~c, $m, f, v) ]
+  --[ InboxCommit(h(f))
+    , OnlyOnce(<'inbox', h(f)>)
+    , Admitted($m, h(f))
+    , AdmittedAtVersion($m, h(f), v) ]->
+  [ AdmitDone(~c, $m, h(f), v) ]
+
+rule Inbox_Replay:
+  [ Fenced(~c, $m, f, v) ]
+  --[ InboxHas(h(f))
+    , ReplayDetected($m, h(f)) ]->
+  [ ReplayDone(~c, $m, h(f)) ]
+
+/* ---------------- Consumer: re-read after admission (_after_admit, A6) ---------------- */
+
+rule Reread_Admit_Match_Published:
+  [ AdmitDone(~c, $m, d, v) ]
+  --[ ReadRow($m, 'PUBLISHED', d, v) ]->
+  [ ConfirmIntent(~c, $m, d, v) ]
+
+/* Row already CONFIRMED with the same (d, v): mark_confirmed is the idempotent no-op,
+ * ADMITTED + ack; no state change. */
+rule Reread_Admit_Already_Confirmed:
+  [ AdmitDone(~c, $m, d, v) ]
+  --[ ReadRow($m, 'CONFIRMED', d, v)
+    , ConsumerIdempotent($m, d, v) ]->
+  [ ]
+
+/* Row moved to another digest or version (e.g. the admit-vs-reissue race). */
+rule Reread_Admit_Changed:
+  [ AdmitDone(~c, $m, d, v), In(<st2, d2, v2>) ]
+  --[ ReadRow($m, st2, d2, v2)
+    , Neq(<d2, v2>, <d, v>)
+    , AdmittedUnresolved($m, d) ]->
+  [ ]
+
+/* Same (d, v) but status not PUBLISHED / CONFIRMED. */
+rule Reread_Admit_Same_Unresolved:
+  [ AdmitDone(~c, $m, d, v) ]
+  --[ ReadRow($m, 'UNRESOLVED', d, v)
+    , AdmittedUnresolved($m, d) ]->
+  [ ]
+
+rule Reread_Admit_Same_Pending:
+  [ AdmitDone(~c, $m, d, v) ]
+  --[ ReadRow($m, 'PENDING', d, v)
+    , AdmittedUnresolved($m, d) ]->
+  [ ]
+
+/* ---------------- Consumer: re-read after replay dedup (_after_replay, A2') ----------
+ * Digest matches the current row -> mark_confirmed(version = current version).
+ * PUBLISHED: CAS confirm; CONFIRMED: idempotent no-op (DUPLICATE_SAFE);
+ * PENDING / UNRESOLVED: mark_confirmed raises AdmissionError -> C-UNRES.
+ * Digest differs -> C-UNRES. */
+
+rule Reread_Replay_Match_Published:
+  [ ReplayDone(~c, $m, d), In(v) ]
+  --[ ReadRow($m, 'PUBLISHED', d, v)
+    , ReplayConfirmIntent($m, d, v) ]->
+  [ ConfirmIntent(~c, $m, d, v) ]
+
+rule Reread_Replay_Match_Confirmed:
+  [ ReplayDone(~c, $m, d), In(v) ]
+  --[ ReadRow($m, 'CONFIRMED', d, v)
+    , DuplicateSafe($m, d, v) ]->
+  [ ]
+
+rule Reread_Replay_Match_Pending:
+  [ ReplayDone(~c, $m, d), In(v) ]
+  --[ ReadRow($m, 'PENDING', d, v)
+    , DuplicateUnresolved($m, d) ]->
+  [ ]
+
+rule Reread_Replay_Match_Unresolved:
+  [ ReplayDone(~c, $m, d), In(v) ]
+  --[ ReadRow($m, 'UNRESOLVED', d, v)
+    , DuplicateUnresolved($m, d) ]->
+  [ ]
+
+rule Reread_Replay_Moved:
+  [ ReplayDone(~c, $m, d), In(<st, d2, v2>) ]
+  --[ ReadRow($m, st, d2, v2)
+    , Neq(d2, d)
+    , DuplicateUnresolved($m, d) ]->
+  [ ]
+
+/* ---------------- Consumer: confirm (O7 CAS) ---------------- */
+
+rule Consumer_Confirm:
+  [ ConfirmIntent(~c, $m, d, v), Outbox($m, 'PUBLISHED', d, v, env) ]
+  --[ RowWrite($m, 'CONFIRMED', d, v)
+    , Confirmed($m, d, v)
+    , ConsumerConfirmed($m, d, v) ]->
+  [ Outbox($m, 'CONFIRMED', d, v, env) ]
+
+rule Consumer_Confirm_Failed:
+  [ ConfirmIntent(~c, $m, d, v) ]
+  --[ ConfirmFailed($m, d, v) ]->
+  [ ]
+
+/* ---------------- Consumer: C-UNRES (unfenced mark_unresolved, kept by design) ---------
+ * _unresolved_after_admission calls mark_unresolved(msg_id) without a version or
+ * digest fence, in a separate step, on whatever the row is at that time. That state
+ * change is exactly the operator transition Mark_Unresolved_From_Pending /
+ * _From_Published above, which may fire at ANY time; the consumer's C-UNRES call is
+ * therefore subsumed by those rules and is not modelled as a separate rule. The
+ * consumer's decision is recorded by the actions AdmittedUnresolved /
+ * DuplicateUnresolved / ConfirmFailed. */
+
+/* ---------------- Restrictions ---------------- */
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+restriction Read_Returns_Written:
+  "All m st d v #r. ReadRow(m, st, d, v) @ #r
+     ==> Ex #w. RowWrite(m, st, d, v) @ #w & #w < #r"
+
+/* InboxHas(d): the inbox lookup finds digest d (pre-check or in-transaction check). */
+restriction Inbox_Lookup:
+  "All d #r. InboxHas(d) @ #r ==> Ex #a. InboxCommit(d) @ #a & #a < #r"
+
+restriction No_Row_Yet:
+  "All m #r. ReadNoRow(m) @ #r
+     ==> not (Ex st d v #w. RowWrite(m, st, d, v) @ #w & #w < #r)"
+
+restriction Inequality:
+  "All x y #i. Neq(x, y) @ #i ==> not(x = y)"
+
+/* OnlyOnce encodes: one enqueue per msg_id (outbox PRIMARY KEY), one reissue per version
+ * (the reissue CAS on version), one inbox row per digest (inbox PRIMARY KEY). These are
+ * database constraints taken as ASSUMPTIONS. */
+restriction OnlyOnceRestriction:
+  "All x #i #j. OnlyOnce(x) @ #i & OnlyOnce(x) @ #j ==> #i = #j"
+
+/* ---------------- Executability (anti-vacuity) lemmas ---------------- */
+
+lemma Q0a_reachable:
+  exists-trace
+  "Ex m d #e #p #a #c.
+     Enqueued(m, d) @ #e & Published(m, d, 'v0') @ #p
+   & Admitted(m, d) @ #a & ConsumerConfirmed(m, d, 'v0') @ #c
+   & #e < #p & #p < #a & #a < #c"
+
+lemma Q0b_reissue_then_confirm_reachable:
+  exists-trace
+  "Ex m d2 #k #p #a #c.
+     Reissued(m, d2, vnext('v0')) @ #k & Published(m, d2, vnext('v0')) @ #p
+   & Admitted(m, d2) @ #a & ConsumerConfirmed(m, d2, vnext('v0')) @ #c
+   & #k < #p & #p < #a & #a < #c"
+
+/* Q0c: duplicate path (A2'): the digest is already in the inbox (an earlier admission
+ * whose confirm did not happen), the redelivery is deduplicated, and the replay re-read
+ * leads to the confirm. */
+lemma Q0c_replay_path_confirms_reachable:
+  exists-trace
+  "Ex m d #a #r #q #c.
+     Admitted(m, d) @ #a & ReplayDetected(m, d) @ #r
+   & ReplayConfirmIntent(m, d, 'v0') @ #q & ConsumerConfirmed(m, d, 'v0') @ #c
+   & #a < #r & #r < #q & #q < #c"
+
+/* Q0d: ack-only path F2a: the row was marked UNRESOLVED after the admission, and a
+ * redelivery of the admitted bytes is acked without any confirm. */
+lemma Q0d_ack_duplicate_unresolved_reachable:
+  exists-trace
+  "Ex m d #a #u #x.
+     AdmittedAtVersion(m, d, 'v0') @ #a
+   & MarkedUnresolved(m, d, 'v0') @ #u
+   & AckDuplicateUnresolved(m, d) @ #x
+   & #a < #u & #u < #x"
+
+/* Q0e: ack-only path F3a: after a reissue the row digest differs from the frame, whose
+ * bytes are already in the inbox; the redelivery is acked. */
+lemma Q0e_ack_stale_in_inbox_reachable:
+  exists-trace
+  "Ex m d d2 #a #k #x.
+     AdmittedAtVersion(m, d, 'v0') @ #a
+   & Reissued(m, d2, vnext('v0')) @ #k
+   & AckStaleInInbox(m, d) @ #x
+   & #a < #k & #k < #x"
+
+/* Q0f: the admit-vs-reissue race is reachable: a frame published at
+ * (d, 'v0') passes the fence, the row is then marked UNRESOLVED and reissued, and the
+ * SUPERSEDED payload d is still admitted to the inbox and labelled
+ * ADMITTED_UNRESOLVED. This is why the previous Q5 ("stale frame never admitted") is
+ * not claimed: the code does not guarantee it. */
+lemma Q0f_superseded_payload_admitted_reachable:
+  exists-trace
+  "Ex m d d2 #j #f #u #k #a #x.
+     Published(m, d, 'v0') @ #j & FencePassed(m, d, 'v0') @ #f
+   & MarkedUnresolved(m, d, 'v0') @ #u
+   & Reissued(m, d2, vnext('v0')) @ #k
+   & AdmittedAtVersion(m, d, 'v0') @ #a & AdmittedUnresolved(m, d) @ #x
+   & #j < #f & #f < #u & #u < #k & #k < #a & #a < #x"
+
+/* Q0f2: lighter form of Q0f (fewer ordering atoms; added because Q0f
+ * did not finish within 150 s): a payload of version v0 is admitted AFTER v0 was
+ * superseded by a reissue, and its outcome is ADMITTED_UNRESOLVED. */
+lemma Q0f2_superseded_admitted_minimal_reachable:
+  exists-trace
+  "Ex m d d2 #k #a #x.
+     Reissued(m, d2, vnext('v0')) @ #k
+   & AdmittedAtVersion(m, d, 'v0') @ #a & AdmittedUnresolved(m, d) @ #x
+   & #k < #a"
+
+/* Q0g: deliberately not prevented (by design): two different envelopes (digests) of the SAME
+ * msg_id can both be admitted to the inbox. */
+lemma Q0g_two_digests_of_one_msg_admitted_reachable:
+  exists-trace
+  "Ex m d d2 #a1 #k #a2.
+     AdmittedAtVersion(m, d, 'v0') @ #a1
+   & Reissued(m, d2, vnext('v0')) @ #k
+   & AdmittedAtVersion(m, d2, vnext('v0')) @ #a2
+   & #a1 < #k & #k < #a2"
+
+/* Q0h..Q0o: one exists-trace lemma per remaining consumer / operator
+ * outcome, so that no all-traces lemma holds only because a path is unreachable. */
+
+/* A2' DUPLICATE_SAFE: replay of an admitted digest while the row is already CONFIRMED. */
+lemma Q0h_duplicate_safe_reachable:
+  exists-trace
+  "Ex m d v #c #x. ConsumerConfirmed(m, d, v) @ #c & DuplicateSafe(m, d, v) @ #x
+   & #c < #x"
+
+/* A2' DUPLICATE_UNRESOLVED: replay dedup, row moved / not confirmable. */
+lemma Q0i_replay_duplicate_unresolved_reachable:
+  exists-trace
+  "Ex m d #a #x. Admitted(m, d) @ #a & DuplicateUnresolved(m, d) @ #x & #a < #x"
+
+/* A6 idempotent: re-read after admission finds the row already CONFIRMED at (d, v). */
+lemma Q0j_admit_idempotent_reachable:
+  exists-trace
+  "Ex m d v #x. ConsumerIdempotent(m, d, v) @ #x"
+
+/* O7 CAS failed after a confirm intent (row changed between re-read and confirm). */
+lemma Q0k_confirm_failed_reachable:
+  exists-trace
+  "Ex m d v #q #x. ReplayConfirmIntent(m, d, v) @ #q & ConfirmFailed(m, d, v) @ #x"
+
+/* F3b REJECTED_STALE after a reissue. */
+lemma Q0l_rejected_stale_reachable:
+  exists-trace
+  "Ex m d d2 #e #k #x. Enqueued(m, d) @ #e & Reissued(m, d2, vnext('v0')) @ #k
+   & RejectedStale(m, d) @ #x & #k < #x"
+
+/* F1 REJECTED_UNKNOWN. */
+lemma Q0m_rejected_unknown_reachable:
+  exists-trace
+  "Ex m d #x. RejectedUnknown(m, d) @ #x"
+
+/* O5 from PENDING (never published), then reissued. */
+lemma Q0n_mark_unresolved_from_pending_reachable:
+  exists-trace
+  "Ex m d d2 #e #u #k. Enqueued(m, d) @ #e & MarkedUnresolved(m, d, 'v0') @ #u
+   & Reissued(m, d2, vnext('v0')) @ #k & #e < #u & #u < #k
+   & not (Ex v #p. Published(m, d, v) @ #p)"
+
+/* O7 operator confirm (Confirm_Fenced) without any consumer confirm. */
+lemma Q0o_operator_confirm_reachable:
+  exists-trace
+  "Ex m d v #c. Confirmed(m, d, v) @ #c
+   & not (Ex #k. ConsumerConfirmed(m, d, v) @ #k)"
+
+/* ---------------- Safety lemmas (what the code guarantees) ---------------- */
+
+/* Q1: a confirmation of (m, d, v) only happens on a row that was published with exactly
+ * that digest and version. Negative control: nc7_no_confirm_fence.spthy. */
+lemma Q1_confirm_requires_publish:
+  "All m d v #i.
+     Confirmed(m, d, v) @ #i
+   ==> (Ex #j. Published(m, d, v) @ #j & #j < #i)"
+
+/* Q2: once version v of a row is superseded by a reissue, version v is never confirmed
+ * afterwards (stale acknowledgements fail closed). */
+lemma Q2_no_confirm_after_supersede:
+  "All m d v d2 #k #i.
+     Reissued(m, d2, vnext(v)) @ #k & Confirmed(m, d, v) @ #i
+   ==> #i < #k"
+
+/* Q5 (restated to the code's real guarantee): every digest admitted for a msg_id was
+ * published for that msg_id at some earlier point (unknown, relabelled or never-
+ * published bytes are never admitted). It does NOT say "not superseded" - see Q0f. */
+lemma Q5_admitted_digest_was_published:
+  "All m d #a.
+     Admitted(m, d) @ #a
+   ==> (Ex v #j. Published(m, d, v) @ #j & #j < #a)"
+
+/* Q5b (restated Q5): what the code DOES guarantee about the
+ * admit-vs-reissue race (deliberately unfixed): a superseded payload CAN
+ * be admitted (Q0f), but a payload admitted at version v after v was superseded by a
+ * reissue is never confirmed (neither via the admit re-read nor via replay dedup); its
+ * outcome is ADMITTED_UNRESOLVED / DUPLICATE_UNRESOLVED. CONFIRMED means only that the
+ * inbox recorded the digest (Q6), not that the application applied it. */
+lemma Q5b_superseded_admission_never_confirmed:
+  "All m d v d2 #k #a.
+     Reissued(m, d2, vnext(v)) @ #k & AdmittedAtVersion(m, d, v) @ #a & #k < #a
+   ==> not (Ex #c. ConsumerConfirmed(m, d, v) @ #c)"
+
+/* Q6: the consumer only confirms digests that are in the inbox (admitted or replay-
+ * deduplicated). Negative control: nc7_no_confirm_fence.spthy. */
+lemma Q6_consumer_confirms_only_inbox_digests:
+  "All m d v #i.
+     ConsumerConfirmed(m, d, v) @ #i
+   ==> (Ex #a. InboxCommit(d) @ #a & #a < #i)"
+
+end

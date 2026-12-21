@@ -1,0 +1,2835 @@
+Run set 2026-12-21 (queue runner) - raw Tamarin log, written by the queue run script
+model_file: nc7_no_confirm_fence.spthy
+model_sha256: 16bc6bcb478e8a90dc7ea503dae5db8c8ee08dee774e3e0f13e93e43f0fda0ab
+container: tam_nc7_no_Q6_consumer_
+lemma_selection: --prove=Q6_consumer_confirms_only_inbox_digests
+timeout_s: 240 (hard deadline 23:55 local)
+start_local: 2026-12-21T23:37:34
+command: docker run --rm --name tam_nc7_no_Q6_consumer_ --cpus=4 -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" infsec/tamarin-prover:latest +RTS -N4 -RTS --prove=Q6_consumer_confirms_only_inbox_digests /work/nc7_no_confirm_fence.spthy
+--- tamarin stdout+stderr follows ---
+maude tool: 'maude'
+ checking version: 2.7.1. OK.
+ checking installation: OK.
+SAPIC tool: 'sapic'
+Checking availablity ...  solved goal nr. 0 (directly):
+    ConsumerConfirmed( m, d.1, v.2 ) @ #i.3
+  solved goal nr. 0 (directly): AdmitDone( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    ConfirmIntent( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    Outbox( t.1, t.2, t.3, t.4, t.5 ) ▶₀ #i
+  solved goal nr. 0 (directly): Fenced( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 2 (directly):
+    Fenced( ~c.6, $m.6, f.6, t.4 ) ▶₀ #vr.5
+  solved goal nr. 2 (directly):
+    AdmitDone( ~c.6, $m.6, t.3, t.4 ) ▶₀ #vr.5
+  solved goal nr. 2 (directly):
+    Outbox( $m.7, 'PENDING', t.3, t.4, t.5 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): ReplayDone( t.1, t.2, t.3 ) ▶₀ #i
+  solved goal nr. 2 (directly):
+    Fenced( ~c.5, $m.5, f.5, v.5 ) ▶₀ #vr.4
+  solved goal nr. 4 (directly):
+    Fenced( ~c.6, $m.6, f.10, t.4 ) ▶₀ #vr.9
+  solved goal nr. 0 (directly): !KU( ~t.1 ) @ #i
+  solved goal nr. 4 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.13, v.13, env.13 ) ▶₀ #vr.12
+  solved goal nr. 0 (directly): !KU( fst(t.1) ) @ #i
+  solved goal nr. 2 (directly):
+    ReplayDone( ~c.6, $m.6, t.3 ) ▶₀ #vr.5
+  solved goal nr. 2 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.7, v.7, env.7 ) ▶₀ #vr.6
+  solved goal nr. 6 (directly):
+    Fenced( ~c.6, $m.6, f.10, v.10 ) ▶₀ #vr.9
+  solved goal nr. 4 (directly):
+    Outbox( $m.7, 'UNRESOLVED', d.7, v.7, env.7 ) ▶₀ #vr.6
+  solved goal nr. 2 (directly):
+    ConfirmIntent( ~c.7, $m.7, d_in.7, v_in.7 ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( h(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( snd(t.1) ) @ #i
+  solved goal nr. 5 (directly):
+    AdmitDone( ~c.7, $m.7, d_in.7, v_in.7 ) ▶₀ #vr.12
+  solved goal nr. 0 (directly): !KU( vnext(t.1) ) @ #i
+  solved goal nr. 7 (directly):
+    Fenced( ~c.7, $m.7, f.15, v_in.7 ) ▶₀ #vr.14
+  solved goal nr. 5 (directly):
+    ReplayDone( ~c.7, $m.7, d_in.7 ) ▶₀ #vr.12
+  solved goal nr. 9 (directly):
+    Fenced( ~c.7, $m.7, f.17, v.17 ) ▶₀ #vr.16
+  solved goal nr. 2 (precomputed):
+    ConfirmIntent( ~c, $m, d_in, v_in ) ▶₀ #i
+  solved goal nr. 13 (directly): InboxCommit( h(f.2) ) @ #a.15
+  solved goal nr. 13 (directly): InboxCommit( h(f.2) ) @ #a.15
+  solved goal nr. 12 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w
+  solved goal nr. 12 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w
+  solved goal nr. 17 (precomputed):
+    Fenced( ~c.1, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 17 (precomputed):
+    Fenced( ~c.1, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 15 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.1 ) ▶₀ #w
+  solved goal nr. 15 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.1 ) ▶₀ #w
+  solved goal nr. 14 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w
+  solved goal nr. 14 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w
+  solved goal nr. 26 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.1 ) ▶₀ #w
+  solved goal nr. 14 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w
+  solved goal nr. 14 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.1
+  solved goal nr. 26 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.1 ) ▶₀ #w
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.2 ) ▶₀ #w.1
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₁ #i
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 24 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 33 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 33 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 32 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 32 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 37 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 29 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 23 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 37 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 23 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 26 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 24 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 23 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 24 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 24 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 31 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), vnext(v), env.1 ) ▶₀ #w.1
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 34 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 43 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 43 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 35 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 35 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 34 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 39 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 34 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 39 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.3
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), vnext(v), env.1 ) ▶₀ #w.1
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 37 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 37 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), vnext(v), env.1 ) ▶₀ #w.1
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 37 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 37 (directly): InboxCommit( h(f.7) ) @ #a.23
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.1
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d.1, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d.1, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d.1, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), 'v0' ) @ #w.1
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₁ #i
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), vnext(v) ) @ #w.1
+  solved goal nr. 13 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), vnext(v) ) @ #w.1
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 26 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 20 (precomputed):
+    ConfirmIntent( ~c.1, $m, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 31 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 31 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 35 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 35 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.2 ) ▶₀ #w.1
+  solved goal nr. 34 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 39 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.2 ) ▶₀ #w.1
+  solved goal nr. 39 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.2 ) ▶₀ #w.1
+  solved goal nr. 40 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.1 ) ▶₀ #w.1
+  solved goal nr. 40 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.1 ) ▶₀ #w.1
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 36 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.1 ) ▶₀ #w.1
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.1 ) ▶₀ #w.1
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 45 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.1 ) ▶₀ #w.1
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 45 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.2
+  solved goal nr. 20 (precomputed):
+    Outbox( $m, st, h(~env), 'v0', env.1 ) ▶₀ #w.1
+  solved goal nr. 39 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.2
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 44 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 44 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.4
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 33 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 33 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 38 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.4
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 33 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.2 ) ▶₀ #vr.5
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.2
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.3 ) ▶₀ #w.2
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.3 ) ▶₀ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in.1, env.3 ) ▶₀ #w.2
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.5
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), 'v0', env.1 ) ▶₀ #vr.5
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 33 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 30 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 30 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 30 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.6
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.6
+  solved goal nr. 39 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 38 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 38 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 43 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 43 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 40 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.7
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), 'v0', env.1 ) ▶₀ #vr.7
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 38 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 38 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 43 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 43 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.7
+  solved goal nr. 40 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), 'v0', env.1 ) ▶₀ #vr.7
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 25 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.5
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 39 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), 'v0', env.1 ) ▶₀ #vr.6
+  solved goal nr. 39 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 39 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', h(~env), 'v0', env.1 ) ▶₀ #vr.6
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), 'v0', env.1 ) ▶₀ #vr.6
+  solved goal nr. 30 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 30 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 35 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 35 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 33 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.3 ) ▶₀ #w.2
+  solved goal nr. 33 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.3 ) ▶₀ #w.2
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 37 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 32 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 32 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 32 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 44 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.3 ) ▶₀ #w.2
+  solved goal nr. 32 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 44 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.3 ) ▶₀ #w.2
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 21 (precomputed):
+    ConfirmIntent( ~c.1, $m, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 32 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 32 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 36 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 36 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.2 ) ▶₀ #vr.3
+  solved goal nr. 35 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 35 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 40 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.3
+  solved goal nr. 40 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.2 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.2 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 42 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 17 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.3
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 43 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 43 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₀ #vr.4
+  solved goal nr. 42 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.2
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₀ #vr.4
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 48 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 48 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 49 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 49 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 37 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 37 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 49 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 37 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 37 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 38 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env ) ▶₀ #vr.4
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.4
+  solved goal nr. 38 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env ) ▶₀ #vr.4
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 35 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 40 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 40 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 26 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.4
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 21 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 31 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 31 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 36 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 36 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 34 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 34 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 33 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 33 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 33 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 33 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    ConfirmIntent( ~c.1, $m, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 33 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 33 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d.1, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 43 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 43 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 43 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.2
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 49 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 49 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 50 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 50 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 50 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 39 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 44 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 39 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.5
+  solved goal nr. 39 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.7
+  solved goal nr. 40 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.8
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 40 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 40 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.7
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.7
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 37 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.7
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.7
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 40 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 32 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 32 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 37 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 35 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 37 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 35 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    ConfirmIntent( ~c.1, $m, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 46 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 33 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 33 (directly): InboxCommit( h(f.6) ) @ #a.19
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 37 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d.1, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 36 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 41 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d.1, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d.1, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 44 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 18 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.4
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 46 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 46 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 46 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 46 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 44 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.2
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 50 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 50 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 50 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 38 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 50 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 50 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in.1, env.2 ) ▶₀ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.7
+  solved goal nr. 40 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env ) ▶₀ #vr.5
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 42 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env ) ▶₀ #vr.5
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env.1 ) ▶₀ #w.1
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.8
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.7
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.7
+  solved goal nr. 42 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 43 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.7
+  solved goal nr. 45 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.7
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 39 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.7
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 42 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 41 (directly): InboxCommit( h(f.10) ) @ #a.26
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.5
+  solved goal nr. 27 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.5
+  solved goal nr. 42 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 41 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.2
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext('v0'), env ) ▶₀ #w.1
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 22 (precomputed):
+    Outbox( $m, st, h(~new), vnext(vnext(v)), env ) ▶₀ #w.1
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.27
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.2 ) ▶₀ #vr.6
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.12) ) @ #a.28
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v.1, env.1 ) ▶₀ #vr.6
+  solved goal nr. 32 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 32 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 37 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 37 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.3 ) ▶₀ #a
+  solved goal nr. 35 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 35 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 46 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 34 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.2
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), v.2 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 46 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.2
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 31 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~env), v.2, env.2 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), v ) @ #w.1
+  solved goal nr. 32 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.3, env.1 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.1
+  solved goal nr. 33 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.3, env.1 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.1
+  solved goal nr. 33 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.3, env.1 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.1
+  solved goal nr. 26 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.1 ) ▶₀ #w
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~env), v.2 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 31 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~env), v.2, env.2 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.1
+  solved goal nr. 32 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.3, env.1 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.1
+  solved goal nr. 33 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.3, env.1 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.1
+  solved goal nr. 33 (precomputed):
+    Outbox( $m.1, 'PENDING', h(~new), v.3, env.1 ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~env), v.2 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 31 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), v ) @ #w.2
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 36 (precomputed):
+    ConfirmIntent( ~c.2, $m, d_in.1, v_in.1 ) ▶₀ #w.2
+  solved goal nr. 3 (precomputed):
+    Outbox( $m.1, st, d, v.1, env.1 ) ▶₁ #i
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.24
+  simplified formula:
+      "((#a = #i) ∨ (#i < #a))"
+    to
+      "⊥"
+  solved goal nr. 42 (simplified): (#a = #i)  ∥ (#i < #a)
+  solved goal nr. 47 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 47 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 51 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 51 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), v ) @ #w.2
+  solved goal nr. 46 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.4 ) ▶₀ #a.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), v ) @ #w.2
+  solved goal nr. 46 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.4 ) ▶₀ #a.1
+  solved goal nr. 44 (precomputed):
+    ConfirmIntent( ~c.3, $m, d_in, v_in.1 ) ▶₀ #w.2
+  solved goal nr. 41 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.3
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~env), v ) @ #w.2
+  solved goal nr. 55 (directly): InboxCommit( h(f.15) ) @ #a.28
+  solved goal nr. 32 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 3 (precomputed):
+    Outbox( $m.1, st, d, v.2, env ) ▶₁ #i
+  solved goal nr. 37 (precomputed):
+    ConfirmIntent( ~c.2, $m, d_in.1, v_in.1 ) ▶₀ #w.2
+  solved goal nr. 55 (directly): InboxCommit( h(f.15) ) @ #a.28
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 48 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 48 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 52 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 52 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 47 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 47 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 45 (precomputed):
+    ConfirmIntent( ~c.3, $m, d_in, v_in.1 ) ▶₀ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 42 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.3
+  solved goal nr. 33 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 56 (directly): InboxCommit( h(f.15) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 38 (precomputed):
+    ConfirmIntent( ~c.2, $m, d_in.1, v_in.1 ) ▶₀ #w.2
+  solved goal nr. 3 (precomputed):
+    Outbox( $m.1, st, d, v.2, env ) ▶₁ #i
+  solved goal nr. 56 (directly): InboxCommit( h(f.15) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 49 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 49 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 53 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 53 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 46 (precomputed):
+    ConfirmIntent( ~c.3, $m, d_in, v_in.1 ) ▶₀ #w.2
+  solved goal nr. 43 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.3
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 57 (directly): InboxCommit( h(f.15) ) @ #a.28
+  solved goal nr. 33 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 38 (precomputed):
+    ConfirmIntent( ~c.2, $m, d_in.1, v_in.1 ) ▶₀ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 57 (directly): InboxCommit( h(f.15) ) @ #a.28
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 49 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 3 (precomputed):
+    Outbox( $m.1, st, d, v.2, env ) ▶₁ #i
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 49 (directly): InboxCommit( h(f.14) ) @ #a.27
+  solved goal nr. 53 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 53 (directly): InboxCommit( h(f.18) ) @ #a.34
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), v ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 43 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.3
+  solved goal nr. 26 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.1 ) ▶₀ #w
+  solved goal nr. 43 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in ) @ #w.3
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~env), v.2 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 15 (directly):
+    RowWrite( $m.1, 'CONFIRMED', h(~new), v.3 ) @ #w.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.2
+  solved goal nr. 31 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 36 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), v, env.3 ) ▶₀ #w.2
+  solved goal nr. 42 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 46 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.4 ) ▶₀ #a.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.2
+  solved goal nr. 46 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.4 ) ▶₀ #a.1
+  solved goal nr. 44 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), v, env.3 ) ▶₀ #w.2
+  solved goal nr. 44 (precomputed):
+    Outbox( $m, 'PENDING', h(~env), v, env.3 ) ▶₀ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~env), v ) @ #w.2
+  solved goal nr. 32 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 37 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v, env.2 ) ▶₀ #w.2
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 43 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 47 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 45 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v, env.2 ) ▶₀ #w.2
+  solved goal nr. 47 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 52 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 52 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 33 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v, env.2 ) ▶₀ #w.2
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 46 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v, env.2 ) ▶₀ #w.2
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 46 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v, env.2 ) ▶₀ #w.2
+  solved goal nr. 54 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 54 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 33 (precomputed):
+    ConfirmIntent( ~c.2, $m.1, d_in, v_in ) ▶₀ #w.1
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v, env.2 ) ▶₀ #w.2
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 3 (precomputed):
+    Outbox( $m, st, d, v.1, env ) ▶₁ #i
+  solved goal nr. 44 (directly): InboxCommit( h(f.11) ) @ #a.24
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 48 (precomputed):
+    Fenced( ~c.3, $m.2, f, v.5 ) ▶₀ #a.1
+  solved goal nr. 46 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), v, env.2 ) ▶₀ #w.2
+  solved goal nr. 24 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), v ) @ #w.2
+  solved goal nr. 36 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.1
+  solved goal nr. 54 (directly): InboxCommit( h(f.13) ) @ #a.29
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 39 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 37 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.1 ) @ #w.1
+  solved goal nr. 54 (directly): InboxCommit( h(f.13) ) @ #a.29
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 42 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 31 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 48 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 30 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 28 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.5
+  solved goal nr. 48 (directly): InboxCommit( h(f.16) ) @ #a.32
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 29 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 42 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.1
+  solved goal nr. 41 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 42 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.2 ) @ #w.1
+  solved goal nr. 47 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 44 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 47 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 33 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 33 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.6
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 36 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 34 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 35 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 35 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 33 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.6
+  solved goal nr. 53 (directly): InboxCommit( h(f.19) ) @ #a.35
+  solved goal nr. 34 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 53 (directly): InboxCommit( h(f.19) ) @ #a.35
+  solved goal nr. 34 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 47 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.3 ) @ #w.1
+  solved goal nr. 47 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.3 ) @ #w.1
+  solved goal nr. 46 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 52 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.7
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 49 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 52 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.7
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 41 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 40 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 40 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 58 (directly): InboxCommit( h(f.22) ) @ #a.38
+  solved goal nr. 38 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.7
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 58 (directly): InboxCommit( h(f.22) ) @ #a.38
+  solved goal nr. 39 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 51 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 52 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.4 ) @ #w.1
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 54 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 52 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.4 ) @ #w.1
+  solved goal nr. 57 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 57 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 43 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 43 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.8
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 46 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 63 (directly): InboxCommit( h(f.25) ) @ #a.41
+  solved goal nr. 44 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 45 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 63 (directly): InboxCommit( h(f.25) ) @ #a.41
+  solved goal nr. 45 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 43 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.8
+  solved goal nr. 56 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 44 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.9
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 59 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 44 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 57 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.5 ) @ #w.1
+  solved goal nr. 57 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.5 ) @ #w.1
+  solved goal nr. 48 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 62 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 62 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 68 (directly): InboxCommit( h(f.28) ) @ #a.44
+  solved goal nr. 48 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 68 (directly): InboxCommit( h(f.28) ) @ #a.44
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 51 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 49 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 50 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.11
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 64 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 50 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 48 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.9
+  solved goal nr. 49 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 49 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 62 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.6 ) @ #w.1
+  solved goal nr. 62 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.6 ) @ #w.1
+  solved goal nr. 73 (directly): InboxCommit( h(f.31) ) @ #a.47
+  solved goal nr. 67 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 73 (directly): InboxCommit( h(f.31) ) @ #a.47
+  solved goal nr. 53 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 67 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 66 (precomputed):
+    Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 53 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.10
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 56 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 54 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.11
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 69 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 55 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 55 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 53 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.10
+  solved goal nr. 54 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 78 (directly): InboxCommit( h(f.34) ) @ #a.50
+  solved goal nr. 54 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 67 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.7 ) @ #w.1
+  solved goal nr. 78 (directly): InboxCommit( h(f.34) ) @ #a.50
+  solved goal nr. 67 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.7 ) @ #w.1
+  solved goal nr. 72 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 72 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 72 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.8 ) @ #w.1
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 72 (directly):
+    RowWrite( $m, 'PUBLISHED', h(f), v_in.8 ) @ #w.1
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 61 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 77 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 77 (precomputed):
+    Fenced( ~c.2, $m.1, f, v.2 ) ▶₀ #a
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.12
+  simplified formula:
+      "((#vr.1 = #i) ∨ (#i < #vr.1))"
+    to
+      "⊥"
+  solved goal nr. 66 (simplified): (#vr.1 = #i)  ∥ (#i < #vr.1)
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 66 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 70 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 70 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 69 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.7 ) @ #w.1
+  solved goal nr. 69 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.7 ) @ #w.1
+  solved goal nr. 69 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.7 ) @ #w.1
+  solved goal nr. 69 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.7 ) @ #w.1
+  solved goal nr. 81 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 66 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 67 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.18
+  solved goal nr. 66 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 63 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 63 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 63 (directly):
+    RowWrite( $m, 'PUBLISHED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 65 (precomputed):
+    Outbox( $m, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 71 (precomputed):
+    Outbox( $m, 'PENDING', h(~new), vnext(v.1), env.2 ) ▶₀ #w.2
+  solved goal nr. 63 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 63 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 63 (directly):
+    RowWrite( $m, 'CONFIRMED', h(~new), vnext(v.1) ) @ #w.2
+  solved goal nr. 64 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.6 ) @ #w.1
+  solved goal nr. 64 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.6 ) @ #w.1
+  solved goal nr. 76 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 76 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 64 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.6 ) @ #w.1
+  solved goal nr. 64 (directly):
+    RowWrite( $m.1, 'PUBLISHED', h(f), v_in.6 ) @ #w.1
+  solved goal nr. 76 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 76 (precomputed):
+    Outbox( $m.1, 'PENDING', h(f), v_in, env.2 ) ▶₀ #w.1
+  solved goal nr. 56 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 55 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.11
+  solved goal nr. 56 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 57 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 56 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 57 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 57 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 56 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.12
+  solved goal nr. 57 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 57 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 57 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.13
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 60 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 61 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.16
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 62 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 63 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.17
+  solved goal nr. 64 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.18
+  solved goal nr. 58 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.14
+  solved goal nr. 17 (precomputed): !KU( ~env ) @ #vk.3
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PENDING', d, v, env.1 ) ▶₀ #vr.15
+  solved goal nr. 59 (precomputed):
+    Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.15
+failed with exit code 1
+
+SAPIC not found.
+SAPIC files will not be supported.
+
+Detailed results from testing 'which'
+ command: which sapic
+ stdin:   
+ stdout:
+
+ stderr:
+
+
+theory nc7_no_confirm_fence begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, snd/1, vnext/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+
+
+rule (modulo E) Enqueue_Outbox:
+   [ Fr( ~env ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~env), 'v0' ), Enqueued( $m, h(~env) ),
+  OnlyOnce( <'enqueue', $m> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~env), 'v0', ~env ), Out( <$m, ~env> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Publish_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ) ]
+  --[ RowWrite( $m, 'PUBLISHED', d, v ), Published( $m, d, v ) ]->
+   [ Outbox( $m, 'PUBLISHED', d, v, env ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Mark_Unresolved_From_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ) ]
+  --[ RowWrite( $m, 'UNRESOLVED', d, v ), MarkedUnresolved( $m, d, v ) ]->
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Mark_Unresolved_From_Published:
+   [ Outbox( $m, 'PUBLISHED', d, v, env ) ]
+  --[ RowWrite( $m, 'UNRESOLVED', d, v ), MarkedUnresolved( $m, d, v ) ]->
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reissue_From_Pending:
+   [ Outbox( $m, 'PENDING', d, v, env ), Fr( ~new ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~new), vnext(v) ),
+  Reissued( $m, h(~new), vnext(v) ), OnlyOnce( <'reissue', $m, v> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~new), vnext(v), ~new ), Out( <$m, ~new> ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reissue_From_Unresolved:
+   [ Outbox( $m, 'UNRESOLVED', d, v, env ), Fr( ~new ) ]
+  --[
+  RowWrite( $m, 'PENDING', h(~new), vnext(v) ),
+  Reissued( $m, h(~new), vnext(v) ), OnlyOnce( <'reissue', $m, v> )
+  ]->
+   [ Outbox( $m, 'PENDING', h(~new), vnext(v), ~new ), Out( <$m, ~new> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Confirm_Fenced:
+   [ Outbox( $m, st, d, v, env ), In( <d_in, v_in> ) ]
+  --[ RowWrite( $m, 'CONFIRMED', d, v ), Confirmed( $m, d, v ) ]->
+   [ Outbox( $m, 'CONFIRMED', d, v, env ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Pass_Published:
+   [ In( <$m, f, v> ), Fr( ~c ) ]
+  --[ ReadRow( $m, 'PUBLISHED', h(f), v ), FencePassed( $m, h(f), v ) ]->
+   [ Fenced( ~c, $m, f, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Pass_Confirmed:
+   [ In( <$m, f, v> ), Fr( ~c ) ]
+  --[ ReadRow( $m, 'CONFIRMED', h(f), v ), FencePassed( $m, h(f), v ) ]->
+   [ Fenced( ~c, $m, f, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Ack_Unresolved_InInbox:
+   [ In( <$m, f, d, v> ) ]
+  --[
+  ReadRow( $m, 'UNRESOLVED', d, v ), InboxHas( h(f) ),
+  AckDuplicateUnresolved( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Ack_Stale_InInbox:
+   [ In( <$m, f, st, d, v> ) ]
+  --[
+  ReadRow( $m, st, d, v ), Neq( st, 'UNRESOLVED' ), Neq( d, h(f) ),
+  InboxHas( h(f) ), AckStaleInInbox( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Reject_Stale:
+   [ In( <$m, f, st, d, v> ) ]
+  --[ ReadRow( $m, st, d, v ), Neq( d, h(f) ), RejectedStale( $m, h(f) )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Fence_Reject_Unknown:
+   [ In( <$m, f> ) ]
+  --[ ReadNoRow( $m ), RejectedUnknown( $m, h(f) ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Inbox_Admit:
+   [ Fenced( ~c, $m, f, v ) ]
+  --[
+  InboxCommit( h(f) ), OnlyOnce( <'inbox', h(f)> ), Admitted( $m, h(f) ),
+  AdmittedAtVersion( $m, h(f), v )
+  ]->
+   [ AdmitDone( ~c, $m, h(f), v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Inbox_Replay:
+   [ Fenced( ~c, $m, f, v ) ]
+  --[ InboxHas( h(f) ), ReplayDetected( $m, h(f) ) ]->
+   [ ReplayDone( ~c, $m, h(f) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Match_Published:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'PUBLISHED', d, v ) ]->
+   [ ConfirmIntent( ~c, $m, d, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Already_Confirmed:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'CONFIRMED', d, v ), ConsumerIdempotent( $m, d, v ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Changed:
+   [ AdmitDone( ~c, $m, d, v ), In( <st2, d2, v2> ) ]
+  --[
+  ReadRow( $m, st2, d2, v2 ), Neq( <d2, v2>, <d, v> ),
+  AdmittedUnresolved( $m, d )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Same_Unresolved:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'UNRESOLVED', d, v ), AdmittedUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Admit_Same_Pending:
+   [ AdmitDone( ~c, $m, d, v ) ]
+  --[ ReadRow( $m, 'PENDING', d, v ), AdmittedUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Published:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'PUBLISHED', d, v ), ReplayConfirmIntent( $m, d, v ) ]->
+   [ ConfirmIntent( ~c, $m, d, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Confirmed:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'CONFIRMED', d, v ), DuplicateSafe( $m, d, v ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Pending:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'PENDING', d, v ), DuplicateUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Match_Unresolved:
+   [ ReplayDone( ~c, $m, d ), In( v ) ]
+  --[ ReadRow( $m, 'UNRESOLVED', d, v ), DuplicateUnresolved( $m, d ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reread_Replay_Moved:
+   [ ReplayDone( ~c, $m, d ), In( <st, d2, v2> ) ]
+  --[ ReadRow( $m, st, d2, v2 ), Neq( d2, d ), DuplicateUnresolved( $m, d )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Consumer_Confirm:
+   [ ConfirmIntent( ~c, $m, d_in, v_in ), Outbox( $m, st, d, v, env ) ]
+  --[
+  RowWrite( $m, 'CONFIRMED', d, v ), Confirmed( $m, d, v ),
+  ConsumerConfirmed( $m, d, v )
+  ]->
+   [ Outbox( $m, 'CONFIRMED', d, v, env ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Consumer_Confirm_Failed:
+   [ ConfirmIntent( ~c, $m, d, v ) ] --[ ConfirmFailed( $m, d, v ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction Read_Returns_Written:
+  "∀ m st d v #r.
+    (ReadRow( m, st, d, v ) @ #r) ⇒
+    (∃ #w. (RowWrite( m, st, d, v ) @ #w) ∧ (#w < #r))"
+
+restriction Inbox_Lookup:
+  "∀ d #r.
+    (InboxHas( d ) @ #r) ⇒ (∃ #a. (InboxCommit( d ) @ #a) ∧ (#a < #r))"
+
+restriction No_Row_Yet:
+  "∀ m #r.
+    (ReadNoRow( m ) @ #r) ⇒
+    (¬(∃ st d v #w. (RowWrite( m, st, d, v ) @ #w) ∧ (#w < #r)))"
+  // safety formula
+
+restriction Inequality:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+restriction OnlyOnceRestriction:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+lemma Q1_confirm_requires_publish:
+  all-traces
+  "∀ m d v #i.
+    (Confirmed( m, d, v ) @ #i) ⇒
+    (∃ #j. (Published( m, d, v ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v #i.
+  (Confirmed( m, d, v ) @ #i)
+ ∧
+  ∀ #j. (Published( m, d, v ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma Q6_consumer_confirms_only_inbox_digests:
+  all-traces
+  "∀ m d v #i.
+    (ConsumerConfirmed( m, d, v ) @ #i) ⇒
+    (∃ #a. (InboxCommit( d ) @ #a) ∧ (#a < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m d v #i.
+  (ConsumerConfirmed( m, d, v ) @ #i)
+ ∧
+  ∀ #a. (InboxCommit( d ) @ #a) ⇒ ¬(#a < #i)"
+*/
+simplify
+solve( ConfirmIntent( ~c, $m, d_in, v_in ) ▶₀ #i )
+  case Reread_Admit_Match_Published_case_1
+  solve( RowWrite( $m, 'PUBLISHED', h(f), v_in ) @ #w )
+    case Publish_Pending
+    solve( Outbox( $m, 'PENDING', h(f), v_in, env.1 ) ▶₀ #w )
+      case Enqueue_Outbox
+      solve( RowWrite( $m, 'PUBLISHED', h(~env), 'v0' ) @ #w.1 )
+        case Publish_Pending
+        solve( Outbox( $m, 'PENDING', h(~env), 'v0', env.2 ) ▶₀ #w.1 )
+          case Enqueue_Outbox
+          solve( Outbox( $m, st, d, v, env.1 ) ▶₁ #i )
+            case Confirm_Fenced
+            solve( Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.4 )
+              case Confirm_Fenced
+              solve( Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.5 )
+                case Confirm_Fenced
+                solve( Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.6 )
+                  case Confirm_Fenced
+                  solve( Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.7 )
+                    case Confirm_Fenced
+                    solve( Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.8 )
+                      case Confirm_Fenced
+                      solve( Outbox( $m, st, d, v, env.1 ) ▶₀ #vr.9 )
+                        case Publish_Pending_case_4
+                        solve( Outbox( $m, 'PUBLISHED', d, v, env.1 ) ▶₀ #vr.12 )
+                          case Publish_Pending_case_1
+                          solve( !KU( ~env ) @ #vk.3 )
+                            case Enqueue_Outbox
+                            SOLVED // trace found
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All well-formedness checks were successful. */
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /work/nc7_no_confirm_fence.spthy
+
+  Q1_confirm_requires_publish (all-traces): analysis incomplete (1 steps)
+  Q6_consumer_confirms_only_inbox_digests (all-traces): falsified - found trace (16 steps)
+
+==============================================================================
+--- end of tamarin output ---
+EXIT_CODE=0
+run_status: COMPLETED
+end_local: 2026-12-21T23:37:51
+wall_clock_s: 16

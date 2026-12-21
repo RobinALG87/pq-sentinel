@@ -1,0 +1,3099 @@
+Run set 2026-12-21 (per-lemma runner) - raw Tamarin log, written by run_one.sh
+model_file: pqenv_v2_hardened.spthy
+model_sha256: 0146c567d75710d850350a7a8622bac52b4af3f8023cbdb250163c281382de7f
+container: tam_v2h_L5s_retire_after_verify_reachable
+lemma_selection: --prove=L5s_retire_after_verify_reachable
+timeout_s: 2400
+start_utc: 2026-12-21T22:23:07Z
+command: docker run --rm --name tam_v2h_L5s_retire_after_verify_reachable -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" --cpus=4 infsec/tamarin-prover:latest +RTS -N4 -RTS --prove=L5s_retire_after_verify_reachable /work/pqenv_v2_hardened.spthy
+--- tamarin stdout+stderr follows ---
+maude tool: 'maude'
+ checking version: 2.7.1. OK.
+ checking installation: OK.
+SAPIC tool: 'sapic'
+Checking availablity ...  solved goal nr. 2 (directly): RetireSuite( R.1, suite.2 ) @ #r.11
+  solved goal nr. 0 (directly):
+    !RecipientEncKey( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    !SenderPubKey( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    !RecipientPubKey( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    !SenderSignKey( t.1, t.2, t.3, t.4 ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    VerifiedStream1( t.1, t.2, t.3, t.4, t.5, t.6, t.7, t.8, t.9, t.10,
+                     t.11, t.12
+    ) ▶₀ #i
+  solved goal nr. 0 (directly):
+    VerifiedStream2( t.1, t.2, t.3, t.4, t.5, t.6, t.7, t.8, t.9, t.10,
+                     t.11, t.12, t.13
+    ) ▶₀ #i
+  solved goal nr. 0 (directly): !KU( ~t.1 ) @ #i
+  solved goal nr. 0 (directly): !KU( fst(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( h(t.1) ) @ #i
+  solved goal nr. 0 (directly):
+    !KU( kdf(t.1, t.2, t.3, t.4, t.5, t.6, t.7, t.8, t.9) ) @ #i
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, suite.7, ~t.1, ~sk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, suite.7, ~sk_pq.7, ~t.1 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !RecipientEncKey( $R.7, suite.7, ~t.1, ~sk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !RecipientEncKey( $R.7, suite.7, ~sk_pq.7, ~t.1 ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !RecipientEncKey( $R.7, suite.7, ~sk_pq.7, ~t.1 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !RecipientEncKey( $R.7, suite.7, ~t.1, ~sk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, suite.7, ~sk_pq.7, ~t.1 ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, suite.7, ~t.1, ~sk_cl.7 ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+Stopping precomputation, too many chain goals.
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 0 (directly): !KU( kem_dec(t.1, t.2) ) @ #i
+  solved goal nr. 2 (directly):
+    !RecipientPubKey( $R.15, <'hyb', $Sid.135>, t.129, t.130
+    ) ▶₀ #vr.14
+  solved goal nr. 3 (directly):
+    !SenderPubKey( $S.15, <'hyb', $Sid.135>, sig_pk(x.141),
+                   sig_pk(x.142)
+    ) ▶₁ #vr.14
+  solved goal nr. 0 (directly): !KU( kem_enc_ct(t.1, t.2) ) @ #i
+  solved goal nr. 2 (directly):
+    !RecipientPubKey( $R.14, <'hyb', $Sid.121>, t.116, t.117
+    ) ▶₀ #vr.13
+  solved goal nr. 3 (directly):
+    !SenderPubKey( $S.14, <'hyb', $Sid.121>, sig_pk(x.127),
+                   sig_pk(x.128)
+    ) ▶₁ #vr.13
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.31, <'hyb', $Sid.31>, ~sk_s_pq.31, ~sk_s_cl.31
+    ) ▶₀ #vr.30
+  solved goal nr. 0 (directly): !KU( kem_enc_ss(t.1, t.2) ) @ #i
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.31, <'hyb', $Sid.31>, pk_r_pq.31, pk_r_cl.31
+    ) ▶₁ #vr.30
+  solved goal nr. 0 (directly): !KU( kem_pk(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( sdec(t.1, t.2) ) @ #i
+  solved goal nr. 0 (directly): !KU( senc(t.1, t.2) ) @ #i
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 0 (directly): !KU( sig_pk(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( sign_cl(t.1, t.2) ) @ #i
+  solved goal nr. 0 (directly): !KU( sign_pq(t.1, t.2, t.3) ) @ #i
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 0 (directly): !KU( snd(t.1) ) @ #i
+  solved goal nr. 0 (directly): !KU( verify_cl(t.1, t.2, t.3) ) @ #i
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 0 (directly):
+    !KU( verify_pq(t.1, t.2, t.3, t.4) ) @ #i
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.31, <'hyb', $Sid.31>, ~sk_s_pq.31, ~sk_s_cl.31
+    ) ▶₀ #vr.30
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.31, <'hyb', $Sid.31>, pk_r_pq.31, pk_r_cl.31
+    ) ▶₁ #vr.30
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.13, <'hyb', $Sid.13>, ~sk_s_pq.13, ~sk_s_cl.13
+    ) ▶₀ #vr.12
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.13, <'hyb', $Sid.13>, pk_r_pq.13, pk_r_cl.13
+    ) ▶₁ #vr.12
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.13, <'hyb', $Sid.13>, ~sk_s_pq.13, ~sk_s_cl.13
+    ) ▶₀ #vr.12
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.13, <'hyb', $Sid.13>, pk_r_pq.13, pk_r_cl.13
+    ) ▶₁ #vr.12
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.13, <'hyb', $Sid.13>, ~sk_s_pq.13, ~sk_s_cl.13
+    ) ▶₀ #vr.12
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.13, <'hyb', $Sid.13>, pk_r_pq.13, pk_r_cl.13
+    ) ▶₁ #vr.12
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.7, <'hyb', $Sid.7>, ~sk_s_pq.7, ~sk_s_cl.7
+    ) ▶₀ #vr.6
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.10, <'hyb', $Sid.10>, ~sk_s_pq.10, ~sk_s_cl.10
+    ) ▶₀ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.13, <'hyb', $Sid.13>, ~sk_s_pq.13, ~sk_s_cl.13
+    ) ▶₀ #vr.12
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.7, <'hyb', $Sid.7>, pk_r_pq.7, pk_r_cl.7
+    ) ▶₁ #vr.6
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.13, <'hyb', $Sid.13>, pk_r_pq.13, pk_r_cl.13
+    ) ▶₁ #vr.12
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.10, <'hyb', $Sid.10>, pk_r_pq.10, pk_r_cl.10
+    ) ▶₁ #vr.9
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.13, <'hyb', $Sid.13>, ~sk_s_pq.13, ~sk_s_cl.13
+    ) ▶₀ #vr.12
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.13, <'hyb', $Sid.13>, pk_r_pq.13, pk_r_cl.13
+    ) ▶₁ #vr.12
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.16, <'hyb', $Sid.16>, ~sk_s_pq.16, ~sk_s_cl.16
+    ) ▶₀ #vr.15
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.16, <'hyb', $Sid.16>, pk_r_pq.16, pk_r_cl.16
+    ) ▶₁ #vr.15
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.13, <'hyb', $Sid.13>, ~sk_s_pq.13, ~sk_s_cl.13
+    ) ▶₀ #vr.12
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.13, <'hyb', $Sid.13>, pk_r_pq.13, pk_r_cl.13
+    ) ▶₁ #vr.12
+  solved goal nr. 4 (directly):
+    !SenderSignKey( $S.16, <'hyb', $Sid.16>, ~sk_s_pq.16, ~sk_s_cl.16
+    ) ▶₀ #vr.15
+  solved goal nr. 5 (directly):
+    !RecipientPubKey( $R.16, <'hyb', $Sid.16>, pk_r_pq.16, pk_r_cl.16
+    ) ▶₁ #vr.15
+  solved goal nr. 3 (directly):
+     (∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ #j < #i)  ∥
+     (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ #r < #i)  ∥
+     (∃ #c. (BreakClassicalSig( ) @ #c) ∧ #c < #i)
+  solved goal nr. 9 (directly): RevealSenderKey( S, suite ) @ #r.1
+  solved goal nr. 9 (directly): BreakClassicalSig( ) @ #c.1
+  solved goal nr. 4 (directly):
+     (∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ #j < #i)  ∥
+     (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ #r < #i)  ∥
+     (∃ #c #p.
+       (BreakClassicalSig( ) @ #c) ∧ (BreakPQSig( ) @ #p)
+      ∧
+       (#c < #i) ∧ (#p < #i))
+  solved goal nr. 10 (directly): RevealSenderKey( S, suite ) @ #r.1
+  solved goal nr. 10 (directly): BreakClassicalSig( ) @ #c.1
+  solved goal nr. 11 (directly): BreakPQSig( ) @ #p.2
+  solved goal nr. 5 (directly):
+     (∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ #j < #i)  ∥
+     (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ #r < #i)  ∥
+     (∃ #p. (BreakPQSig( ) @ #p) ∧ #p < #i)
+  solved goal nr. 10 (directly): RevealSenderKey( S, suite ) @ #r.1
+  solved goal nr. 10 (directly): BreakPQSig( ) @ #p.1
+  solved goal nr. 0 (directly):
+    StreamSealed( S, $R, suite, hdr, 'c1', recs, m0 ) @ #s
+  solved goal nr. 11 (precomputed):
+    !SenderSignKey( $S, <'hyb', $Sid>, ~sk_s_pq, ~sk_s_cl ) ▶₀ #s
+  solved goal nr. 12 (precomputed):
+    !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ) ▶₁ #s
+  solved goal nr. 1 (directly):
+    VerifiedStreamSig( $S, $R, <'hyb', $Sid>, sid, rid,
+                       <'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>,
+                       'c1',
+                       <'i0', 'f1', 
+                        senc(<~m0, 
+                              h(<'PQEV2', <'hyb', $Sid>, 
+                                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                    sig_pk(~sk_s_cl)>), 
+                                 h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                                   >), 
+                                 ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                 kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                 kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                              'i0', 'f1'>,
+                             h(<'chunk_key', 
+                                kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                    kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                                    kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                                    kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                    h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                       sig_pk(~sk_s_cl)>),
+                                    h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                                      >),
+                                    h(<'PQEV2', <'hyb', $Sid>, 
+                                       h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                          sig_pk(~sk_s_cl)>), 
+                                       h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                          kem_pk(~sk_cl)>), 
+                                       ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                       kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                       kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                                'i0', 'f1'>))
+                       >,
+                       body
+    ) @ #i
+  simplified formula:
+      "((#r = #i) ∨ (#i < #r))"
+    to
+      "⊤"
+  solved goal nr. 64 (simplified): (#r = #i)  ∥ (#i < #r)
+  solved goal nr. 19 (precomputed):
+    !RecipientPubKey( $R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl)
+    ) ▶₀ #i
+  solved goal nr. 20 (precomputed):
+    !SenderPubKey( $S, <'hyb', $Sid>, sig_pk(~sk_s_pq),
+                   sig_pk(~sk_s_cl)
+    ) ▶₁ #i
+  solved goal nr. 9 (directly):
+    SignedStreamBody( $S, <'hyb', $Sid>,
+                      h(<
+                         <'PQEV2', <'hyb', $Sid>, 
+                          h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                             sig_pk(~sk_s_cl)>), 
+                          h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                            >), 
+                          ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                          kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                          kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>, 
+                         'c1', 'i0', 'f1', 
+                         senc(<~m0, 
+                               h(<'PQEV2', <'hyb', $Sid>, 
+                                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                     sig_pk(~sk_s_cl)>), 
+                                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                                    >), 
+                                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                               'i0', 'f1'>,
+                              h(<'chunk_key', 
+                                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                        sig_pk(~sk_s_cl)>),
+                                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                        kem_pk(~sk_cl)>),
+                                     h(<'PQEV2', <'hyb', $Sid>, 
+                                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                           sig_pk(~sk_s_cl)>), 
+                                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                           kem_pk(~sk_cl)>), 
+                                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                                 'i0', 'f1'>))
+                        >)
+    ) @ #j
+  solved goal nr. 54 (precomputed): !KU( ~msg_id ) @ #vk.12
+  solved goal nr. 29 (precomputed):
+    !KU( h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+            sig_pk(~sk_s_cl)>)
+    ) @ #vk.9
+  solved goal nr. 31 (precomputed):
+    !KU( h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+            kem_pk(~sk_cl)>)
+    ) @ #vk.13
+  solved goal nr. 31 (precomputed):
+    !KU( h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+            kem_pk(~sk_cl)>)
+    ) @ #vk.12
+  solved goal nr. 31 (precomputed):
+    !KU( h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+            kem_pk(~sk_cl)>)
+    ) @ #vk.12
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.23
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.22
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.22
+  solved goal nr. 81 (precomputed): !KU( ~r_pq ) @ #vk.34
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.23
+  solved goal nr. 84 (precomputed): !KU( ~r_cl ) @ #vk.34
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.29
+  solved goal nr. 81 (precomputed): !KU( ~r_pq ) @ #vk.34
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.23
+  solved goal nr. 84 (precomputed): !KU( ~r_cl ) @ #vk.34
+  solved goal nr. 90 (precomputed): !KU( ~r_pq ) @ #vk.41
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.29
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.25
+  solved goal nr. 93 (precomputed): !KU( ~r_cl ) @ #vk.41
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.31
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.22
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.22
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.23
+  solved goal nr. 81 (precomputed): !KU( ~r_pq ) @ #vk.34
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.23
+  solved goal nr. 84 (precomputed): !KU( ~r_cl ) @ #vk.34
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.29
+  solved goal nr. 81 (precomputed): !KU( ~r_pq ) @ #vk.34
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.23
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.29
+  solved goal nr. 84 (precomputed): !KU( ~r_cl ) @ #vk.34
+  solved goal nr. 90 (precomputed): !KU( ~r_pq ) @ #vk.41
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.25
+  solved goal nr. 93 (precomputed): !KU( ~r_cl ) @ #vk.41
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.31
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.24
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.24
+  solved goal nr. 59 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.25
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.25
+  solved goal nr. 90 (precomputed): !KU( ~r_pq ) @ #vk.42
+  solved goal nr. 93 (precomputed): !KU( ~r_cl ) @ #vk.42
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.31
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.25
+  solved goal nr. 90 (precomputed): !KU( ~r_pq ) @ #vk.42
+  solved goal nr. 93 (precomputed): !KU( ~r_cl ) @ #vk.42
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.31
+  solved goal nr. 99 (precomputed): !KU( ~r_pq ) @ #vk.48
+  solved goal nr. 60 (precomputed):
+    !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.27
+  solved goal nr. 102 (precomputed): !KU( ~r_cl ) @ #vk.48
+  solved goal nr. 61 (precomputed):
+    !KU( senc(<~m0, 
+               h(<'PQEV2', <'hyb', $Sid>, 
+                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                     sig_pk(~sk_s_cl)>), 
+                  h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                    >), 
+                  ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                  kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                  kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+               'i0', 'f1'>,
+              h(<'chunk_key', 
+                 kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                     kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                     h(<'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                           sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                          >), 
+                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                 'i0', 'f1'>))
+    ) @ #vk.33
+  solved goal nr. 88 (precomputed): !KU( ~m0 ) @ #vk.36
+  solved goal nr. 62 (precomputed):
+    !KU( sign_pq(h(<
+                    <'PQEV2', <'hyb', $Sid>, 
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                        sig_pk(~sk_s_cl)>), 
+                     h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                       >), 
+                     ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                     kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                     kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>, 
+                    'c1', 'i0', 'f1', 
+                    senc(<~m0, 
+                          h(<'PQEV2', <'hyb', $Sid>, 
+                             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                sig_pk(~sk_s_cl)>), 
+                             h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                               >), 
+                             ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                             kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                             kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                          'i0', 'f1'>,
+                         h(<'chunk_key', 
+                            kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                                kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                                kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                   sig_pk(~sk_s_cl)>),
+                                h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                                h(<'PQEV2', <'hyb', $Sid>, 
+                                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                      sig_pk(~sk_s_cl)>), 
+                                   h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                                     >), 
+                                   ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                   kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                   kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                            'i0', 'f1'>))
+                   >),
+                 <'pqenv_v2_stream', 'hyb', $Sid>, ~sk_s_pq)
+    ) @ #vk.31
+  solved goal nr. 91 (precomputed): !KU( ~sk_s_pq ) @ #vk.35
+  solved goal nr. 63 (precomputed):
+    !KU( sign_cl(<'pqenv_v2_stream', <'hyb', $Sid>, 
+                  h(<
+                     <'PQEV2', <'hyb', $Sid>, 
+                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                         sig_pk(~sk_s_cl)>), 
+                      h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                        >), 
+                      ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                      kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                      kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>, 
+                     'c1', 'i0', 'f1', 
+                     senc(<~m0, 
+                           h(<'PQEV2', <'hyb', $Sid>, 
+                              h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                 sig_pk(~sk_s_cl)>), 
+                              h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                                >), 
+                              ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                              kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                              kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                           'i0', 'f1'>,
+                          h(<'chunk_key', 
+                             kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                 kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                                 kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                                 kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                    sig_pk(~sk_s_cl)>),
+                                 h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                                 h(<'PQEV2', <'hyb', $Sid>, 
+                                    h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                       sig_pk(~sk_s_cl)>), 
+                                    h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)
+                                      >), 
+                                    ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                    kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                    kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                             'i0', 'f1'>))
+                    >)
+                 >,
+                 ~sk_s_cl)
+    ) @ #vk.32
+failed with exit code 1
+
+SAPIC not found.
+SAPIC files will not be supported.
+
+Detailed results from testing 'which'
+ command: which sapic
+ stdin:   
+ stdout:
+
+ stderr:
+
+
+theory pqenv_v2_hardened begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, kdf/9, kem_dec/2, kem_enc_ct/2, kem_enc_ss/2,
+           kem_pk/1, pair/2, sdec/2, senc/2, sig_pk/1, sign_cl/2, sign_pq/3, snd/1,
+           true/0, verify_cl/3, verify_pq/4
+equations:
+    fst(<x.1, x.2>) = x.1,
+    kem_dec(kem_enc_ct(kem_pk(sk), r), sk) = kem_enc_ss(kem_pk(sk), r),
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify_cl(sign_cl(m, sk), m, sig_pk(sk)) = true,
+    verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true
+
+
+
+rule (modulo E) Register_Sender_Key:
+   [ Fr( ~sk_pq ), Fr( ~sk_cl ) ]
+  --[ SenderKeyGen( $S, <'hyb', $Sid>, ~sk_pq, ~sk_cl ) ]->
+   [
+   !SenderSignKey( $S, <'hyb', $Sid>, ~sk_pq, ~sk_cl ),
+   !SenderPubKey( $S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl) ),
+   Out( <$S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Register_Recipient_Key:
+   [ Fr( ~sk_pq ), Fr( ~sk_cl ) ]
+  --[ RecipientKeyGen( $R, <'hyb', $Sid>, ~sk_pq, ~sk_cl ) ]->
+   [
+   !RecipientEncKey( $R, <'hyb', $Sid>, ~sk_pq, ~sk_cl ),
+   !RecipientPubKey( $R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl) ),
+   Out( <$R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Admin_Retire_Suite:
+   [ In( suite ) ] --[ RetireSuite( $R, suite ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Admin_Revoke_Key:
+   [ In( key_id ) ] --[ RevokeKey( $R, key_id ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Sender_SignKey:
+   [ !SenderSignKey( $S, suite, ~sk_pq, ~sk_cl ) ]
+  --[ RevealSenderKey( $S, suite ) ]->
+   [ Out( <~sk_pq, ~sk_cl> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Recipient_EncKey:
+   [ !RecipientEncKey( $R, suite, ~sk_pq, ~sk_cl ) ]
+  --[ RevealRecipientKey( $R, suite ) ]->
+   [ Out( <~sk_pq, ~sk_cl> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Break_Classical_KEM:
+   [ !RecipientEncKey( $R, suite, ~sk_pq, ~sk_cl ) ]
+  --[ BreakClassicalKEM( ) ]->
+   [ Out( ~sk_cl ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Break_PQ_KEM:
+   [ !RecipientEncKey( $R, suite, ~sk_pq, ~sk_cl ) ]
+  --[ BreakPQKEM( ) ]->
+   [ Out( ~sk_pq ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Break_Classical_Sig:
+   [ !SenderSignKey( $S, suite, ~sk_pq, ~sk_cl ) ]
+  --[ BreakClassicalSig( ) ]->
+   [ Out( ~sk_cl ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Break_PQ_Sig:
+   [ !SenderSignKey( $S, suite, ~sk_pq, ~sk_cl ) ]
+  --[ BreakPQSig( ) ]->
+   [ Out( ~sk_pq ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Sender_Seal_Stream_1:
+   [
+   !SenderSignKey( $S, <'hyb', $Sid>, ~sk_s_pq, ~sk_s_cl ),
+   !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ), Fr( ~r_pq ),
+   Fr( ~r_cl ), Fr( ~msg_id ), Fr( ~m0 )
+   ]
+  --[
+  SecretPayload( $S, $R, <'hyb', $Sid>, ~m0 ),
+  SealedFor( $S, $R, <'hyb', $Sid>,
+             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+             h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~m0
+  ),
+  SealedChunk( $S, $R, <'hyb', $Sid>, ~m0, 'i0', 'f1' ),
+  SignedStreamBody( $S, <'hyb', $Sid>,
+                    h(<
+                       <'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                        $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                       >, 
+                       'c1', 'i0', 'f1', 
+                       senc(<~m0, 
+                             h(<'PQEV2', <'hyb', $Sid>, 
+                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                               >), 
+                             'i0', 'f1'>,
+                            h(<'chunk_key', 
+                               kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                   kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                   h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                   h(<'PQEV2', <'hyb', $Sid>, 
+                                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)
+                                        >), 
+                                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                      $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                     >)), 
+                               'i0', 'f1'>))
+                      >)
+  ),
+  StreamSealed( $S, $R, <'hyb', $Sid>,
+                <'PQEV2', <'hyb', $Sid>, 
+                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                 h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                 $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                >,
+                'c1',
+                <'i0', 'f1', 
+                 senc(<~m0, 
+                       h(<'PQEV2', <'hyb', $Sid>, 
+                          h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                          h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                          $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                         >), 
+                       'i0', 'f1'>,
+                      h(<'chunk_key', 
+                         kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                             kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                             h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                             h(<'PQEV2', <'hyb', $Sid>, 
+                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                               >)), 
+                         'i0', 'f1'>))
+                >,
+                ~m0
+  )
+  ]->
+   [
+   Out( <
+         <'PQEV2', <'hyb', $Sid>, 
+          h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+          h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+          $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+         >, 
+         <'i0', 'f1', 
+          senc(<~m0, 
+                h(<'PQEV2', <'hyb', $Sid>, 
+                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                   h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                   $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                  >), 
+                'i0', 'f1'>,
+               h(<'chunk_key', 
+                  kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                      kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                      h(<'PQEV2', <'hyb', $Sid>, 
+                         h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                         $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                        >)), 
+                  'i0', 'f1'>))
+         >, 
+         sign_pq(h(<
+                    <'PQEV2', <'hyb', $Sid>, 
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                     $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                    >, 
+                    'c1', 'i0', 'f1', 
+                    senc(<~m0, 
+                          h(<'PQEV2', <'hyb', $Sid>, 
+                             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                             h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                             $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                            >), 
+                          'i0', 'f1'>,
+                         h(<'chunk_key', 
+                            kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                h(<'PQEV2', <'hyb', $Sid>, 
+                                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                   h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                   $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                  >)), 
+                            'i0', 'f1'>))
+                   >),
+                 <'pqenv_v2_stream', 'hyb', $Sid>, ~sk_s_pq), 
+         sign_cl(<'pqenv_v2_stream', <'hyb', $Sid>, 
+                  h(<
+                     <'PQEV2', <'hyb', $Sid>, 
+                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                      $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                     >, 
+                     'c1', 'i0', 'f1', 
+                     senc(<~m0, 
+                           h(<'PQEV2', <'hyb', $Sid>, 
+                              h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                              h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                              $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                             >), 
+                           'i0', 'f1'>,
+                          h(<'chunk_key', 
+                             kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                 kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                 h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                 h(<'PQEV2', <'hyb', $Sid>, 
+                                    h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                    $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                   >)), 
+                             'i0', 'f1'>))
+                    >)
+                 >,
+                 ~sk_s_cl)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Sender_Seal_Stream_2:
+   [
+   !SenderSignKey( $S, <'hyb', $Sid>, ~sk_s_pq, ~sk_s_cl ),
+   !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ), Fr( ~r_pq ),
+   Fr( ~r_cl ), Fr( ~msg_id ), Fr( ~m0 ), Fr( ~m1 )
+   ]
+  --[
+  SecretPayload( $S, $R, <'hyb', $Sid>, ~m0 ),
+  SecretPayload( $S, $R, <'hyb', $Sid>, ~m1 ),
+  SealedFor( $S, $R, <'hyb', $Sid>,
+             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+             h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~m0
+  ),
+  SealedFor( $S, $R, <'hyb', $Sid>,
+             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+             h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~m1
+  ),
+  SealedChunk( $S, $R, <'hyb', $Sid>, ~m0, 'i0', 'f0' ),
+  SealedChunk( $S, $R, <'hyb', $Sid>, ~m1, 'i1', 'f1' ),
+  SignedStreamBody( $S, <'hyb', $Sid>,
+                    h(<
+                       <'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                        $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                       >, 
+                       'c2', 
+                       <'i0', 'f0', 
+                        senc(<~m0, 
+                              h(<'PQEV2', <'hyb', $Sid>, 
+                                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                 h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                 $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                >), 
+                              'i0', 'f0'>,
+                             h(<'chunk_key', 
+                                kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                    kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                    h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                    h(<'PQEV2', <'hyb', $Sid>, 
+                                       h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)
+                                         >), 
+                                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                       $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), 
+                                       kem_enc_ct(pk_r_cl, ~r_cl)>)), 
+                                'i0', 'f0'>))
+                       >, 
+                       'i1', 'f1', 
+                       senc(<~m1, 
+                             h(<'PQEV2', <'hyb', $Sid>, 
+                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                               >), 
+                             'i1', 'f1'>,
+                            h(<'chunk_key', 
+                               kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                   kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                   h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                   h(<'PQEV2', <'hyb', $Sid>, 
+                                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)
+                                        >), 
+                                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                      $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                     >)), 
+                               'i1', 'f1'>))
+                      >)
+  ),
+  StreamSealed( $S, $R, <'hyb', $Sid>,
+                <'PQEV2', <'hyb', $Sid>, 
+                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                 h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                 $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                >,
+                'c2',
+                <
+                 <'i0', 'f0', 
+                  senc(<~m0, 
+                        h(<'PQEV2', <'hyb', $Sid>, 
+                           h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                           h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                           $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                          >), 
+                        'i0', 'f0'>,
+                       h(<'chunk_key', 
+                          kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                              kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                              h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                              h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                              h(<'PQEV2', <'hyb', $Sid>, 
+                                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                 h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                 $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                >)), 
+                          'i0', 'f0'>))
+                 >, 
+                 'i1', 'f1', 
+                 senc(<~m1, 
+                       h(<'PQEV2', <'hyb', $Sid>, 
+                          h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                          h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                          $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                         >), 
+                       'i1', 'f1'>,
+                      h(<'chunk_key', 
+                         kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                             kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                             h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                             h(<'PQEV2', <'hyb', $Sid>, 
+                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                               >)), 
+                         'i1', 'f1'>))
+                >,
+                <~m0, ~m1>
+  )
+  ]->
+   [
+   Out( <
+         <'PQEV2', <'hyb', $Sid>, 
+          h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+          h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+          $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+         >, 
+         <
+          <'i0', 'f0', 
+           senc(<~m0, 
+                 h(<'PQEV2', <'hyb', $Sid>, 
+                    h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                    $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                   >), 
+                 'i0', 'f0'>,
+                h(<'chunk_key', 
+                   kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                       kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                       h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                       h(<'PQEV2', <'hyb', $Sid>, 
+                          h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                          h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                          $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                         >)), 
+                   'i0', 'f0'>))
+          >, 
+          'i1', 'f1', 
+          senc(<~m1, 
+                h(<'PQEV2', <'hyb', $Sid>, 
+                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                   h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                   $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                  >), 
+                'i1', 'f1'>,
+               h(<'chunk_key', 
+                  kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                      kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                      h(<'PQEV2', <'hyb', $Sid>, 
+                         h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                         $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                        >)), 
+                  'i1', 'f1'>))
+         >, 
+         sign_pq(h(<
+                    <'PQEV2', <'hyb', $Sid>, 
+                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                     $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                    >, 
+                    'c2', 
+                    <'i0', 'f0', 
+                     senc(<~m0, 
+                           h(<'PQEV2', <'hyb', $Sid>, 
+                              h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                              h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                              $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                             >), 
+                           'i0', 'f0'>,
+                          h(<'chunk_key', 
+                             kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                 kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                 h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                 h(<'PQEV2', <'hyb', $Sid>, 
+                                    h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                    $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                   >)), 
+                             'i0', '  solved goal nr. 93 (precomputed): !KU( ~sk_s_cl ) @ #vk.35
+f0'>))
+                    >, 
+                    'i1', 'f1', 
+                    senc(<~m1, 
+                          h(<'PQEV2', <'hyb', $Sid>, 
+                             h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                             h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                             $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                            >), 
+                          'i1', 'f1'>,
+                         h(<'chunk_key', 
+                            kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                h(<'PQEV2', <'hyb', $Sid>, 
+                                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                   h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                   $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                  >)), 
+                            'i1', 'f1'>))
+                   >),
+                 <'pqenv_v2_stream', 'hyb', $Sid>, ~sk_s_pq), 
+         sign_cl(<'pqenv_v2_stream', <'hyb', $Sid>, 
+                  h(<
+                     <'PQEV2', <'hyb', $Sid>, 
+                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                      $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                     >, 
+                     'c2', 
+                     <'i0', 'f0', 
+                      senc(<~m0, 
+                            h(<'PQEV2', <'hyb', $Sid>, 
+                               h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                               h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                               $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                              >), 
+                            'i0', 'f0'>,
+                           h(<'chunk_key', 
+                              kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                  kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                  h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                  h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                  h(<'PQEV2', <'hyb', $Sid>, 
+                                     h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                     $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                    >)), 
+                              'i0', 'f0'>))
+                     >, 
+                     'i1', 'f1', 
+                     senc(<~m1, 
+                           h(<'PQEV2', <'hyb', $Sid>, 
+                              h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                              h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                              $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                             >), 
+                           'i1', 'f1'>,
+                          h(<'chunk_key', 
+                             kdf(kem_enc_ss(pk_r_pq, ~r_pq), kem_enc_ss(pk_r_cl, ~r_cl), pk_r_pq,
+                                 kem_enc_ct(pk_r_pq, ~r_pq), pk_r_cl, kem_enc_ct(pk_r_cl, ~r_cl),
+                                 h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                 h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                                 h(<'PQEV2', <'hyb', $Sid>, 
+                                    h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), ~msg_id, $Iat, 
+                                    $Exp, $Csz, $Ctx, kem_enc_ct(pk_r_pq, ~r_pq), kem_enc_ct(pk_r_cl, ~r_cl)
+                                   >)), 
+                             'i1', 'f1'>))
+                    >)
+                 >,
+                 ~sk_s_cl)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Recipient_Verify_Stream_1:
+   [
+   !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ),
+   !SenderPubKey( $S, <'hyb', $Sid>, pk_s_pq, pk_s_cl ),
+   In( <
+        <'PQEV2', <'hyb', $Sid>, 
+         h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+         csz, ctx, ct_pq, ct_cl>, 
+        <'i0', 'f1', ct_0>, sig_pq, sig_cl>
+   )
+   ]
+  --[
+  Eq( verify_pq(sig_pq,
+                h(<
+                   <'PQEV2', <'hyb', $Sid>, 
+                    h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                    csz, ctx, ct_pq, ct_cl>, 
+                   'c1', 'i0', 'f1', ct_0>),
+                <'pqenv_v2_stream', 'hyb', $Sid>, pk_s_pq),
+      true
+  ),
+  Eq( verify_cl(sig_cl,
+                <'pqenv_v2_stream', <'hyb', $Sid>, 
+                 h(<
+                    <'PQEV2', <'hyb', $Sid>, 
+                     h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                     csz, ctx, ct_pq, ct_cl>, 
+                    'c1', 'i0', 'f1', ct_0>)
+                >,
+                pk_s_cl),
+      true
+  ),
+  CheckNotRetired( $R, <'hyb', $Sid> ),
+  CheckKeyNotRevoked( $R,
+                      h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>)
+  ),
+  CheckKeyNotRevoked( $R,
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>)
+  ),
+  VerifiedStreamSig( $S, $R, <'hyb', $Sid>,
+                     h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                     <'PQEV2', <'hyb', $Sid>, 
+                      h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                      csz, ctx, ct_pq, ct_cl>,
+                     'c1', <'i0', 'f1', ct_0>,
+                     h(<
+                        <'PQEV2', <'hyb', $Sid>, 
+                         h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                         csz, ctx, ct_pq, ct_cl>, 
+                        'c1', 'i0', 'f1', ct_0>)
+  )
+  ]->
+   [
+   VerifiedStream1( $S, $R, <'hyb', $Sid>,
+                    h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), pk_r_pq, pk_r_cl,
+                    ct_pq, ct_cl,
+                    h(<'PQEV2', <'hyb', $Sid>, 
+                       h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                       csz, ctx, ct_pq, ct_cl>),
+                    <'PQEV2', <'hyb', $Sid>, 
+                     h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                     csz, ctx, ct_pq, ct_cl>,
+                    ct_0
+   )
+   ]
+
+  /*
+  rule (modulo AC) Recipient_Verify_Stream_1:
+     [
+     !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ),
+     !SenderPubKey( $S, <'hyb', $Sid>, pk_s_pq, pk_s_cl ),
+     In( <
+          <'PQEV2', <'hyb', $Sid>, 
+           h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+           h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+           csz, ctx, ct_pq, ct_cl>, 
+          <'i0', 'f1', ct_0>, sig_pq, sig_cl>
+     )
+     ]
+    --[
+    Eq( z, true ), Eq( z.1, true ), CheckNotRetired( $R, <'hyb', $Sid> ),
+    CheckKeyNotRevoked( $R,
+                        h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>)
+    ),
+    CheckKeyNotRevoked( $R,
+                        h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>)
+    ),
+    VerifiedStreamSig( $S, $R, <'hyb', $Sid>,
+                       h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                       <'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                        csz, ctx, ct_pq, ct_cl>,
+                       'c1', <'i0', 'f1', ct_0>,
+                       h(<
+                          <'PQEV2', <'hyb', $Sid>, 
+                           h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                           h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                           csz, ctx, ct_pq, ct_cl>, 
+                          'c1', 'i0', 'f1', ct_0>)
+    )
+    ]->
+     [
+     VerifiedStream1( $S, $R, <'hyb', $Sid>,
+                      h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), pk_r_pq, pk_r_cl,
+                      ct_pq, ct_cl,
+                      h(<'PQEV2', <'hyb', $Sid>, 
+                         h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                         csz, ctx, ct_pq, ct_cl>),
+                      <'PQEV2', <'hyb', $Sid>, 
+                       h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                       csz, ctx, ct_pq, ct_cl>,
+                      ct_0
+     )
+     ]
+    variants (modulo AC)
+    1. $Sid  = $Sid.42
+       csz   = csz.43
+       ct_0  = ct_0.44
+       ct_cl = ct_cl.45
+       ct_pq = ct_pq.46
+       ctx   = ctx.47
+       exp   = exp.48
+       iat   = iat.49
+       msg_id
+             = msg_id.50
+       pk_r_cl
+             = pk_r_cl.51
+       pk_r_pq
+             = pk_r_pq.52
+       pk_s_cl
+             = pk_s_cl.53
+       pk_s_pq
+             = pk_s_pq.54
+       sig_cl
+             = sig_cl.55
+       sig_pq
+             = sig_pq.56
+       z     = verify_pq(sig_pq.56,
+                         h(<
+                            <'PQEV2', <'hyb', $Sid.42>, 
+                             h(<'keyid', <'hyb', $Sid.42>, 'sign', pk_s_pq.54, pk_s_cl.53>), 
+                             h(<'keyid', <'hyb', $Sid.42>, 'enc', pk_r_pq.52, pk_r_cl.51>), 
+                             msg_id.50, iat.49, exp.48, csz.43, ctx.47, ct_pq.46, ct_cl.45>, 
+                            'c1', 'i0', 'f1', ct_0.44>),
+                         <'pqenv_v2_stream', 'hyb', $Sid.42>, pk_s_pq.54)
+       z.1   = verify_cl(sig_cl.55,
+                         <'pqenv_v2_stream', <'hyb', $Sid.42>, 
+                          h(<
+                             <'PQEV2', <'hyb', $Sid.42>, 
+                              h(<'keyid', <'hyb', $Sid.42>, 'sign', pk_s_pq.54, pk_s_cl.53>), 
+                              h(<'keyid', <'hyb', $Sid.42>, 'enc', pk_r_pq.52, pk_r_cl.51>), 
+                              msg_id.50, iat.49, exp.48, csz.43, ctx.47, ct_pq.46, ct_cl.45>, 
+                             'c1', 'i0', 'f1', ct_0.44>)
+                         >,
+                         pk_s_cl.53)
+    
+    2. $Sid  = $Sid.214
+       csz   = csz.215
+       ct_0  = ct_0.216
+       ct_cl = ct_cl.217
+       ct_pq = ct_pq.218
+       ctx   = ctx.219
+       exp   = exp.220
+       iat   = iat.221
+       msg_id
+             = msg_id.222
+       pk_r_cl
+             = pk_r_cl.223
+       pk_r_pq
+             = pk_r_pq.224
+       pk_s_cl
+             = sig_pk(x.424)
+       pk_s_pq
+             = pk_s_pq.226
+       sig_cl
+             = sign_cl(<'pqenv_v2_stream', <'hyb', $Sid.214>, 
+                        h(<
+                           <'PQEV2', <'hyb', $Sid.214>, 
+                            h(<'keyid', <'hyb', $Sid.214>, 'sign', pk_s_pq.226, sig_pk(x.424)>), 
+                            h(<'keyid', <'hyb', $Sid.214>, 'enc', pk_r_pq.224, pk_r_cl.223>), 
+                            msg_id.222, iat.221, exp.220, csz.215, ctx.219, ct_pq.218, ct_cl.217>, 
+                           'c1', 'i0', 'f1', ct_0.216>)
+                       >,
+                       x.424)
+       sig_pq
+             = sig_pq.228
+       z     = verify_pq(sig_pq.228,
+                         h(<
+                            <'PQEV2', <'hyb', $Sid.214>, 
+                             h(<'keyid', <'hyb', $Sid.214>, 'sign', pk_s_pq.226, sig_pk(x.424)>), 
+                             h(<'keyid', <'hyb', $Sid.214>, 'enc', pk_r_pq.224, pk_r_cl.223>), 
+                             msg_id.222, iat.221, exp.220, csz.215, ctx.219, ct_pq.218, ct_cl.217>, 
+                            'c1', 'i0', 'f1', ct_0.216>),
+                         <'pqenv_v2_stream', 'hyb', $Sid.214>, pk_s_pq.226)
+       z.1   = true
+    
+    3. $Sid  = $Sid.215
+       csz   = csz.216
+       ct_0  = ct_0.217
+       ct_cl = ct_cl.218
+       ct_pq = ct_pq.219
+       ctx   = ctx.220
+       exp   = exp.221
+       iat   = iat.222
+       msg_id
+             = msg_id.223
+       pk_r_cl
+             = pk_r_cl.224
+       pk_r_pq
+             = pk_r_pq.225
+       pk_s_cl
+             = pk_s_cl.226
+       pk_s_pq
+             = sig_pk(x.426)
+       sig_cl
+             = sig_cl.228
+       sig_pq
+             = sign_pq(h(<
+                          <'PQEV2', <'hyb', $Sid.215>, 
+                           h(<'keyid', <'hyb', $Sid.215>, 'sign', sig_pk(x.426), pk_s_cl.226>), 
+                           h(<'keyid', <'hyb', $Sid.215>, 'enc', pk_r_pq.225, pk_r_cl.224>), 
+                           msg_id.223, iat.222, exp.221, csz.216, ctx.220, ct_pq.219, ct_cl.218>, 
+                          'c1', 'i0', 'f1', ct_0.217>),
+                       <'pqenv_v2_stream', 'hyb', $Sid.215>, x.426)
+       z     = true
+       z.1   = verify_cl(sig_cl.228,
+                         <'pqenv_v2_stream', <'hyb', $Sid.215>, 
+                          h(<
+                             <'PQEV2', <'hyb', $Sid.215>, 
+                              h(<'keyid', <'hyb', $Sid.215>, 'sign', sig_pk(x.426), pk_s_cl.226>), 
+                              h(<'keyid', <'hyb', $Sid.215>, 'enc', pk_r_pq.225, pk_r_cl.224>), 
+                              msg_id.223, iat.222, exp.221, csz.216, ctx.220, ct_pq.219, ct_cl.218>, 
+                             'c1', 'i0', 'f1', ct_0.217>)
+                         >,
+                         pk_s_cl.226)
+    
+    4. $Sid  = $Sid.215
+       csz   = csz.216
+       ct_0  = ct_0.217
+       ct_cl = ct_cl.218
+       ct_pq = ct_pq.219
+       ctx   = ctx.220
+       exp   = exp.221
+       iat   = iat.222
+       msg_id
+             = msg_id.223
+       pk_r_cl
+             = pk_r_cl.224
+       pk_r_pq
+             = pk_r_pq.225
+       pk_s_cl
+             = sig_pk(x.425)
+       pk_s_pq
+             = sig_pk(x.426)
+       sig_cl
+             = sign_cl(<'pqenv_v2_stream', <'hyb', $Sid.215>, 
+                        h(<
+                           <'PQEV2', <'hyb', $Sid.215>, 
+                            h(<'keyid', <'hyb', $Sid.215>, 'sign', sig_pk(x.426), sig_pk(x.425)>), 
+                            h(<'keyid', <'hyb', $Sid.215>, 'enc', pk_r_pq.225, pk_r_cl.224>), 
+                            msg_id.223, iat.222, exp.221, csz.216, ctx.220, ct_pq.219, ct_cl.218>, 
+                           'c1', 'i0', 'f1', ct_0.217>)
+                       >,
+                       x.425)
+       sig_pq
+             = sign_pq(h(<
+                          <'PQEV2', <'hyb', $Sid.215>, 
+                           h(<'keyid', <'hyb', $Sid.215>, 'sign', sig_pk(x.426), sig_pk(x.425)>), 
+                           h(<'keyid', <'hyb', $Sid.215>, 'enc', pk_r_pq.225, pk_r_cl.224>), 
+                           msg_id.223, iat.222, exp.221, csz.216, ctx.220, ct_pq.219, ct_cl.218>, 
+                          'c1', 'i0', 'f1', ct_0.217>),
+                       <'pqenv_v2_stream', 'hyb', $Sid.215>, x.426)
+       z     = true
+       z.1   = true
+  */
+
+rule (modulo E) Recipient_Verify_Stream_2:
+   [
+   !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ),
+   !SenderPubKey( $S, <'hyb', $Sid>, pk_s_pq, pk_s_cl ),
+   In( <
+        <'PQEV2', <'hyb', $Sid>, 
+         h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+         csz, ctx, ct_pq, ct_cl>, 
+        <<'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>, sig_pq, sig_cl>
+   )
+   ]
+  --[
+  Eq( verify_pq(sig_pq,
+                h(<
+                   <'PQEV2', <'hyb', $Sid>, 
+                    h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                    csz, ctx, ct_pq, ct_cl>, 
+                   'c2', <'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>),
+                <'pqenv_v2_stream', 'hyb', $Sid>, pk_s_pq),
+      true
+  ),
+  Eq( verify_cl(sig_cl,
+                <'pqenv_v2_stream', <'hyb', $Sid>, 
+                 h(<
+                    <'PQEV2', <'hyb', $Sid>, 
+                     h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                     csz, ctx, ct_pq, ct_cl>, 
+                    'c2', <'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>)
+                >,
+                pk_s_cl),
+      true
+  ),
+  CheckNotRetired( $R, <'hyb', $Sid> ),
+  CheckKeyNotRevoked( $R,
+                      h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>)
+  ),
+  CheckKeyNotRevoked( $R,
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>)
+  ),
+  VerifiedStreamSig( $S, $R, <'hyb', $Sid>,
+                     h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                     <'PQEV2', <'hyb', $Sid>, 
+                      h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                      csz, ctx, ct_pq, ct_cl>,
+                     'c2', <<'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>,
+                     h(<
+                        <'PQEV2', <'hyb', $Sid>, 
+                         h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                         csz, ctx, ct_pq, ct_cl>, 
+                        'c2', <'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>)
+  )
+  ]->
+   [
+   VerifiedStream2( $S, $R, <'hyb', $Sid>,
+                    h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                    h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), pk_r_pq, pk_r_cl,
+                    ct_pq, ct_cl,
+                    h(<'PQEV2', <'hyb', $Sid>, 
+                       h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                       csz, ctx, ct_pq, ct_cl>),
+                    <'PQEV2', <'hyb', $Sid>, 
+                     h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                     h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                     csz, ctx, ct_pq, ct_cl>,
+                    ct_0, ct_1
+   )
+   ]
+
+  /*
+  rule (modulo AC) Recipient_Verify_Stream_2:
+     [
+     !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ),
+     !SenderPubKey( $S, <'hyb', $Sid>, pk_s_pq, pk_s_cl ),
+     In( <
+          <'PQEV2', <'hyb', $Sid>, 
+           h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+           h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+           csz, ctx, ct_pq, ct_cl>, 
+          <<'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>, sig_pq, sig_cl>
+     )
+     ]
+    --[
+    Eq( z, true ), Eq( z.1, true ), CheckNotRetired( $R, <'hyb', $Sid> ),
+    CheckKeyNotRevoked( $R,
+                        h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>)
+    ),
+    CheckKeyNotRevoked( $R,
+                        h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>)
+    ),
+    VerifiedStreamSig( $S, $R, <'hyb', $Sid>,
+                       h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>),
+                       <'PQEV2', <'hyb', $Sid>, 
+                        h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                        h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                        csz, ctx, ct_pq, ct_cl>,
+                       'c2', <<'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>,
+                       h(<
+                          <'PQEV2', <'hyb', $Sid>, 
+                           h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                           h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                           csz, ctx, ct_pq, ct_cl>, 
+                          'c2', <'i0', 'f0', ct_0>, 'i1', 'f1', ct_1>)
+    )
+    ]->
+     [
+     VerifiedStream2( $S, $R, <'hyb', $Sid>,
+                      h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>),
+                      h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), pk_r_pq, pk_r_cl,
+                      ct_pq, ct_cl,
+                      h(<'PQEV2', <'hyb', $Sid>, 
+                         h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                         h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                         csz, ctx, ct_pq, ct_cl>),
+                      <'PQEV2', <'hyb', $Sid>, 
+                       h(<'keyid', <'hyb', $Sid>, 'sign', pk_s_pq, pk_s_cl>), 
+                       h(<'keyid', <'hyb', $Sid>, 'enc', pk_r_pq, pk_r_cl>), msg_id, iat, exp, 
+                       csz, ctx, ct_pq, ct_cl>,
+                      ct_0, ct_1
+     )
+     ]
+    variants (modulo AC)
+    1. $Sid  = $Sid.46
+       csz   = csz.47
+       ct_0  = ct_0.48
+       ct_1  = ct_1.49
+       ct_cl = ct_cl.50
+       ct_pq = ct_pq.51
+       ctx   = ctx.52
+       exp   = exp.53
+       iat   = iat.54
+       msg_id
+             = msg_id.55
+       pk_r_cl
+             = pk_r_cl.56
+       pk_r_pq
+             = pk_r_pq.57
+       pk_s_cl
+             = pk_s_cl.58
+       pk_s_pq
+             = pk_s_pq.59
+       sig_cl
+             = sig_cl.60
+       sig_pq
+             = sig_pq.61
+       z     = verify_pq(sig_pq.61,
+                         h(<
+                            <'PQEV2', <'hyb', $Sid.46>, 
+                             h(<'keyid', <'hyb', $Sid.46>, 'sign', pk_s_pq.59, pk_s_cl.58>), 
+                             h(<'keyid', <'hyb', $Sid.46>, 'enc', pk_r_pq.57, pk_r_cl.56>), 
+                             msg_id.55, iat.54, exp.53, csz.47, ctx.52, ct_pq.51, ct_cl.50>, 
+                            'c2', <'i0', 'f0', ct_0.48>, 'i1', 'f1', ct_1.49>),
+                         <'pqenv_v2_stream', 'hyb', $Sid.46>, pk_s_pq.59)
+       z.1   = verify_cl(sig_cl.60,
+                         <'pqenv_v2_stream', <'hyb', $Sid.46>, 
+                          h(<
+                             <'PQEV2', <'hyb', $Sid.46>, 
+                              h(<'keyid', <'hyb', $Sid.46>, 'sign', pk_s_pq.59, pk_s_cl.58>), 
+                              h(<'keyid', <'hyb', $Sid.46>, 'enc', pk_r_pq.57, pk_r_cl.56>), 
+                              msg_id.55, iat.54, exp.53, csz.47, ctx.52, ct_pq.51, ct_cl.50>, 
+                             'c2', <'i0', 'f0', ct_0.48>, 'i1', 'f1', ct_1.49>)
+                         >,
+                         pk_s_cl.58)
+    
+    2. $Sid  = $Sid.295
+       csz   = csz.296
+       ct_0  = ct_0.297
+       ct_1  = ct_1.298
+       ct_cl = ct_cl.299
+       ct_pq = ct_pq.300
+       ctx   = ctx.301
+       exp   = exp.302
+       iat   = iat.303
+       msg_id
+             = msg_id.304
+       pk_r_cl
+             = pk_r_cl.305
+       pk_r_pq
+             = pk_r_pq.306
+       pk_s_cl
+             = sig_pk(x.586)
+       pk_s_pq
+             = pk_s_pq.308
+       sig_cl
+             = sign_cl(<'pqenv_v2_stream', <'hyb', $Sid.295>, 
+                        h(<
+                           <'PQEV2', <'hyb', $Sid.295>, 
+                            h(<'keyid', <'hyb', $Sid.295>, 'sign', pk_s_pq.308, sig_pk(x.586)>), 
+                            h(<'keyid', <'hyb', $Sid.295>, 'enc', pk_r_pq.306, pk_r_cl.305>), 
+                            msg_id.304, iat.303, exp.302, csz.296, ctx.301, ct_pq.300, ct_cl.299>, 
+                           'c2', <'i0', 'f0', ct_0.297>, 'i1', 'f1', ct_1.298>)
+                       >,
+                       x.586)
+       sig_pq
+             = sig_pq.310
+       z     = verify_pq(sig_pq.310,
+                         h(<
+                            <'PQEV2', <'hyb', $Sid.295>, 
+                             h(<'keyid', <'hyb', $Sid.295>, 'sign', pk_s_pq.308, sig_pk(x.586)>), 
+                             h(<'keyid', <'hyb', $Sid.295>, 'enc', pk_r_pq.306, pk_r_cl.305>), 
+                             msg_id.304, iat.303, exp.302, csz.296, ctx.301, ct_pq.300, ct_cl.299>, 
+                            'c2', <'i0', 'f0', ct_0.297>, 'i1', 'f1', ct_1.298>),
+                         <'pqenv_v2_stream', 'hyb', $Sid.295>, pk_s_pq.308)
+       z.1   = true
+    
+    3. $Sid  = $Sid.296
+       csz   = csz.297
+       ct_0  = ct_0.298
+       ct_1  = ct_1.299
+       ct_cl = ct_cl.300
+       ct_pq = ct_pq.301
+       ctx   = ctx.302
+       exp   = exp.303
+       iat   = iat.304
+       msg_id
+             = msg_id.305
+       pk_r_cl
+             = pk_r_cl.306
+       pk_r_pq
+             = pk_r_pq.307
+       pk_s_cl
+             = pk_s_cl.308
+       pk_s_pq
+             = sig_pk(x.588)
+       sig_cl
+             = sig_cl.310
+       sig_pq
+             = sign_pq(h(<
+                          <'PQEV2', <'hyb', $Sid.296>, 
+                           h(<'keyid', <'hyb', $Sid.296>, 'sign', sig_pk(x.588), pk_s_cl.308>), 
+                           h(<'keyid', <'hyb', $Sid.296>, 'enc', pk_r_pq.307, pk_r_cl.306>), 
+                           msg_id.305, iat.304, exp.303, csz.297, ctx.302, ct_pq.301, ct_cl.300>, 
+                          'c2', <'i0', 'f0', ct_0.298>, 'i1', 'f1', ct_1.299>),
+                       <'pqenv_v2_stream', 'hyb', $Sid.296>, x.588)
+       z     = true
+       z.1   = verify_cl(sig_cl.310,
+                         <'pqenv_v2_stream', <'hyb', $Sid.296>, 
+                          h(<
+                             <'PQEV2', <'hyb', $Sid.296>, 
+                              h(<'keyid', <'hyb', $Sid.296>, 'sign', sig_pk(x.588), pk_s_cl.308>), 
+                              h(<'keyid', <'hyb', $Sid.296>, 'enc', pk_r_pq.307, pk_r_cl.306>), 
+                              msg_id.305, iat.304, exp.303, csz.297, ctx.302, ct_pq.301, ct_cl.300>, 
+                             'c2', <'i0', 'f0', ct_0.298>, 'i1', 'f1', ct_1.299>)
+                         >,
+                         pk_s_cl.308)
+    
+    4. $Sid  = $Sid.296
+       csz   = csz.297
+       ct_0  = ct_0.298
+       ct_1  = ct_1.299
+       ct_cl = ct_cl.300
+       ct_pq = ct_pq.301
+       ctx   = ctx.302
+       exp   = exp.303
+       iat   = iat.304
+       msg_id
+             = msg_id.305
+       pk_r_cl
+             = pk_r_cl.306
+       pk_r_pq
+             = pk_r_pq.307
+       pk_s_cl
+             = sig_pk(x.587)
+       pk_s_pq
+             = sig_pk(x.588)
+       sig_cl
+             = sign_cl(<'pqenv_v2_stream', <'hyb', $Sid.296>, 
+                        h(<
+                           <'PQEV2', <'hyb', $Sid.296>, 
+                            h(<'keyid', <'hyb', $Sid.296>, 'sign', sig_pk(x.588), sig_pk(x.587)>), 
+                            h(<'keyid', <'hyb', $Sid.296>, 'enc', pk_r_pq.307, pk_r_cl.306>), 
+                            msg_id.305, iat.304, exp.303, csz.297, ctx.302, ct_pq.301, ct_cl.300>, 
+                           'c2', <'i0', 'f0', ct_0.298>, 'i1', 'f1', ct_1.299>)
+                       >,
+                       x.587)
+       sig_pq
+             = sign_pq(h(<
+                          <'PQEV2', <'hyb', $Sid.296>, 
+                           h(<'keyid', <'hyb', $Sid.296>, 'sign', sig_pk(x.588), sig_pk(x.587)>), 
+                           h(<'keyid', <'hyb', $Sid.296>, 'enc', pk_r_pq.307, pk_r_cl.306>), 
+                           msg_id.305, iat.304, exp.303, csz.297, ctx.302, ct_pq.301, ct_cl.300>, 
+                          'c2', <'i0', 'f0', ct_0.298>, 'i1', 'f1', ct_1.299>),
+                       <'pqenv_v2_stream', 'hyb', $Sid.296>, x.588)
+       z     = true
+       z.1   = true
+  */
+
+rule (modulo E) Recipient_Open_Stream_1:
+   [
+   !RecipientEncKey( $R, suite, ~sk_r_pq, ~sk_r_cl ),
+   VerifiedStream1( $S, $R, suite, sender_id, recip_id, kem_pk(~sk_r_pq),
+                    kem_pk(~sk_r_cl), ct_pq, ct_cl, hdr_h, hdr,
+                    senc(<m0, hdr_h, 'i0', 'f1'>,
+                         h(<'chunk_key', 
+                            kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), kem_pk(~sk_r_pq),
+                                ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id, recip_id, hdr_h), 
+                            'i0', 'f1'>))
+   )
+   ]
+  --[
+  OpenedChunk( $S, $R, suite, m0, 'i0', 'f1' ),
+  OpenedPayload( $S, $R, suite, m0 ),
+  StreamOpened( $S, $R, suite, sender_id, recip_id, hdr, 'c1',
+                <'i0', 'f1', 
+                 senc(<m0, hdr_h, 'i0', 'f1'>,
+                      h(<'chunk_key', 
+                         kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), kem_pk(~sk_r_pq),
+                             ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id, recip_id, hdr_h), 
+                         'i0', 'f1'>))
+                >,
+                m0
+  )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Recipient_Open_Stream_1:
+     [
+     !RecipientEncKey( $R, suite, ~sk_r_pq, ~sk_r_cl ),
+     VerifiedStream1( $S, $R, suite, sender_id, recip_id, kem_pk(~sk_r_pq),
+                      kem_pk(~sk_r_cl), ct_pq, ct_cl, hdr_h, hdr,
+                      senc(<m0, hdr_h, 'i0', 'f1'>,
+                           h(<'chunk_key', 
+                              kdf(z, z.1, kem_pk(~sk_r_pq), ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id,
+                                  recip_id, hdr_h), 
+                              'i0', 'f1'>))
+     )
+     ]
+    --[
+    OpenedChunk( $S, $R, suite, m0, 'i0', 'f1' ),
+    OpenedPayload( $S, $R, suite, m0 ),
+    StreamOpened( $S, $R, suite, sender_id, recip_id, hdr, 'c1',
+                  <'i0', 'f1', 
+                   senc(<m0, hdr_h, 'i0', 'f1'>,
+                        h(<'chunk_key', 
+                           kdf(z, z.1, kem_pk(~sk_r_pq), ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id,
+                               recip_id, hdr_h), 
+                           'i0', 'f1'>))
+                  >,
+                  m0
+    )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. ~sk_r_cl
+             = ~sk_r_cl.22
+       ~sk_r_pq
+             = ~sk_r_pq.23
+       ct_cl = ct_cl.24
+       ct_pq = ct_pq.25
+       z     = kem_dec(ct_pq.25, ~sk_r_pq.23)
+       z.1   = kem_dec(ct_cl.24, ~sk_r_cl.22)
+    
+    2. ~sk_r_cl
+             = ~sk_r_cl.69
+       ~sk_r_pq
+             = ~sk_r_pq.70
+       ct_cl = ct_cl.71
+       ct_pq = kem_enc_ct(kem_pk(~sk_r_pq.70), x.134)
+       z     = kem_enc_ss(kem_pk(~sk_r_pq.70), x.134)
+       z.1   = kem_dec(ct_cl.71, ~sk_r_cl.69)
+    
+    3. ~sk_r_cl
+             = ~sk_r_cl.69
+       ~sk_r_pq
+             = ~sk_r_pq.70
+       ct_cl = kem_enc_ct(kem_pk(~sk_r_cl.69), x.134)
+       ct_pq = ct_pq.72
+       z     = kem_dec(ct_pq.72, ~sk_r_pq.70)
+       z.1   = kem_enc_ss(kem_pk(~sk_r_cl.69), x.134)
+    
+    4. ~sk_r_cl
+             = ~sk_r_cl.70
+       ~sk_r_pq
+             = ~sk_r_pq.71
+       ct_cl = kem_enc_ct(kem_pk(~sk_r_cl.70), x.135)
+       ct_pq = kem_enc_ct(kem_pk(~sk_r_pq.71), x.136)
+       z     = kem_enc_ss(kem_pk(~sk_r_pq.71), x.136)
+       z.1   = kem_enc_ss(kem_pk(~sk_r_cl.70), x.135)
+  */
+
+rule (modulo E) Recipient_Open_Stream_2:
+   [
+   !RecipientEncKey( $R, suite, ~sk_r_pq, ~sk_r_cl ),
+   VerifiedStream2( $S, $R, suite, sender_id, recip_id, kem_pk(~sk_r_pq),
+                    kem_pk(~sk_r_cl), ct_pq, ct_cl, hdr_h, hdr,
+                    senc(<m0, hdr_h, 'i0', 'f0'>,
+                         h(<'chunk_key', 
+                            kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), kem_pk(~sk_r_pq),
+                                ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id, recip_id, hdr_h), 
+                            'i0', 'f0'>)),
+                    senc(<m1, hdr_h, 'i1', 'f1'>,
+                         h(<'chunk_key', 
+                            kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), kem_pk(~sk_r_pq),
+                                ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id, recip_id, hdr_h), 
+                            'i1', 'f1'>))
+   )
+   ]
+  --[
+  OpenedChunk( $S, $R, suite, m0, 'i0', 'f0' ),
+  OpenedChunk( $S, $R, suite, m1, 'i1', 'f1' ),
+  OpenedPayload( $S, $R, suite, m0 ), OpenedPayload( $S, $R, suite, m1 ),
+  StreamOpened( $S, $R, suite, sender_id, recip_id, hdr, 'c2',
+                <
+                 <'i0', 'f0', 
+                  senc(<m0, hdr_h, 'i0', 'f0'>,
+                       h(<'chunk_key', 
+                          kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), kem_pk(~sk_r_pq),
+                              ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id, recip_id, hdr_h), 
+                          'i0', 'f0'>))
+                 >, 
+                 'i1', 'f1', 
+                 senc(<m1, hdr_h, 'i1', 'f1'>,
+                      h(<'chunk_key', 
+                         kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), kem_pk(~sk_r_pq),
+                             ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id, recip_id, hdr_h), 
+                         'i1', 'f1'>))
+                >,
+                <m0, m1>
+  )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Recipient_Open_Stream_2:
+     [
+     !RecipientEncKey( $R, suite, ~sk_r_pq, ~sk_r_cl ),
+     VerifiedStream2( $S, $R, suite, sender_id, recip_id, kem_pk(~sk_r_pq),
+                      kem_pk(~sk_r_cl), ct_pq, ct_cl, hdr_h, hdr,
+                      senc(<m0, hdr_h, 'i0', 'f0'>,
+                           h(<'chunk_key', 
+                              kdf(z, z.1, kem_pk(~sk_r_pq), ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id,
+                                  recip_id, hdr_h), 
+                              'i0', 'f0'>)),
+                      senc(<m1, hdr_h, 'i1', 'f1'>,
+                           h(<'chunk_key', 
+                              kdf(z, z.1, kem_pk(~sk_r_pq), ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id,
+                                  recip_id, hdr_h), 
+                              'i1', 'f1'>))
+     )
+     ]
+    --[
+    OpenedChunk( $S, $R, suite, m0, 'i0', 'f0' ),
+    OpenedChunk( $S, $R, suite, m1, 'i1', 'f1' ),
+    OpenedPayload( $S, $R, suite, m0 ), OpenedPayload( $S, $R, suite, m1 ),
+    StreamOpened( $S, $R, suite, sender_id, recip_id, hdr, 'c2',
+                  <
+                   <'i0', 'f0', 
+                    senc(<m0, hdr_h, 'i0', 'f0'>,
+                         h(<'chunk_key', 
+                            kdf(z, z.1, kem_pk(~sk_r_pq), ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id,
+                                recip_id, hdr_h), 
+                            'i0', 'f0'>))
+                   >, 
+                   'i1', 'f1', 
+                   senc(<m1, hdr_h, 'i1', 'f1'>,
+                        h(<'chunk_key', 
+                           kdf(z, z.1, kem_pk(~sk_r_pq), ct_pq, kem_pk(~sk_r_cl), ct_cl, sender_id,
+                               recip_id, hdr_h), 
+                           'i1', 'f1'>))
+                  >,
+                  <m0, m1>
+    )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. ~sk_r_cl
+             = ~sk_r_cl.23
+       ~sk_r_pq
+             = ~sk_r_pq.24
+       ct_cl = ct_cl.25
+       ct_pq = ct_pq.26
+       z     = kem_dec(ct_pq.26, ~sk_r_pq.24)
+       z.1   = kem_dec(ct_cl.25, ~sk_r_cl.23)
+    
+    2. ~sk_r_cl
+             = ~sk_r_cl.117
+       ~sk_r_pq
+             = ~sk_r_pq.118
+       ct_cl = ct_cl.119
+       ct_pq = kem_enc_ct(kem_pk(~sk_r_pq.118), x.230)
+       z     = kem_enc_ss(kem_pk(~sk_r_pq.118), x.230)
+       z.1   = kem_dec(ct_cl.119, ~sk_r_cl.117)
+    
+    3. ~sk_r_cl
+             = ~sk_r_cl.117
+       ~sk_r_pq
+             = ~sk_r_pq.118
+       ct_cl = kem_enc_ct(kem_pk(~sk_r_cl.117), x.230)
+       ct_pq = ct_pq.120
+       z     = kem_dec(ct_pq.120, ~sk_r_pq.118)
+       z.1   = kem_enc_ss(kem_pk(~sk_r_cl.117), x.230)
+    
+    4. ~sk_r_cl
+             = ~sk_r_cl.118
+       ~sk_r_pq
+             = ~sk_r_pq.119
+       ct_cl = kem_enc_ct(kem_pk(~sk_r_cl.118), x.231)
+       ct_pq = kem_enc_ct(kem_pk(~sk_r_pq.119), x.232)
+       z     = kem_enc_ss(kem_pk(~sk_r_pq.119), x.232)
+       z.1   = kem_enc_ss(kem_pk(~sk_r_cl.118), x.231)
+  */
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+restriction Enforce_Suite_Not_Retired:
+  "∀ R suite #i.
+    (CheckNotRetired( R, suite ) @ #i) ⇒
+    (¬(∃ #r. (RetireSuite( R, suite ) @ #r) ∧ (#r < #i)))"
+  // safety formula
+
+restriction Enforce_Key_Not_Revoked:
+  "∀ R key_id #i.
+    (CheckKeyNotRevoked( R, key_id ) @ #i) ⇒
+    (¬(∃ #rv. (RevokeKey( R, key_id ) @ #rv) ∧ (#rv < #i)))"
+  // safety formula
+
+lemma helper_sender_sk_pq_secrecy [reuse]:
+  all-traces
+  "∀ S suite sk_pq sk_cl #g #k.
+    ((SenderKeyGen( S, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_pq ) @ #k)) ⇒
+    ((∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ (#r < #k)) ∨
+     (∃ #p. (BreakPQSig( ) @ #p) ∧ (#p < #k)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S suite sk_pq sk_cl #g #k.
+  (SenderKeyGen( S, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_pq ) @ #k)
+ ∧
+  (∀ #r. (RevealSenderKey( S, suite ) @ #r) ⇒ ¬(#r < #k)) ∧
+  (∀ #p. (BreakPQSig( ) @ #p) ⇒ ¬(#p < #k))"
+*/
+by sorry
+
+lemma helper_sender_sk_cl_secrecy [reuse]:
+  all-traces
+  "∀ S suite sk_pq sk_cl #g #k.
+    ((SenderKeyGen( S, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_cl ) @ #k)) ⇒
+    ((∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ (#r < #k)) ∨
+     (∃ #c. (BreakClassicalSig( ) @ #c) ∧ (#c < #k)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S suite sk_pq sk_cl #g #k.
+  (SenderKeyGen( S, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_cl ) @ #k)
+ ∧
+  (∀ #r. (RevealSenderKey( S, suite ) @ #r) ⇒ ¬(#r < #k)) ∧
+  (∀ #c. (BreakClassicalSig( ) @ #c) ⇒ ¬(#c < #k))"
+*/
+by sorry
+
+lemma helper_recip_sk_pq_secrecy [reuse]:
+  all-traces
+  "∀ R suite sk_pq sk_cl #g #k.
+    ((RecipientKeyGen( R, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_pq ) @ #k)) ⇒
+    ((∃ #r. (RevealRecipientKey( R, suite ) @ #r) ∧ (#r < #k)) ∨
+     (∃ #p. (BreakPQKEM( ) @ #p) ∧ (#p < #k)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ R suite sk_pq sk_cl #g #k.
+  (RecipientKeyGen( R, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_pq ) @ #k)
+ ∧
+  (∀ #r. (RevealRecipientKey( R, suite ) @ #r) ⇒ ¬(#r < #k)) ∧
+  (∀ #p. (BreakPQKEM( ) @ #p) ⇒ ¬(#p < #k))"
+*/
+by sorry
+
+lemma helper_recip_sk_cl_secrecy [reuse]:
+  all-traces
+  "∀ R suite sk_pq sk_cl #g #k.
+    ((RecipientKeyGen( R, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_cl ) @ #k)) ⇒
+    ((∃ #r. (RevealRecipientKey( R, suite ) @ #r) ∧ (#r < #k)) ∨
+     (∃ #c. (BreakClassicalKEM( ) @ #c) ∧ (#c < #k)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ R suite sk_pq sk_cl #g #k.
+  (RecipientKeyGen( R, suite, sk_pq, sk_cl ) @ #g) ∧ (K( sk_cl ) @ #k)
+ ∧
+  (∀ #r. (RevealRecipientKey( R, suite ) @ #r) ⇒ ¬(#r < #k)) ∧
+  (∀ #c. (BreakClassicalKEM( ) @ #c) ⇒ ¬(#c < #k))"
+*/
+by sorry
+
+lemma helper_pq_sig_origin [reuse]:
+  all-traces
+  "∀ S R suite sid rid hdr cnt recs body #i.
+    (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i) ⇒
+    (((∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #p. (BreakPQSig( ) @ #p) ∧ (#p < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite sid rid hdr cnt recs body #i.
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i)
+ ∧
+  (∀ #j. (SignedStreamBody( S, suite, body ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealSenderKey( S, suite ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #p. (BreakPQSig( ) @ #p) ⇒ ¬(#p < #i))"
+*/
+by sorry
+
+lemma helper_cl_sig_origin [reuse]:
+  all-traces
+  "∀ S R suite sid rid hdr cnt recs body #i.
+    (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i) ⇒
+    (((∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #c. (BreakClassicalSig( ) @ #c) ∧ (#c < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite sid rid hdr cnt recs body #i.
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i)
+ ∧
+  (∀ #j. (SignedStreamBody( S, suite, body ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealSenderKey( S, suite ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #c. (BreakClassicalSig( ) @ #c) ⇒ ¬(#c < #i))"
+*/
+by sorry
+
+lemma helper_sig_auth [reuse]:
+  all-traces
+  "∀ S R suite sid rid hdr cnt recs body #i.
+    (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i) ⇒
+    (((∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #c #p.
+       (((BreakClassicalSig( ) @ #c) ∧ (BreakPQSig( ) @ #p)) ∧ (#c < #i)) ∧
+       (#p < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite sid rid hdr cnt recs body #i.
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i)
+ ∧
+  (∀ #j. (SignedStreamBody( S, suite, body ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealSenderKey( S, suite ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #c #p.
+    (BreakClassicalSig( ) @ #c) ∧ (BreakPQSig( ) @ #p)
+   ⇒
+    ((¬(#c < #i)) ∨ (¬(#p < #i))))"
+*/
+by sorry
+
+lemma helper_aead_binds_parties [reuse]:
+  all-traces
+  "∀ S1 R1 suite m sid2 rid2 hdr2 idx2 fin2 k_pq k_cl pk_pq ct_pq pk_cl
+     ct_cl #s #k.
+    ((SecretPayload( S1, R1, suite, m ) @ #s) ∧
+     (K( senc(<m, hdr2, idx2, fin2>,
+              h(<'chunk_key', 
+                 kdf(k_pq, k_cl, pk_pq, ct_pq, pk_cl, ct_cl, sid2, rid2, hdr2), idx2, fin2
+                >))
+      ) @ #k)) ⇒
+    (((∃ #j. (SealedFor( S1, R1, suite, sid2, rid2, m ) @ #j) ∧ (#j < #k)) ∨
+      (∃ #r. (RevealRecipientKey( R1, suite ) @ #r) ∧ (#r < #k))) ∨
+     (∃ #c #p.
+       (((BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)) ∧ (#c < #k)) ∧
+       (#p < #k)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S1 R1 suite m sid2 rid2 hdr2 idx2 fin2 k_pq k_cl pk_pq ct_pq pk_cl
+   ct_cl #s #k.
+  (SecretPayload( S1, R1, suite, m ) @ #s) ∧
+  (K( senc(<m, hdr2, idx2, fin2>,
+           h(<'chunk_key', 
+              kdf(k_pq, k_cl, pk_pq, ct_pq, pk_cl, ct_cl, sid2, rid2, hdr2), idx2, fin2
+             >))
+   ) @ #k)
+ ∧
+  (∀ #j. (SealedFor( S1, R1, suite, sid2, rid2, m ) @ #j) ⇒ ¬(#j < #k)) ∧
+  (∀ #r. (RevealRecipientKey( R1, suite ) @ #r) ⇒ ¬(#r < #k)) ∧
+  (∀ #c #p.
+    (BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)
+   ⇒
+    ((¬(#c < #k)) ∨ (¬(#p < #k))))"
+*/
+by sorry
+
+lemma L0a_reachable_one_chunk:
+  exists-trace
+  "∃ S R suite sid rid hdr recs body m0 #v #o.
+    ((((((((VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+            ) @ #v) ∧
+           (StreamOpened( S, R, suite, sid, rid, hdr, 'c1', recs, m0 ) @ #o)) ∧
+          (∃ #s.
+            (StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s) ∧ (#s < #v))) ∧
+         (¬(∃ S2 su #r. RevealSenderKey( S2, su ) @ #r))) ∧
+        (¬(∃ R2 su #r. RevealRecipientKey( R2, su ) @ #r))) ∧
+       (¬(∃ #b. BreakClassicalSig( ) @ #b))) ∧
+      (¬(∃ #b. BreakPQSig( ) @ #b))) ∧
+     (¬(∃ #b. BreakClassicalKEM( ) @ #b))) ∧
+    (¬(∃ #b. BreakPQKEM( ) @ #b))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S R suite sid rid hdr recs body m0 #v #o.
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+   ) @ #v) ∧
+  (StreamOpened( S, R, suite, sid, rid, hdr, 'c1', recs, m0 ) @ #o)
+ ∧
+  (∃ #s.
+    (StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s) ∧ #s < #v) ∧
+  (∀ S2 su #r. (RevealSenderKey( S2, su ) @ #r) ⇒ ⊥) ∧
+  (∀ R2 su #r. (RevealRecipientKey( R2, su ) @ #r) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalKEM( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQKEM( ) @ #b) ⇒ ⊥)"
+*/
+by sorry
+
+lemma L0b_reachable_two_chunks:
+  exists-trace
+  "∃ S R suite sid rid hdr recs body ms #v #o.
+    ((((((((VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c2', recs, body
+            ) @ #v) ∧
+           (StreamOpened( S, R, suite, sid, rid, hdr, 'c2', recs, ms ) @ #o)) ∧
+          (∃ #s.
+            (StreamSealed( S, R, suite, hdr, 'c2', recs, ms ) @ #s) ∧ (#s < #v))) ∧
+         (¬(∃ S2 su #r. RevealSenderKey( S2, su ) @ #r))) ∧
+        (¬(∃ R2 su #r. RevealRecipientKey( R2, su ) @ #r))) ∧
+       (¬(∃ #b. BreakClassicalSig( ) @ #b))) ∧
+      (¬(∃ #b. BreakPQSig( ) @ #b))) ∧
+     (¬(∃ #b. BreakClassicalKEM( ) @ #b))) ∧
+    (¬(∃ #b. BreakPQKEM( ) @ #b))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S R suite sid rid hdr recs body ms #v #o.
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c2', recs, body
+   ) @ #v) ∧
+  (StreamOpened( S, R, suite, sid, rid, hdr, 'c2', recs, ms ) @ #o)
+ ∧
+  (∃ #s.
+    (StreamSealed( S, R, suite, hdr, 'c2', recs, ms ) @ #s) ∧ #s < #v) ∧
+  (∀ S2 su #r. (RevealSenderKey( S2, su ) @ #r) ⇒ ⊥) ∧
+  (∀ R2 su #r. (RevealRecipientKey( R2, su ) @ #r) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalKEM( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQKEM( ) @ #b) ⇒ ⊥)"
+*/
+by sorry
+
+lemma L0c_post_facto_compromise_reachable:
+  exists-trace
+  "∃ S R suite sid rid hdr recs body m0 #v #o #rs #rr.
+    (((((((((VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+             ) @ #v) ∧
+            (StreamOpened( S, R, suite, sid, rid, hdr, 'c1', recs, m0 ) @ #o)) ∧
+           (RevealSenderKey( S, suite ) @ #rs)) ∧
+          (RevealRecipientKey( R, suite ) @ #rr)) ∧
+         (#o < #rs)) ∧
+        (#o < #rr)) ∧
+       (¬(∃ #b. BreakClassicalSig( ) @ #b))) ∧
+      (¬(∃ #b. BreakPQSig( ) @ #b))) ∧
+     (¬(∃ #b. BreakClassicalKEM( ) @ #b))) ∧
+    (¬(∃ #b. BreakPQKEM( ) @ #b))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S R suite sid rid hdr recs body m0 #v #o #rs #rr.
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+   ) @ #v) ∧
+  (StreamOpened( S, R, suite, sid, rid, hdr, 'c1', recs, m0 ) @ #o) ∧
+  (RevealSenderKey( S, suite ) @ #rs) ∧
+  (RevealRecipientKey( R, suite ) @ #rr)
+ ∧
+  (#o < #rs) ∧
+  (#o < #rr) ∧
+  (∀ #b. (BreakClassicalSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalKEM( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQKEM( ) @ #b) ⇒ ⊥)"
+*/
+by sorry
+
+lemma L5s_retire_after_verify_reachable:
+  exists-trace
+  "∃ S R suite sid rid hdr recs body m0 #s #i #r.
+    ((((((((((StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s) ∧
+             (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+              ) @ #i)) ∧
+            (RetireSuite( R, suite ) @ #r)) ∧
+           (#s < #i)) ∧
+          (#i < #r)) ∧
+         (¬(∃ S2 su #x. RevealSenderKey( S2, su ) @ #x))) ∧
+        (¬(∃ R2 su #x. RevealRecipientKey( R2, su ) @ #x))) ∧
+       (¬(∃ #b. BreakClassicalSig( ) @ #b))) ∧
+      (¬(∃ #b. BreakPQSig( ) @ #b))) ∧
+     (¬(∃ #b. BreakClassicalKEM( ) @ #b))) ∧
+    (¬(∃ #b. BreakPQKEM( ) @ #b))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S R suite sid rid hdr recs body m0 #s #i #r.
+  (StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s) ∧
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+   ) @ #i) ∧
+  (RetireSuite( R, suite ) @ #r)
+ ∧
+  (#s < #i) ∧
+  (#i < #r) ∧
+  (∀ S2 su #x. (RevealSenderKey( S2, su ) @ #x) ⇒ ⊥) ∧
+  (∀ R2 su #x. (RevealRecipientKey( R2, su ) @ #x) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalKEM( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQKEM( ) @ #b) ⇒ ⊥)"
+*/
+simplify
+solve( (∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ #j < #i)  ∥
+       (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ #r < #i)  ∥
+       (∃ #c. (BreakClassicalSig( ) @ #c) ∧ #c < #i) )
+  case case_1
+  solve( (∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ #j < #i)  ∥
+         (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ #r < #i)  ∥
+         (∃ #c #p.
+           (BreakClassicalSig( ) @ #c) ∧ (BreakPQSig( ) @ #p)
+          ∧
+           (#c < #i) ∧ (#p < #i)) )
+    case case_1
+    solve( (∃ #j. (SignedStreamBody( S, suite, body ) @ #j) ∧ #j < #i)  ∥
+           (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ #r < #i)  ∥
+           (∃ #p. (BreakPQSig( ) @ #p) ∧ #p < #i) )
+      case case_1
+      solve( StreamSealed( S, $R, suite, hdr, 'c1', recs, m0 ) @ #s )
+        case Sender_Seal_Stream_1
+        solve( !SenderSignKey( $S, <'hyb', $Sid>, ~sk_s_pq, ~sk_s_cl ) ▶₀ #s )
+          case Register_Sender_Key
+          solve( !RecipientPubKey( $R, <'hyb', $Sid>, pk_r_pq, pk_r_cl ) ▶₁ #s )
+            case Register_Recipient_Key
+            solve( VerifiedStreamSig( $S, $R, <'hyb', $Sid>, sid, rid,
+                                      <'PQEV2', <'hyb', $Sid>, 
+                                       h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)
+                                         >), 
+                                       h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), kem_pk(~sk_cl)>), 
+                                       ~msg_id, $Iat, $Exp, $Csz, $Ctx, kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                       kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>,
+                                      'c1',
+                                      <'i0', 'f1', 
+                                       senc(<~m0, 
+                                             h(<'PQEV2', <'hyb', $Sid>, 
+                                                h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                   sig_pk(~sk_s_cl)>), 
+                                                h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                   kem_pk(~sk_cl)>), 
+                                                ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                                             'i0', 'f1'>,
+                                            h(<'chunk_key', 
+                                               kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                                   kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                                                   kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                                                   kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                      sig_pk(~sk_s_cl)>),
+                                                   h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                      kem_pk(~sk_cl)>),
+                                                   h(<'PQEV2', <'hyb', $Sid>, 
+                                                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                         sig_pk(~sk_s_cl)>), 
+                                                      h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                         kem_pk(~sk_cl)>), 
+                                                      ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                      kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                      kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                                               'i0', 'f1'>))
+                                      >,
+                                      body
+                   ) @ #i )
+              case Recipient_Verify_Stream_1
+              solve( !RecipientPubKey( $R, <'hyb', $Sid>, kem_pk(~sk_pq),
+                                       kem_pk(~sk_cl)
+                     ) ▶₀ #i )
+                case Register_Recipient_Key
+                solve( !SenderPubKey( $S, <'hyb', $Sid>, sig_pk(~sk_s_pq),
+                                      sig_pk(~sk_s_cl)
+                       ) ▶₁ #i )
+                  case Register_Sender_Key
+                  solve( SignedStreamBody( $S, <'hyb', $Sid>,
+                                           h(<
+                                              <'PQEV2', <'hyb', $Sid>, 
+                                               h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                  sig_pk(~sk_s_cl)>), 
+                                               h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                  kem_pk(~sk_cl)>), 
+                                               ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                               kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                               kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>, 
+                                              'c1', 'i0', 'f1', 
+                                              senc(<~m0, 
+                                                    h(<'PQEV2', <'hyb', $Sid>, 
+                                                       h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                          sig_pk(~sk_s_cl)>), 
+                                                       h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                          kem_pk(~sk_cl)>), 
+                                                       ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                       kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                       kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                                                    'i0', 'f1'>,
+                                                   h(<'chunk_key', 
+                                                      kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                                          kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                                                          kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                                                          kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                                          h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                             sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                                          h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                             kem_pk(~sk_cl)>),
+                                                          h(<'PQEV2', <'hyb', $Sid>, 
+                                                             h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                                sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                                             h(<'keyid', <'hyb', $Sid>, 'enc', 
+                                                                kem_pk(~sk_pq), kem_pk(~sk_cl)>), 
+                                                             ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                             kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                             kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                                                      'i0', 'f1'>))
+                                             >)
+                         ) @ #j )
+                    case Sender_Seal_Stream_1
+                    solve( !KU( ~msg_id ) @ #vk.12 )
+                      case Sender_Seal_Stream_1
+                      solve( !KU( h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                     sig_pk(~sk_s_cl)>)
+                             ) @ #vk.9 )
+                        case Sender_Seal_Stream_1
+                        solve( !KU( h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                       kem_pk(~sk_cl)>)
+                               ) @ #vk.12 )
+                          case Sender_Seal_Stream_1
+                          solve( !KU( kem_enc_ct(kem_pk(~sk_pq), ~r_pq) ) @ #vk.22 )
+                            case Sender_Seal_Stream_1
+                            solve( !KU( kem_enc_ct(kem_pk(~sk_cl), ~r_cl) ) @ #vk.23 )
+                              case Sender_Seal_Stream_1
+                              solve( !KU( senc(<~m0, 
+                                                h(<'PQEV2', <'hyb', $Sid>, 
+                                                   h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                      sig_pk(~sk_s_cl)>), 
+                                                   h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                      kem_pk(~sk_cl)>), 
+                                                   ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                   kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                   kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                                                'i0', 'f1'>,
+                                               h(<'chunk_key', 
+                                                  kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                                      kem_enc_ss(kem_pk(~sk_cl), ~r_cl), kem_pk(~sk_pq),
+                                                      kem_enc_ct(kem_pk(~sk_pq), ~r_pq), kem_pk(~sk_cl),
+                                                      kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                                      h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                         sig_pk(~sk_s_cl)>),
+                                                      h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                         kem_pk(~sk_cl)>),
+                                                      h(<'PQEV2', <'hyb', $Sid>, 
+                                                         h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                            sig_pk(~sk_s_cl)>), 
+                                                         h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                            kem_pk(~sk_cl)>), 
+                                                         ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                         kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                         kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                                                  'i0', 'f1'>))
+                                     ) @ #vk.29 )
+                                case Sender_Seal_Stream_1
+                                solve( !KU( sign_pq(h(<
+                                                       <'PQEV2', <'hyb', $Sid>, 
+                                                        h(<'keyid', <'hyb', $Sid>, 'sign', sig_pk(~sk_s_pq), 
+                                                           sig_pk(~sk_s_cl)>), 
+                                                        h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                           kem_pk(~sk_cl)>), 
+                                                        ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                        kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                        kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>, 
+                                                       'c1', 'i0', 'f1', 
+                                                       senc(<~m0, 
+                                                             h(<'PQEV2', <'hyb', $Sid>, 
+                                                                h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                                   sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                                                h(<'keyid', <'hyb', $Sid>, 'enc', 
+                                                                   kem_pk(~sk_pq), kem_pk(~sk_cl)>), 
+                                                                ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                                kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                                kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                                                             'i0', 'f1'>,
+                                                            h(<'chunk_key', 
+                                                               kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                                                   kem_enc_ss(kem_pk(~sk_cl), ~r_cl),
+                                                                   kem_pk(~sk_pq),
+                                                                   kem_enc_ct(kem_pk(~sk_pq), ~r_pq),
+                                                                   kem_pk(~sk_cl),
+                                                                   kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                                                   h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                                      sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                                                   h(<'keyid', <'hyb', $Sid>, 'enc', 
+                                                                      kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                                                                   h(<'PQEV2', <'hyb', $Sid>, 
+                                                                      h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                                         sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)
+                                                                        >), 
+                                                                      h(<'keyid', <'hyb', $Sid>, 'enc', 
+                                                                         kem_pk(~sk_pq), kem_pk(~sk_cl)>), 
+                                                                      ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                                      kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                                      kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>)), 
+                                                               'i0', 'f1'>))
+                                                      >),
+                                                    <'pqenv_v2_stream', 'hyb', $Sid>, ~sk_s_pq)
+                                       ) @ #vk.31 )
+                                  case Sender_Seal_Stream_1
+                                  solve( !KU( sign_cl(<'pqenv_v2_stream', <'hyb', $Sid>, 
+                                                       h(<
+                                                          <'PQEV2', <'hyb', $Sid>, 
+                                                           h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                              sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                                           h(<'keyid', <'hyb', $Sid>, 'enc', kem_pk(~sk_pq), 
+                                                              kem_pk(~sk_cl)>), 
+                                                           ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                           kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                           kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>, 
+                                                          'c1', 'i0', 'f1', 
+                                                          senc(<~m0, 
+                                                                h(<'PQEV2', <'hyb', $Sid>, 
+                                                                   h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                                      sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>), 
+                                                                   h(<'keyid', <'hyb', $Sid>, 'enc', 
+                                                                      kem_pk(~sk_pq), kem_pk(~sk_cl)>), 
+                                                                   ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                                   kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                                   kem_enc_ct(kem_pk(~sk_cl), ~r_cl)>), 
+                                                                'i0', 'f1'>,
+                                                               h(<'chunk_key', 
+                                                                  kdf(kem_enc_ss(kem_pk(~sk_pq), ~r_pq),
+                                                                      kem_enc_ss(kem_pk(~sk_cl), ~r_cl),
+                                                                      kem_pk(~sk_pq),
+                                                                      kem_enc_ct(kem_pk(~sk_pq), ~r_pq),
+                                                                      kem_pk(~sk_cl),
+                                                                      kem_enc_ct(kem_pk(~sk_cl), ~r_cl),
+                                                                      h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                                         sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)>),
+                                                                      h(<'keyid', <'hyb', $Sid>, 'enc', 
+                                                                         kem_pk(~sk_pq), kem_pk(~sk_cl)>),
+                                                                      h(<'PQEV2', <'hyb', $Sid>, 
+                                                                         h(<'keyid', <'hyb', $Sid>, 'sign', 
+                                                                            sig_pk(~sk_s_pq), sig_pk(~sk_s_cl)
+                                                                           >), 
+                                                                         h(<'keyid', <'hyb', $Sid>, 'enc', 
+                                                                            kem_pk(~sk_pq), kem_pk(~sk_cl)>), 
+                                                                         ~msg_id, $Iat, $Exp, $Csz, $Ctx, 
+                                                                         kem_enc_ct(kem_pk(~sk_pq), ~r_pq), 
+                                                                         kem_enc_ct(kem_pk(~sk_cl), ~r_cl)
+                                                                        >)), 
+                                                                  'i0', 'f1'>))
+                                                         >)
+                                                      >,
+                                                      ~sk_s_cl)
+                                         ) @ #vk.32 )
+                                    case Sender_Seal_Stream_1
+                                    SOLVED // trace found
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma L6s_revoke_sender_after_verify_reachable:
+  exists-trace
+  "∃ S R suite sid rid hdr recs body m0 sk_pq sk_cl #g #s #i #rv.
+    ((((((((((((SenderKeyGen( S, suite, sk_pq, sk_cl ) @ #g) ∧
+               (sid = h(<'keyid', suite, 'sign', sig_pk(sk_pq), sig_pk(sk_cl)>))) ∧
+              (StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s)) ∧
+             (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+              ) @ #i)) ∧
+            (RevokeKey( R, sid ) @ #rv)) ∧
+           (#s < #i)) ∧
+          (#i < #rv)) ∧
+         (¬(∃ S2 su #x. RevealSenderKey( S2, su ) @ #x))) ∧
+        (¬(∃ R2 su #x. RevealRecipientKey( R2, su ) @ #x))) ∧
+       (¬(∃ #b. BreakClassicalSig( ) @ #b))) ∧
+      (¬(∃ #b. BreakPQSig( ) @ #b))) ∧
+     (¬(∃ #b. BreakClassicalKEM( ) @ #b))) ∧
+    (¬(∃ #b. BreakPQKEM( ) @ #b))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S R suite sid rid hdr recs body m0 sk_pq sk_cl #g #s #i #rv.
+  (SenderKeyGen( S, suite, sk_pq, sk_cl ) @ #g) ∧
+  (sid = h(<'keyid', suite, 'sign', sig_pk(sk_pq), sig_pk(sk_cl)>)) ∧
+  (StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s) ∧
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+   ) @ #i) ∧
+  (RevokeKey( R, sid ) @ #rv)
+ ∧
+  (#s < #i) ∧
+  (#i < #rv) ∧
+  (∀ S2 su #x. (RevealSenderKey( S2, su ) @ #x) ⇒ ⊥) ∧
+  (∀ R2 su #x. (RevealRecipientKey( R2, su ) @ #x) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalKEM( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQKEM( ) @ #b) ⇒ ⊥)"
+*/
+by sorry
+
+lemma L7s_revoke_recipient_after_verify_reachable:
+  exists-trace
+  "∃ S R suite sid rid hdr recs body m0 sk_pq sk_cl #g #s #i #rv.
+    ((((((((((((RecipientKeyGen( R, suite, sk_pq, sk_cl ) @ #g) ∧
+               (rid = h(<'keyid', suite, 'enc', kem_pk(sk_pq), kem_pk(sk_cl)>))) ∧
+              (StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s)) ∧
+             (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+              ) @ #i)) ∧
+            (RevokeKey( R, rid ) @ #rv)) ∧
+           (#s < #i)) ∧
+          (#i < #rv)) ∧
+         (¬(∃ S2 su #x. RevealSenderKey( S2, su ) @ #x))) ∧
+        (¬(∃ R2 su #x. RevealRecipientKey( R2, su ) @ #x))) ∧
+       (¬(∃ #b. BreakClassicalSig( ) @ #b))) ∧
+      (¬(∃ #b. BreakPQSig( ) @ #b))) ∧
+     (¬(∃ #b. BreakClassicalKEM( ) @ #b))) ∧
+    (¬(∃ #b. BreakPQKEM( ) @ #b))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S R suite sid rid hdr recs body m0 sk_pq sk_cl #g #s #i #rv.
+  (RecipientKeyGen( R, suite, sk_pq, sk_cl ) @ #g) ∧
+  (rid = h(<'keyid', suite, 'enc', kem_pk(sk_pq), kem_pk(sk_cl)>)) ∧
+  (StreamSealed( S, R, suite, hdr, 'c1', recs, m0 ) @ #s) ∧
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, 'c1', recs, body
+   ) @ #i) ∧
+  (RevokeKey( R, rid ) @ #rv)
+ ∧
+  (#s < #i) ∧
+  (#i < #rv) ∧
+  (∀ S2 su #x. (RevealSenderKey( S2, su ) @ #x) ⇒ ⊥) ∧
+  (∀ R2 su #x. (RevealRecipientKey( R2, su ) @ #x) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQSig( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakClassicalKEM( ) @ #b) ⇒ ⊥) ∧
+  (∀ #b. (BreakPQKEM( ) @ #b) ⇒ ⊥)"
+*/
+by sorry
+
+lemma L1_hybrid_confidentiality [reuse]:
+  all-traces
+  "∀ S R suite m #s #k.
+    ((SecretPayload( S, R, suite, m ) @ #s) ∧ (K( m ) @ #k)) ⇒
+    ((∃ #r. (RevealRecipientKey( R, suite ) @ #r) ∧ (#r < #k)) ∨
+     (∃ #c #p.
+       (((BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)) ∧ (#c < #k)) ∧
+       (#p < #k)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite m #s #k.
+  (SecretPayload( S, R, suite, m ) @ #s) ∧ (K( m ) @ #k)
+ ∧
+  (∀ #r. (RevealRecipientKey( R, suite ) @ #r) ⇒ ¬(#r < #k)) ∧
+  (∀ #c #p.
+    (BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)
+   ⇒
+    ((¬(#c < #k)) ∨ (¬(#p < #k))))"
+*/
+by sorry
+
+lemma L2_whole_body_integrity:
+  all-traces
+  "∀ S R suite sid rid hdr cnt recs ms #i.
+    (StreamOpened( S, R, suite, sid, rid, hdr, cnt, recs, ms ) @ #i) ⇒
+    (((∃ #j.
+        (StreamSealed( S, R, suite, hdr, cnt, recs, ms ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. (RevealSenderKey( S, suite ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #c #p.
+       (((BreakClassicalSig( ) @ #c) ∧ (BreakPQSig( ) @ #p)) ∧ (#c < #i)) ∧
+       (#p < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite sid rid hdr cnt recs ms #i.
+  (StreamOpened( S, R, suite, sid, rid, hdr, cnt, recs, ms ) @ #i)
+ ∧
+  (∀ #j.
+    (StreamSealed( S, R, suite, hdr, cnt, recs, ms ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealSenderKey( S, suite ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #c #p.
+    (BreakClassicalSig( ) @ #c) ∧ (BreakPQSig( ) @ #p)
+   ⇒
+    ((¬(#c < #i)) ∨ (¬(#p < #i))))"
+*/
+by sorry
+
+lemma L2b_anti_surreptitious_forwarding:
+  all-traces
+  "∀ S1 S2 R1 R2 suite su2 m #s #i.
+    ((SecretPayload( S1, R1, suite, m ) @ #s) ∧
+     (OpenedPayload( S2, R2, su2, m ) @ #i)) ⇒
+    (((((S1 = S2) ∧ (R1 = R2)) ∧ (suite = su2)) ∨
+      (∃ #r. (RevealRecipientKey( R1, suite ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #c #p.
+       (((BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)) ∧ (#c < #i)) ∧
+       (#p < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S1 S2 R1 R2 suite su2 m #s #i.
+  (SecretPayload( S1, R1, suite, m ) @ #s) ∧
+  (OpenedPayload( S2, R2, su2, m ) @ #i)
+ ∧
+  (((¬(S1 = S2)) ∨ (¬(R1 = R2)) ∨ (¬(suite = su2)))) ∧
+  (∀ #r. (RevealRecipientKey( R1, suite ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #c #p.
+    (BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)
+   ⇒
+    ((¬(#c < #i)) ∨ (¬(#p < #i))))"
+*/
+by sorry
+
+lemma L3_chunk_position_binding:
+  all-traces
+  "∀ S R S2 R2 suite su2 m idx fin #s #i.
+    ((SecretPayload( S, R, suite, m ) @ #s) ∧
+     (OpenedChunk( S2, R2, su2, m, idx, fin ) @ #i)) ⇒
+    (((∃ #j. SealedChunk( S, R, suite, m, idx, fin ) @ #j) ∨
+      (∃ #r. (RevealRecipientKey( R, suite ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #c #p.
+       (((BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)) ∧ (#c < #i)) ∧
+       (#p < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R S2 R2 suite su2 m idx fin #s #i.
+  (SecretPayload( S, R, suite, m ) @ #s) ∧
+  (OpenedChunk( S2, R2, su2, m, idx, fin ) @ #i)
+ ∧
+  (∀ #j. (SealedChunk( S, R, suite, m, idx, fin ) @ #j) ⇒ ⊥) ∧
+  (∀ #r. (RevealRecipientKey( R, suite ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #c #p.
+    (BreakClassicalKEM( ) @ #c) ∧ (BreakPQKEM( ) @ #p)
+   ⇒
+    ((¬(#c < #i)) ∨ (¬(#p < #i))))"
+*/
+by sorry
+
+lemma L5_no_suite_resurrection_live:
+  all-traces
+  "∀ S R suite sid rid hdr cnt recs body #r #i.
+    ((RetireSuite( R, suite ) @ #r) ∧
+     (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body
+      ) @ #i)) ⇒
+    (#i < #r)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite sid rid hdr cnt recs body #r #i.
+  (RetireSuite( R, suite ) @ #r) ∧
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i)
+ ∧
+  ¬(#i < #r)"
+*/
+by sorry
+
+lemma L6_revoked_sender_key_rejected:
+  all-traces
+  "∀ S R suite sid rid hdr cnt recs body #rv #i.
+    ((RevokeKey( R, sid ) @ #rv) ∧
+     (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body
+      ) @ #i)) ⇒
+    (#i < #rv)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite sid rid hdr cnt recs body #rv #i.
+  (RevokeKey( R, sid ) @ #rv) ∧
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i)
+ ∧
+  ¬(#i < #rv)"
+*/
+by sorry
+
+lemma L7_revoked_recipient_key_rejected:
+  all-traces
+  "∀ S R suite sid rid hdr cnt recs body #rv #i.
+    ((RevokeKey( R, rid ) @ #rv) ∧
+     (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body
+      ) @ #i)) ⇒
+    (#i < #rv)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S R suite sid rid hdr cnt recs body #rv #i.
+  (RevokeKey( R, rid ) @ #rv) ∧
+  (VerifiedStreamSig( S, R, suite, sid, rid, hdr, cnt, recs, body ) @ #i)
+ ∧
+  ¬(#i < #rv)"
+*/
+by sorry
+
+/* All well-formedness checks were successful. */
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /work/pqenv_v2_hardened.spthy
+
+  helper_sender_sk_pq_secrecy (all-traces): analysis incomplete (1 steps)
+  helper_sender_sk_cl_secrecy (all-traces): analysis incomplete (1 steps)
+  helper_recip_sk_pq_secrecy (all-traces): analysis incomplete (1 steps)
+  helper_recip_sk_cl_secrecy (all-traces): analysis incomplete (1 steps)
+  helper_pq_sig_origin (all-traces): analysis incomplete (1 steps)
+  helper_cl_sig_origin (all-traces): analysis incomplete (1 steps)
+  helper_sig_auth (all-traces): analysis incomplete (1 steps)
+  helper_aead_binds_parties (all-traces): analysis incomplete (1 steps)
+  L0a_reachable_one_chunk (exists-trace): analysis incomplete (1 steps)
+  L0b_reachable_two_chunks (exists-trace): analysis incomplete (1 steps)
+  L0c_post_facto_compromise_reachable (exists-trace): analysis incomplete (1 steps)
+  L5s_retire_after_verify_reachable (exists-trace): verified (20 steps)
+  L6s_revoke_sender_after_verify_reachable (exists-trace): analysis incomplete (1 steps)
+  L7s_revoke_recipient_after_verify_reachable (exists-trace): analysis incomplete (1 steps)
+  L1_hybrid_confidentiality (all-traces): analysis incomplete (1 steps)
+  L2_whole_body_integrity (all-traces): analysis incomplete (1 steps)
+  L2b_anti_surreptitious_forwarding (all-traces): analysis incomplete (1 steps)
+  L3_chunk_position_binding (all-traces): analysis incomplete (1 steps)
+  L5_no_suite_resurrection_live (all-traces): analysis incomplete (1 steps)
+  L6_revoked_sender_key_rejected (all-traces): analysis incomplete (1 steps)
+  L7_revoked_recipient_key_rejected (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
+--- end of tamarin output ---
+EXIT_CODE=0
+run_status: COMPLETED
+end_utc: 2026-12-21T22:23:32Z
+wall_clock_s: 24

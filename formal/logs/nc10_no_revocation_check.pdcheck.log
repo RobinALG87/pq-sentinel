@@ -1,0 +1,16 @@
+Run set 2026-12-21 (probe runner) - partial-deconstruction probe, written by pd_one.sh
+model_file: nc10_no_revocation_check.spthy
+model_sha256: b592c96d6d9f21a9fe154cef4bed633737f95bf6aee1ad01c296789ebc92dd15
+container: tam_pd_nc10_no_revo
+start_utc: 2026-12-21T22:46:43Z
+command: docker run --rm --name tam_pd_nc10_no_revo -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" -v "<local-path>\run\pd:/pd:ro" --cpus=4 --entrypoint /bin/sh infsec/tamarin-prover:latest /pd/pdcheck2.sh nc10_no_revocation_check.spthy
+method: tamarin-prover interactive on the file, then GET /thy/trace/1/overview/help; the Raw/Refined sources lines state whether deconstructions are complete
+--- probe output follows ---
+theory_file=nc10_no_revocation_check.spthy
+Raw sources (22 cases, deconstructions complete) 
+Refined sources (22 cases, deconstructions complete) 
+--- end of probe output ---
+EXIT_CODE=0
+run_status: COMPLETED
+end_utc: 2026-12-21T22:46:52Z
+wall_clock_s: 9

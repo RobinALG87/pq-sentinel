@@ -1,0 +1,520 @@
+/*
+ * Status: symbolic Tamarin 1.4.1 model; results and logs in formal/PROOF_REPORT.md
+ * section 3.1. Supersedes an earlier draft of this file (sha256 a8a44092...), whose
+ * L6/L7 were vacuous (a revoked key id could never equal a real key id) and whose
+ * chunk count was attacker-supplied.
+ *
+ * pqenv_v2_hardened - symbolic model of the hardened PQEV2 streaming construction
+ * (pqenv/stream.py seal_stream/open_stream) for HYBRID suites only. The PQ-only suite
+ * 0x0003 is modelled separately in pqenv_v2_suite_class.spthy.
+ *
+ * Construction modelled:
+ *   - ONE hybrid KEM header per stream: suite, sender_id, recipient_id, msg_id,
+ *     issued_at, expires_at, chunk_size, context, ct_pq, ct_cl.
+ *   - k_base = kdf(ss_pq, ss_cl, pk_pq, ct_pq, pk_cl, ct_cl, sender_id, recipient_id,
+ *     header_hash) (combiner.py; the suite id and the KDF domain enter via header_hash
+ *     and are not separate kdf arguments here - abstraction).
+ *   - Per-chunk record <idx, is_final, ct>. The code derives the chunk nonce from
+ *     (base_nonce, idx, is_final) and uses AAD = header_hash || idx || is_final; the model
+ *     uses a per-chunk key h(<'chunk_key', k_base, idx, fin>) and places
+ *     <header_hash, idx, fin> inside the encrypted term (standard AEAD abstraction).
+ *   - chunk_count is NOT a wire field in the code: the scanner derives it from the
+ *     sequential chunk_idx values and the single terminating is_final=1 record
+ *     (stream.py scan). The model therefore has one verify/open rule per stream SHAPE
+ *     (1 chunk, 2 chunks); the count constant ('c1' / 'c2') inside body_digest is
+ *     determined by the shape and is never attacker-supplied.
+ *   - ONE whole-body signature pair over body_digest = h(<hdr, count, records>):
+ *       code: sig_pq = ML-DSA.Sign(sk, body_digest, ctx = b"pqenv-v2-stream:" + u16(suite))
+ *       model: sign_pq(body_digest, <'pqenv_v2_stream', Suite>, sk)
+ *       code: sig_cl = Classical.Sign(sk, b"pqenv-v2-stream:" + u16(suite) + body_digest)
+ *       model: sign_cl(<'pqenv_v2_stream', Suite, body_digest>, sk)
+ *     (Ed25519/Ed448/ECDSA take no context, so sign_cl has no context argument.)
+ *   - open_stream ordering: policy checks (retired suite, revoked sender/recipient key)
+ *     and BOTH signatures are checked in the verify rule; the open rule (decapsulation
+ *     and per-chunk decryption) can only consume the fact the verify rule produces.
+ *
+ * Suites: a hybrid suite is the term <'hyb', $Sid>. Every lemma in this file is about
+ * hybrid suites only.
+ *
+ * Adversary: Dolev-Yao network; may reveal any party's long-term keys
+ * (Reveal_* rules); may break the classical or the PQ family of KEM or signature
+ * globally (Break_* rules, modelling a future cryptanalytic break of that family);
+ * chooses which key ids get revoked and which suites get retired (In(...) in the
+ * admin rules, i.e. an attacker-controlled policy oracle), and chooses the public
+ * header fields issued_at, expires_at, chunk_size, context.
+ *
+ * NOT modelled (abstractions; see PROOF_REPORT.md):
+ *   - the clock comparison for live expiry and issued_at (code-tested only);
+ *   - archive_read mode, parser byte bounds, .pqtmp atomic writes, seal-side policy;
+ *   - streams with more than 2 chunks (shapes 1 and 2 only);
+ *   - KEM binding is IDEAL (ciphertext determines key and shared secret); no
+ *     weak-binding ML-KEM model (open work);
+ *   - PQEV2 admission (unimplemented in code, fail-closed);
+ *   - cross-protocol use of the same keys in PQEV1 / policy signing.
+ */
+
+theory pqenv_v2_hardened
+begin
+
+builtins: symmetric-encryption, hashing
+
+functions:
+  kem_pk/1,
+  kem_enc_ct/2,
+  kem_enc_ss/2,
+  kem_dec/2,
+  sig_pk/1,
+  sign_pq/3,
+  verify_pq/4,
+  sign_cl/2,
+  verify_cl/3,
+  kdf/9,
+  true/0
+
+equations:
+  kem_dec(kem_enc_ct(kem_pk(sk), r), sk) = kem_enc_ss(kem_pk(sk), r),
+  verify_pq(sign_pq(m, ctx, sk), m, ctx, sig_pk(sk)) = true,
+  verify_cl(sign_cl(m, sk), m, sig_pk(sk)) = true
+
+/* ---------------- Key registration (hybrid suites) ---------------- */
+
+rule Register_Sender_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ SenderKeyGen($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]->
+  [ !SenderSignKey($S, <'hyb', $Sid>, ~sk_pq, ~sk_cl)
+  , !SenderPubKey($S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl))
+  , Out(<$S, <'hyb', $Sid>, sig_pk(~sk_pq), sig_pk(~sk_cl)>) ]
+
+rule Register_Recipient_Key:
+  [ Fr(~sk_pq), Fr(~sk_cl) ]
+  --[ RecipientKeyGen($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl) ]->
+  [ !RecipientEncKey($R, <'hyb', $Sid>, ~sk_pq, ~sk_cl)
+  , !RecipientPubKey($R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl))
+  , Out(<$R, <'hyb', $Sid>, kem_pk(~sk_pq), kem_pk(~sk_cl)>) ]
+
+/* ---------------- Policy changes (attacker-controlled oracle) ----------------
+ * The revoked key id is a message variable bound by In(), so any real key id
+ * h(<'keyid', ...>) can be revoked. (An earlier draft used a pub-sorted `$key_id`,
+ * which can never equal a hash term and made L6/L7 vacuous.) */
+
+rule Admin_Retire_Suite:
+  [ In(suite) ]
+  --[ RetireSuite($R, suite) ]->
+  [ ]
+
+rule Admin_Revoke_Key:
+  [ In(key_id) ]
+  --[ RevokeKey($R, key_id) ]->
+  [ ]
+
+/* ---------------- Compromise rules ---------------- */
+
+rule Reveal_Sender_SignKey:
+  [ !SenderSignKey($S, suite, ~sk_pq, ~sk_cl) ]
+  --[ RevealSenderKey($S, suite) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Reveal_Recipient_EncKey:
+  [ !RecipientEncKey($R, suite, ~sk_pq, ~sk_cl) ]
+  --[ RevealRecipientKey($R, suite) ]->
+  [ Out(<~sk_pq, ~sk_cl>) ]
+
+rule Break_Classical_KEM:
+  [ !RecipientEncKey($R, suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalKEM() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_KEM:
+  [ !RecipientEncKey($R, suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQKEM() ]->
+  [ Out(~sk_pq) ]
+
+rule Break_Classical_Sig:
+  [ !SenderSignKey($S, suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakClassicalSig() ]->
+  [ Out(~sk_cl) ]
+
+rule Break_PQ_Sig:
+  [ !SenderSignKey($S, suite, ~sk_pq, ~sk_cl) ]
+  --[ BreakPQSig() ]->
+  [ Out(~sk_pq) ]
+
+/* ---------------- Seal: 1-chunk stream ---------------- */
+
+rule Sender_Seal_Stream_1:
+  let
+    suite = <'hyb', $Sid>
+    pk_s_pq = sig_pk(~sk_s_pq)
+    pk_s_cl = sig_pk(~sk_s_cl)
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    ss_pq = kem_enc_ss(pk_r_pq, ~r_pq)
+    ct_cl = kem_enc_ct(pk_r_cl, ~r_cl)
+    ss_cl = kem_enc_ss(pk_r_cl, ~r_cl)
+    hdr = <'PQEV2', suite, sender_id, recip_id, ~msg_id, $Iat, $Exp, $Csz, $Ctx, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    k_base = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_0 = senc(<~m0, hdr_h, 'i0', 'f1'>, h(<'chunk_key', k_base, 'i0', 'f1'>))
+    recs = <'i0', 'f1', ct_0>
+    body = h(<hdr, 'c1', recs>)
+    sig_pq = sign_pq(body, <'pqenv_v2_stream', suite>, ~sk_s_pq)
+    sig_cl = sign_cl(<'pqenv_v2_stream', suite, body>, ~sk_s_cl)
+  in
+  [ !SenderSignKey($S, suite, ~sk_s_pq, ~sk_s_cl)
+  , !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , Fr(~r_pq), Fr(~r_cl), Fr(~msg_id), Fr(~m0) ]
+  --[ SecretPayload($S, $R, suite, ~m0)
+    , SealedFor($S, $R, suite, sender_id, recip_id, ~m0)
+    , SealedChunk($S, $R, suite, ~m0, 'i0', 'f1')
+    , SignedStreamBody($S, suite, body)
+    , StreamSealed($S, $R, suite, hdr, 'c1', recs, ~m0) ]->
+  [ Out(<hdr, recs, sig_pq, sig_cl>) ]
+
+/* ---------------- Seal: 2-chunk stream ---------------- */
+
+rule Sender_Seal_Stream_2:
+  let
+    suite = <'hyb', $Sid>
+    pk_s_pq = sig_pk(~sk_s_pq)
+    pk_s_cl = sig_pk(~sk_s_cl)
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    ct_pq = kem_enc_ct(pk_r_pq, ~r_pq)
+    ss_pq = kem_enc_ss(pk_r_pq, ~r_pq)
+    ct_cl = kem_enc_ct(pk_r_cl, ~r_cl)
+    ss_cl = kem_enc_ss(pk_r_cl, ~r_cl)
+    hdr = <'PQEV2', suite, sender_id, recip_id, ~msg_id, $Iat, $Exp, $Csz, $Ctx, ct_pq, ct_cl>
+    hdr_h = h(hdr)
+    k_base = kdf(ss_pq, ss_cl, pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_0 = senc(<~m0, hdr_h, 'i0', 'f0'>, h(<'chunk_key', k_base, 'i0', 'f0'>))
+    ct_1 = senc(<~m1, hdr_h, 'i1', 'f1'>, h(<'chunk_key', k_base, 'i1', 'f1'>))
+    recs = <<'i0', 'f0', ct_0>, <'i1', 'f1', ct_1>>
+    body = h(<hdr, 'c2', recs>)
+    sig_pq = sign_pq(body, <'pqenv_v2_stream', suite>, ~sk_s_pq)
+    sig_cl = sign_cl(<'pqenv_v2_stream', suite, body>, ~sk_s_cl)
+  in
+  [ !SenderSignKey($S, suite, ~sk_s_pq, ~sk_s_cl)
+  , !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , Fr(~r_pq), Fr(~r_cl), Fr(~msg_id), Fr(~m0), Fr(~m1) ]
+  --[ SecretPayload($S, $R, suite, ~m0)
+    , SecretPayload($S, $R, suite, ~m1)
+    , SealedFor($S, $R, suite, sender_id, recip_id, ~m0)
+    , SealedFor($S, $R, suite, sender_id, recip_id, ~m1)
+    , SealedChunk($S, $R, suite, ~m0, 'i0', 'f0')
+    , SealedChunk($S, $R, suite, ~m1, 'i1', 'f1')
+    , SignedStreamBody($S, suite, body)
+    , StreamSealed($S, $R, suite, hdr, 'c2', recs, <~m0, ~m1>) ]->
+  [ Out(<hdr, recs, sig_pq, sig_cl>) ]
+
+/* ---------------- Verify (open_stream steps 1-4), one rule per shape ----------------
+ * Policy gates (suite not retired, sender key not revoked, recipient key not revoked)
+ * and BOTH signatures over the recomputed body digest. The count constant comes from
+ * the record shape, exactly as the code's scanner derives it. */
+
+rule Recipient_Verify_Stream_1:
+  let
+    suite = <'hyb', $Sid>
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    hdr = <'PQEV2', suite, sender_id, recip_id, msg_id, iat, exp, csz, ctx, ct_pq, ct_cl>
+    recs = <'i0', 'f1', ct_0>
+    body = h(<hdr, 'c1', recs>)
+  in
+  [ !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , !SenderPubKey($S, suite, pk_s_pq, pk_s_cl)
+  , In(<hdr, recs, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, body, <'pqenv_v2_stream', suite>, pk_s_pq), true)
+    , Eq(verify_cl(sig_cl, <'pqenv_v2_stream', suite, body>, pk_s_cl), true)
+    , CheckNotRetired($R, suite)
+    , CheckKeyNotRevoked($R, sender_id)
+    , CheckKeyNotRevoked($R, recip_id)
+    , VerifiedStreamSig($S, $R, suite, sender_id, recip_id, hdr, 'c1', recs, body) ]->
+  [ VerifiedStream1($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, h(hdr), hdr, ct_0) ]
+
+rule Recipient_Verify_Stream_2:
+  let
+    suite = <'hyb', $Sid>
+    sender_id = h(<'keyid', suite, 'sign', pk_s_pq, pk_s_cl>)
+    recip_id = h(<'keyid', suite, 'enc', pk_r_pq, pk_r_cl>)
+    hdr = <'PQEV2', suite, sender_id, recip_id, msg_id, iat, exp, csz, ctx, ct_pq, ct_cl>
+    recs = <<'i0', 'f0', ct_0>, <'i1', 'f1', ct_1>>
+    body = h(<hdr, 'c2', recs>)
+  in
+  [ !RecipientPubKey($R, suite, pk_r_pq, pk_r_cl)
+  , !SenderPubKey($S, suite, pk_s_pq, pk_s_cl)
+  , In(<hdr, recs, sig_pq, sig_cl>) ]
+  --[ Eq(verify_pq(sig_pq, body, <'pqenv_v2_stream', suite>, pk_s_pq), true)
+    , Eq(verify_cl(sig_cl, <'pqenv_v2_stream', suite, body>, pk_s_cl), true)
+    , CheckNotRetired($R, suite)
+    , CheckKeyNotRevoked($R, sender_id)
+    , CheckKeyNotRevoked($R, recip_id)
+    , VerifiedStreamSig($S, $R, suite, sender_id, recip_id, hdr, 'c2', recs, body) ]->
+  [ VerifiedStream2($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, h(hdr), hdr, ct_0, ct_1) ]
+
+/* ---------------- Open (live): decapsulate only after verification ---------------- */
+
+rule Recipient_Open_Stream_1:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    pk_r_cl = kem_pk(~sk_r_cl)
+    k_base = kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_0 = senc(<m0, hdr_h, 'i0', 'f1'>, h(<'chunk_key', k_base, 'i0', 'f1'>))
+  in
+  [ !RecipientEncKey($R, suite, ~sk_r_pq, ~sk_r_cl)
+  , VerifiedStream1($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, hdr, ct_0) ]
+  --[ OpenedChunk($S, $R, suite, m0, 'i0', 'f1')
+    , OpenedPayload($S, $R, suite, m0)
+    , StreamOpened($S, $R, suite, sender_id, recip_id, hdr, 'c1', <'i0', 'f1', ct_0>, m0) ]->
+  [ ]
+
+rule Recipient_Open_Stream_2:
+  let
+    pk_r_pq = kem_pk(~sk_r_pq)
+    pk_r_cl = kem_pk(~sk_r_cl)
+    k_base = kdf(kem_dec(ct_pq, ~sk_r_pq), kem_dec(ct_cl, ~sk_r_cl), pk_r_pq, ct_pq, pk_r_cl, ct_cl, sender_id, recip_id, hdr_h)
+    ct_0 = senc(<m0, hdr_h, 'i0', 'f0'>, h(<'chunk_key', k_base, 'i0', 'f0'>))
+    ct_1 = senc(<m1, hdr_h, 'i1', 'f1'>, h(<'chunk_key', k_base, 'i1', 'f1'>))
+  in
+  [ !RecipientEncKey($R, suite, ~sk_r_pq, ~sk_r_cl)
+  , VerifiedStream2($S, $R, suite, sender_id, recip_id, pk_r_pq, pk_r_cl, ct_pq, ct_cl, hdr_h, hdr, ct_0, ct_1) ]
+  --[ OpenedChunk($S, $R, suite, m0, 'i0', 'f0')
+    , OpenedChunk($S, $R, suite, m1, 'i1', 'f1')
+    , OpenedPayload($S, $R, suite, m0)
+    , OpenedPayload($S, $R, suite, m1)
+    , StreamOpened($S, $R, suite, sender_id, recip_id, hdr, 'c2', <<'i0', 'f0', ct_0>, <'i1', 'f1', ct_1>>, <m0, m1>) ]->
+  [ ]
+
+/* ---------------- Restrictions ---------------- */
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+restriction Enforce_Suite_Not_Retired:
+  "All R suite #i.
+     CheckNotRetired(R, suite) @ #i
+   ==> not(Ex #r. RetireSuite(R, suite) @ #r & #r < #i)"
+
+restriction Enforce_Key_Not_Revoked:
+  "All R key_id #i.
+     CheckKeyNotRevoked(R, key_id) @ #i
+   ==> not(Ex #rv. RevokeKey(R, key_id) @ #rv & #rv < #i)"
+
+/* ---------------- Helper lemmas ---------------- */
+
+lemma helper_sender_sk_pq_secrecy [reuse]:
+  "All S suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> (Ex #r. RevealSenderKey(S, suite) @ #r & #r < #k)
+     | (Ex #p. BreakPQSig() @ #p & #p < #k)"
+
+lemma helper_sender_sk_cl_secrecy [reuse]:
+  "All S suite sk_pq sk_cl #g #k.
+     SenderKeyGen(S, suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> (Ex #r. RevealSenderKey(S, suite) @ #r & #r < #k)
+     | (Ex #c. BreakClassicalSig() @ #c & #c < #k)"
+
+lemma helper_recip_sk_pq_secrecy [reuse]:
+  "All R suite sk_pq sk_cl #g #k.
+     RecipientKeyGen(R, suite, sk_pq, sk_cl) @ #g & K(sk_pq) @ #k
+   ==> (Ex #r. RevealRecipientKey(R, suite) @ #r & #r < #k)
+     | (Ex #p. BreakPQKEM() @ #p & #p < #k)"
+
+lemma helper_recip_sk_cl_secrecy [reuse]:
+  "All R suite sk_pq sk_cl #g #k.
+     RecipientKeyGen(R, suite, sk_pq, sk_cl) @ #g & K(sk_cl) @ #k
+   ==> (Ex #r. RevealRecipientKey(R, suite) @ #r & #r < #k)
+     | (Ex #c. BreakClassicalKEM() @ #c & #c < #k)"
+
+/* Signature origin, one family at a time (split for proof-search cost; their
+ * conjunction is helper_sig_auth below). */
+lemma helper_pq_sig_origin [reuse]:
+  "All S R suite sid rid hdr cnt recs body #i.
+     VerifiedStreamSig(S, R, suite, sid, rid, hdr, cnt, recs, body) @ #i
+   ==> (Ex #j. SignedStreamBody(S, suite, body) @ #j & #j < #i)
+     | (Ex #r. RevealSenderKey(S, suite) @ #r & #r < #i)
+     | (Ex #p. BreakPQSig() @ #p & #p < #i)"
+
+lemma helper_cl_sig_origin [reuse]:
+  "All S R suite sid rid hdr cnt recs body #i.
+     VerifiedStreamSig(S, R, suite, sid, rid, hdr, cnt, recs, body) @ #i
+   ==> (Ex #j. SignedStreamBody(S, suite, body) @ #j & #j < #i)
+     | (Ex #r. RevealSenderKey(S, suite) @ #r & #r < #i)
+     | (Ex #c. BreakClassicalSig() @ #c & #c < #i)"
+
+lemma helper_sig_auth [reuse]:
+  "All S R suite sid rid hdr cnt recs body #i.
+     VerifiedStreamSig(S, R, suite, sid, rid, hdr, cnt, recs, body) @ #i
+   ==> (Ex #j. SignedStreamBody(S, suite, body) @ #j & #j < #i)
+     | (Ex #r. RevealSenderKey(S, suite) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalSig() @ #c & BreakPQSig() @ #p & #c < #i & #p < #i)"
+
+lemma helper_aead_binds_parties [reuse]:
+  "All S1 R1 suite m sid2 rid2 hdr2 idx2 fin2 k_pq k_cl pk_pq ct_pq pk_cl ct_cl #s #k.
+     SecretPayload(S1, R1, suite, m) @ #s
+   & K(senc(<m, hdr2, idx2, fin2>, h(<'chunk_key', kdf(k_pq, k_cl, pk_pq, ct_pq, pk_cl, ct_cl, sid2, rid2, hdr2), idx2, fin2>))) @ #k
+   ==> (Ex #j. SealedFor(S1, R1, suite, sid2, rid2, m) @ #j & #j < #k)
+     | (Ex #r. RevealRecipientKey(R1, suite) @ #r & #r < #k)
+     | (Ex #c #p. BreakClassicalKEM() @ #c & BreakPQKEM() @ #p & #c < #k & #p < #k)"
+
+/* ---------------- Executability (anti-vacuity) lemmas ---------------- */
+
+/* L0a/L0b: honest seal -> verify -> open is reachable for BOTH stream shapes with no
+ * compromise and no policy event. */
+lemma L0a_reachable_one_chunk:
+  exists-trace
+  "Ex S R suite sid rid hdr recs body m0 #v #o.
+     VerifiedStreamSig(S, R, suite, sid, rid, hdr, 'c1', recs, body) @ #v
+   & StreamOpened(S, R, suite, sid, rid, hdr, 'c1', recs, m0) @ #o
+   & (Ex #s. StreamSealed(S, R, suite, hdr, 'c1', recs, m0) @ #s & #s < #v)
+   & not(Ex S2 su #r. RevealSenderKey(S2, su) @ #r)
+   & not(Ex R2 su #r. RevealRecipientKey(R2, su) @ #r)
+   & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQSig() @ #b)
+   & not(Ex #b. BreakClassicalKEM() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b)"
+
+lemma L0b_reachable_two_chunks:
+  exists-trace
+  "Ex S R suite sid rid hdr recs body ms #v #o.
+     VerifiedStreamSig(S, R, suite, sid, rid, hdr, 'c2', recs, body) @ #v
+   & StreamOpened(S, R, suite, sid, rid, hdr, 'c2', recs, ms) @ #o
+   & (Ex #s. StreamSealed(S, R, suite, hdr, 'c2', recs, ms) @ #s & #s < #v)
+   & not(Ex S2 su #r. RevealSenderKey(S2, su) @ #r)
+   & not(Ex R2 su #r. RevealRecipientKey(R2, su) @ #r)
+   & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQSig() @ #b)
+   & not(Ex #b. BreakClassicalKEM() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b)"
+
+/* L0c: both long-term keys revealed strictly after the open (post-facto compromise). */
+lemma L0c_post_facto_compromise_reachable:
+  exists-trace
+  "Ex S R suite sid rid hdr recs body m0 #v #o #rs #rr.
+     VerifiedStreamSig(S, R, suite, sid, rid, hdr, 'c1', recs, body) @ #v
+   & StreamOpened(S, R, suite, sid, rid, hdr, 'c1', recs, m0) @ #o
+   & RevealSenderKey(S, suite) @ #rs
+   & RevealRecipientKey(R, suite) @ #rr
+   & #o < #rs & #o < #rr
+   & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQSig() @ #b)
+   & not(Ex #b. BreakClassicalKEM() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b)"
+
+/* L5s/L6s/L7s: the antecedents of L5/L6/L7 are jointly satisfiable with HONEST keys:
+ * an honestly sealed one-chunk stream is verified (no key reveal, no family break)
+ * and afterwards the suite is retired / the sender's REAL key id (computed from its
+ * generated keys) is revoked / the recipient's REAL key id is revoked. These make L5/L6/L7 non-vacuous (with the earlier pub-sorted key id,
+ * L6s/L7s were unprovable). */
+lemma L5s_retire_after_verify_reachable:
+  exists-trace
+  "Ex S R suite sid rid hdr recs body m0 #s #i #r.
+     StreamSealed(S, R, suite, hdr, 'c1', recs, m0) @ #s
+   & VerifiedStreamSig(S, R, suite, sid, rid, hdr, 'c1', recs, body) @ #i
+   & RetireSuite(R, suite) @ #r & #s < #i & #i < #r
+   & not(Ex S2 su #x. RevealSenderKey(S2, su) @ #x)
+   & not(Ex R2 su #x. RevealRecipientKey(R2, su) @ #x)
+   & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQSig() @ #b)
+   & not(Ex #b. BreakClassicalKEM() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b)"
+
+lemma L6s_revoke_sender_after_verify_reachable:
+  exists-trace
+  "Ex S R suite sid rid hdr recs body m0 sk_pq sk_cl #g #s #i #rv.
+     SenderKeyGen(S, suite, sk_pq, sk_cl) @ #g
+   & sid = h(<'keyid', suite, 'sign', sig_pk(sk_pq), sig_pk(sk_cl)>)
+   & StreamSealed(S, R, suite, hdr, 'c1', recs, m0) @ #s
+   & VerifiedStreamSig(S, R, suite, sid, rid, hdr, 'c1', recs, body) @ #i
+   & RevokeKey(R, sid) @ #rv & #s < #i & #i < #rv
+   & not(Ex S2 su #x. RevealSenderKey(S2, su) @ #x)
+   & not(Ex R2 su #x. RevealRecipientKey(R2, su) @ #x)
+   & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQSig() @ #b)
+   & not(Ex #b. BreakClassicalKEM() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b)"
+
+lemma L7s_revoke_recipient_after_verify_reachable:
+  exists-trace
+  "Ex S R suite sid rid hdr recs body m0 sk_pq sk_cl #g #s #i #rv.
+     RecipientKeyGen(R, suite, sk_pq, sk_cl) @ #g
+   & rid = h(<'keyid', suite, 'enc', kem_pk(sk_pq), kem_pk(sk_cl)>)
+   & StreamSealed(S, R, suite, hdr, 'c1', recs, m0) @ #s
+   & VerifiedStreamSig(S, R, suite, sid, rid, hdr, 'c1', recs, body) @ #i
+   & RevokeKey(R, rid) @ #rv & #s < #i & #i < #rv
+   & not(Ex S2 su #x. RevealSenderKey(S2, su) @ #x)
+   & not(Ex R2 su #x. RevealRecipientKey(R2, su) @ #x)
+   & not(Ex #b. BreakClassicalSig() @ #b)
+   & not(Ex #b. BreakPQSig() @ #b)
+   & not(Ex #b. BreakClassicalKEM() @ #b)
+   & not(Ex #b. BreakPQKEM() @ #b)"
+
+/* ---------------- Security lemmas ---------------- */
+
+/* L1: hybrid confidentiality: a sealed chunk plaintext stays secret unless the
+ * recipient key is revealed or BOTH KEM families are broken. */
+lemma L1_hybrid_confidentiality [reuse]:
+  "All S R suite m #s #k.
+     SecretPayload(S, R, suite, m) @ #s & K(m) @ #k
+   ==> (Ex #r. RevealRecipientKey(R, suite) @ #r & #r < #k)
+     | (Ex #c #p. BreakClassicalKEM() @ #c & BreakPQKEM() @ #p & #c < #k & #p < #k)"
+
+/* L2: whole-body integrity: an opened stream (header incl. msg_id/issued_at/
+ * expires_at/context, chunk count, records, plaintexts) is term-identical to one
+ * sealed by the claimed sender for the claimed recipient, unless the sender key is
+ * revealed or BOTH signature families are broken. Covers header tamper, chunk
+ * reordering, truncation/extension (shape change) and record tamper. */
+lemma L2_whole_body_integrity:
+  "All S R suite sid rid hdr cnt recs ms #i.
+     StreamOpened(S, R, suite, sid, rid, hdr, cnt, recs, ms) @ #i
+   ==> (Ex #j. StreamSealed(S, R, suite, hdr, cnt, recs, ms) @ #j & #j < #i)
+     | (Ex #r. RevealSenderKey(S, suite) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalSig() @ #c & BreakPQSig() @ #p & #c < #i & #p < #i)"
+
+/* L2b: anti-surreptitious-forwarding: a plaintext opened under (S2, R2) was sealed by
+ * S2 for R2 (sender_id/recipient_id are bound in header, KDF and chunk AEAD). */
+lemma L2b_anti_surreptitious_forwarding:
+  "All S1 S2 R1 R2 suite su2 m #s #i.
+     SecretPayload(S1, R1, suite, m) @ #s
+   & OpenedPayload(S2, R2, su2, m) @ #i
+   ==> (S1 = S2 & R1 = R2 & suite = su2)
+     | (Ex #r. RevealRecipientKey(R1, suite) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalKEM() @ #c & BreakPQKEM() @ #p & #c < #i & #p < #i)"
+
+/* L3: chunk position/finality binding WITHOUT any signature assumption: an honestly
+ * sealed chunk plaintext is only ever opened at the index and is_final value it was
+ * sealed with, even if the sender's signing keys are compromised. This is the
+ * AEAD-level protection against truncation (re-flagging a non-final chunk as final),
+ * extension and reordering. Negative control: nc15_no_final_flag_binding.spthy. */
+lemma L3_chunk_position_binding:
+  "All S R S2 R2 suite su2 m idx fin #s #i.
+     SecretPayload(S, R, suite, m) @ #s
+   & OpenedChunk(S2, R2, su2, m, idx, fin) @ #i
+   ==> (Ex #j. SealedChunk(S, R, suite, m, idx, fin) @ #j)
+     | (Ex #r. RevealRecipientKey(R, suite) @ #r & #r < #i)
+     | (Ex #c #p. BreakClassicalKEM() @ #c & BreakPQKEM() @ #p & #c < #i & #p < #i)"
+
+/* L5: no live suite resurrection: no stream is verified on a route after that route
+ * retired the suite. Sanity: L5s. Negative control: none new (pre-hardening NC3
+ * covers the same guard in pqenv_v1). */
+lemma L5_no_suite_resurrection_live:
+  "All S R suite sid rid hdr cnt recs body #r #i.
+     RetireSuite(R, suite) @ #r
+   & VerifiedStreamSig(S, R, suite, sid, rid, hdr, cnt, recs, body) @ #i
+   ==> #i < #r"
+
+/* L6/L7: a revoked sender / recipient key id is rejected at open, before any
+ * decapsulation. Sanity: L6s/L7s. Negative control: nc10_no_revocation_check.spthy. */
+lemma L6_revoked_sender_key_rejected:
+  "All S R suite sid rid hdr cnt recs body #rv #i.
+     RevokeKey(R, sid) @ #rv
+   & VerifiedStreamSig(S, R, suite, sid, rid, hdr, cnt, recs, body) @ #i
+   ==> #i < #rv"
+
+lemma L7_revoked_recipient_key_rejected:
+  "All S R suite sid rid hdr cnt recs body #rv #i.
+     RevokeKey(R, rid) @ #rv
+   & VerifiedStreamSig(S, R, suite, sid, rid, hdr, cnt, recs, body) @ #i
+   ==> #i < #rv"
+
+end

@@ -1,0 +1,151 @@
+Comment-scrub equivalence check for formal/*.spthy - run set 2026-12-22
+purpose: the released model files differ from the files the Tamarin runs were made on only in
+  comments (attribution and internal ids removed). This log records, per file, that the edit
+  did not change the model.
+method A (token stream): remove '//' line comments and '/* ... */' block comments (each replaced by
+  one space; single-quoted public names scanned as atoms), split on whitespace, compare the token
+  sequences of the old and new file. Result IDENTICAL means equal sequences.
+method B (Tamarin parse): docker run --rm --name tam_scrub_<old|new>_<n> --cpus=2 -e LC_ALL=C.UTF-8
+  -v "<dir>:/work:ro" infsec/tamarin-prover:latest /work/<file>.spthy  (no --prove; the tool parses,
+  checks wellformedness and prints the theory with 'by sorry' proofs). <dir> is a copy of the
+  pre-edit files for 'old' and <formal-dir> for 'new', so the printed path /work/<file> is the same.
+  The complete stdout+stderr of old and new is compared byte for byte (no line filtered); a second
+  comparison with comment, path and timing lines removed gives the same result.
+image: infsec/tamarin-prover:latest sha256:0f12cf1fa0f28552de44ffa8f0ad3e4879de21c7e8cb9d8a878ce376d8c41ef4 (tamarin-prover 1.4.1, Maude 2.7.1)
+per file: old_sha256 = pre-edit file (the sha256 the results in PROOF_REPORT.md belong to);
+  new_sha256 = released file; then the method A and method B results and the verdict.
+
+file: nc10_no_revocation_check.spthy
+  old_sha256: b592c96d6d9f21a9fe154cef4bed633737f95bf6aee1ad01c296789ebc92dd15
+  new_sha256: bac0fed072e9f5c920937079223570a097b9dea851970d82ecfd258594b20c4a
+  method A: IDENTICAL (1072 tokens old, 1072 new; stripped-stream sha256 1fa160a6fcdab78273381d8402355549508a7369d61485b9c8012733ea3d7964)
+  method B: IDENTICAL (output sha256 old d8a090c7f418df92fa9e3f7bd4bd3b77e690715be80f3890a291ab824c5b2da9, new d8a090c7f418df92fa9e3f7bd4bd3b77e690715be80f3890a291ab824c5b2da9; 1399 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc11_no_classical_sig_check.spthy
+  old_sha256: 7c3ec931ecffdba8b0ac97eef7957d2be9b20f2b7d72faa6cc7504af39da45ff
+  new_sha256: 16d045093664d6f15d944fba4741eb1c974503cb03fd2dc4cb69608ff5f816cb
+  method A: IDENTICAL (896 tokens old, 896 new; stripped-stream sha256 bc3f0881b7556417ae30e5a5fab729486e44bf72507bf20ad9ed3f709551b679)
+  method B: IDENTICAL (output sha256 old aa0ef7c8d364a9c4883ed46331320ab00d682460c95131f8dfab50a90f03dea4, new aa0ef7c8d364a9c4883ed46331320ab00d682460c95131f8dfab50a90f03dea4; 804 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc15_no_final_flag_binding.spthy
+  old_sha256: 47f435d64db4da6e01910d1082210569ac38778b5bac5a86a493a6ecccbb9d2e
+  new_sha256: c0faa72d6c7cbdcebfb7318f9506c09ff91d59f61a188272fdf349ae31249a8a
+  method A: IDENTICAL (1247 tokens old, 1247 new; stripped-stream sha256 b6088680c9ec419955db49b61bbe3ba30850e14ae327d6161b2366b968ea01d5)
+  method B: IDENTICAL (output sha256 old fd64e864c6fe807ed57c54b1638c844193dabe324e27c0eaac4b74bcccf7308f, new fd64e864c6fe807ed57c54b1638c844193dabe324e27c0eaac4b74bcccf7308f; 1463 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc1_no_sender_id.spthy
+  old_sha256: 0546f767e28921ec8b662e99c8b3c214c91d45ac4028adf81dbfcf74f446a8d6
+  new_sha256: b326882e90a9ab5c8bdd1702854d8c08c9f1452204668aa9dac61ea1a59526e7
+  method A: IDENTICAL (544 tokens old, 544 new; stripped-stream sha256 919323adba182790ea7d68c7ef8a9eb072ba226c831c014cfcb2979a12efda22)
+  method B: IDENTICAL (output sha256 old 3744d1550cd132205c949cfd5e73d7555b8a0c9fd3bcaf7b1e9bcceb50e38887, new 3744d1550cd132205c949cfd5e73d7555b8a0c9fd3bcaf7b1e9bcceb50e38887; 509 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc2_no_context.spthy
+  old_sha256: 0266cb2d18b4a1fb00c523252055030d4c80ad059d4d2422b8870893239ca772
+  new_sha256: 8a78dd161a9cb534559d88cc5f16990d929fd648f8e240f2ee4d5ff9b9a62d9b
+  method A: IDENTICAL (552 tokens old, 552 new; stripped-stream sha256 6bc48ee3360d6bbc95c2b86d3c8275fd6086904a5ea9fc7a48cce18083c36689)
+  method B: IDENTICAL (output sha256 old d1bd7c0183b3967ac0cca880eb07e46aba07f706ea4bfb2c1231ab4ece177d22, new d1bd7c0183b3967ac0cca880eb07e46aba07f706ea4bfb2c1231ab4ece177d22; 503 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc3_no_retire_check.spthy
+  old_sha256: 0fc17c1cd9ef8689e05e4354556b6b087bd818ce657e6fd4765b62bdf1d97c50
+  new_sha256: 7a4adf144618ac59cdad14a46a237ea6f5d47d769b0f843d4e9a77bca879e4bc
+  method A: IDENTICAL (496 tokens old, 496 new; stripped-stream sha256 a2ad9c1e87a63651d30218a543c29f0d00fc30cbbb01a304151d8c406732bdcb)
+  method B: IDENTICAL (output sha256 old 305393fd3b82c49e2223a936cbbde3a40bdacb29cdbeec56f93d637e2acf3617, new 305393fd3b82c49e2223a936cbbde3a40bdacb29cdbeec56f93d637e2acf3617; 491 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc4_no_replay_guard.spthy
+  old_sha256: ba9f14a0006b921a69f48a265ebb94a5c25a5a0144ddebc23a8b48f1128e7f2c
+  new_sha256: ac25b81298232f410616c170e0f648f91745a9b3e7bf988c6734b3554dcfe3f8
+  method A: IDENTICAL (913 tokens old, 913 new; stripped-stream sha256 745c376acb0e72f386a53e1f2530b54dbf8d20a045a78044869866c82f626ebc)
+  method B: IDENTICAL (output sha256 old e44bdf493915a436d0679ef2efc36f98ab70cd84388371b8c6d3fe9afaec2870, new e44bdf493915a436d0679ef2efc36f98ab70cd84388371b8c6d3fe9afaec2870; 944 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc5_attacker_admin.spthy
+  old_sha256: 874c84d07f0a215a724707fa14dbee20e0b622e42acf74fd3f2cce146922e961
+  new_sha256: 240fc98e252fd7a02de10782c816812c12e11d4481181b3a9b8057bcd2cfde1a
+  method A: IDENTICAL (411 tokens old, 411 new; stripped-stream sha256 1020b52393c1f08bea5e464c57d7284aa6783505baaad5c8f1cfcdab58f9645b)
+  method B: IDENTICAL (output sha256 old afb2a8895f955af7e5a5fbc562ff4eabc170c5dadeee8c845fdd810b3da4f23b, new afb2a8895f955af7e5a5fbc562ff4eabc170c5dadeee8c845fdd810b3da4f23b; 358 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc6_cross_route_replay.spthy
+  old_sha256: 1ec2b344967821ce62dffd57f3602716f4b2a0336720fa442763a15ab7d6eb1f
+  new_sha256: 7ede958f9a753202ff72dee3bb41214b416370ca88755adb72e45f05edc0820f
+  method A: IDENTICAL (406 tokens old, 406 new; stripped-stream sha256 bcfac992bf750955e6133161aa796f98785e1d3ea56c00f81ec7607c1e0a3389)
+  method B: IDENTICAL (output sha256 old e8fa905e958517f12ad2accce5e64c453582fa9c365a5b29ded993d5087cff34, new e8fa905e958517f12ad2accce5e64c453582fa9c365a5b29ded993d5087cff34; 354 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc7_no_confirm_fence.spthy
+  old_sha256: 16bc6bcb478e8a90dc7ea503dae5db8c8ee08dee774e3e0f13e93e43f0fda0ab
+  new_sha256: d2cf1af0d475fb77775f1b5a4d7c46a4504c1cf03ab29386d0c67750787aae65
+  method A: IDENTICAL (796 tokens old, 796 new; stripped-stream sha256 1da4facaf8c70eab7722056e9e508604e5350e5f980f92184d1ea74f17df0f4e)
+  method B: IDENTICAL (output sha256 old 6ae9cde87ef6b71b0c20a99472ceb7ed6165162948a2611a8fb44a5c3ca5dd84, new 6ae9cde87ef6b71b0c20a99472ceb7ed6165162948a2611a8fb44a5c3ca5dd84; 308 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc8_same_epoch.spthy
+  old_sha256: 51db4482cbe99932668f47450f799b0bef58295b833109853de98e4a3529a6c3
+  new_sha256: ae2c0e411fc0b9e6c0d58bf4d6742e2e9500c2ca9e49c00879b90c6b1b2d7c32
+  method A: IDENTICAL (379 tokens old, 379 new; stripped-stream sha256 09b51834a273d0709dec7a7a5c7826d596dc37712d1b1475992ea917ae83771c)
+  method B: IDENTICAL (output sha256 old 492cb84459a1d67919596e8295f02441cf13fb0b2b48e9efe6d200e275c8da99, new 492cb84459a1d67919596e8295f02441cf13fb0b2b48e9efe6d200e275c8da99; 345 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: nc9_no_chunk_count.spthy
+  old_sha256: 6c1b581f707b83b0dd81651160c6ed874f89a9ef340f40961ffada6db95137c9
+  new_sha256: 34bc5d9914f2ea9c8a2adeb38fb6156dcf936e42000904d1efefbf63cbae5c8b
+  method A: IDENTICAL (1356 tokens old, 1356 new; stripped-stream sha256 20f4b9922671887b1666480983a716d34b2a3baba790e226359b50cfc78aa00b)
+  method B: IDENTICAL (output sha256 old 3f5eda2f4d3c8cd5a7921205623c333f80958bb8d89b77ce24516d5288e0d201, new 3f5eda2f4d3c8cd5a7921205623c333f80958bb8d89b77ce24516d5288e0d201; 1488 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: pqenv_v1.spthy
+  old_sha256: 28cfe964cbafb3eb898870078b42e78258c051aa64df33f806cea0bd1fdc21da
+  new_sha256: f9788ac56fd0b4bf14242def7698b8bffc184e388577960a2bfbf2df478d9a9d
+  method A: IDENTICAL (1116 tokens old, 1116 new; stripped-stream sha256 2b9e7eb81df76c4147d4c256ac17008712d7b5d0aaaf87f9bf77ecc3f61993b6)
+  method B: IDENTICAL (output sha256 old abc792854209cfdf046e47cd60e193617537d8b83e09a44a123a10b47ac39e9d, new abc792854209cfdf046e47cd60e193617537d8b83e09a44a123a10b47ac39e9d; 779 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: pqenv_v2.spthy
+  old_sha256: 937f271ea57fcba6a177d7b132e9851428c4334058a478b6a54755bab8666f9f
+  new_sha256: f775bae7ee3fa26cfaca4dc845a04e20b697b89e34854d0bae66bcb30d61e2b8
+  method A: IDENTICAL (2240 tokens old, 2240 new; stripped-stream sha256 eac8a7c281a4cb2ff8dc7f9253d5acc785fdb51543876bdeae58f49425ec19a9)
+  method B: IDENTICAL (output sha256 old ee15919f7ff45dde9c2af41d8a6c36d042a66deab71314e33ee3d7af83f9e628, new ee15919f7ff45dde9c2af41d8a6c36d042a66deab71314e33ee3d7af83f9e628; 1538 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: pqenv_v2_hardened.spthy
+  old_sha256: 0146c567d75710d850350a7a8622bac52b4af3f8023cbdb250163c281382de7f
+  new_sha256: 0a9fdb072986d4017b99de80b9ccd83c74313c6e8d08318e87b461e7ae6b6d0f
+  method A: IDENTICAL (2408 tokens old, 2408 new; stripped-stream sha256 2c6722cd035f905b296bd24d932f131c22d4c37eed5b071f0fe82545a387bd76)
+  method B: IDENTICAL (output sha256 old 09ffd6be23bc3e5d3ccf870029075c56127ef25fcd0e6932968c902499fe96f3, new 09ffd6be23bc3e5d3ccf870029075c56127ef25fcd0e6932968c902499fe96f3; 1901 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: pqenv_v2_suite_class.spthy
+  old_sha256: 51d4b42844e7c744db7a33239dd01e6cd248f7551a2e170e02e5bbe086e798ab
+  new_sha256: 1eb6be3a50e509bea9cb8fd78d60c8edd67ef8c7f16b4ba3e6d1bf7e91f4f468
+  method A: IDENTICAL (1482 tokens old, 1482 new; stripped-stream sha256 cf9818eb7f06b83697f6bc94f8aaded1850d5aa295f85cb5bfc1aa87edbf2e30)
+  method B: IDENTICAL (output sha256 old 735d720e7f1041b6e51164a2d4f23c7c91d44b75c4bd031636ace9b3ca96b726, new 735d720e7f1041b6e51164a2d4f23c7c91d44b75c4bd031636ace9b3ca96b726; 1148 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: queue_outbox_v1.spthy
+  old_sha256: d144f316be3cc1e0f194698d4fc691a11d11900c6f5fb664a19beb32431fd6bd
+  new_sha256: fdc260803c256133ff9daad5ae153191b750b2a393dd5c8c046929f84bfd60a1
+  method A: IDENTICAL (1409 tokens old, 1409 new; stripped-stream sha256 5325fa9b4dc2da9a2f87a6fb358b57c1adb8f9ac3f6047987f6fb8595c4943dd)
+  method B: IDENTICAL (output sha256 old 6408d52ce0f24c327a0566a4bd4559288687cfc6bb41f2a0feef7a37adce0eb1, new 6408d52ce0f24c327a0566a4bd4559288687cfc6bb41f2a0feef7a37adce0eb1; 646 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: queue_outbox_v1_digest_reuse.spthy
+  old_sha256: 4816f059a16275c2b414e5de7efaf2d04fbf72d4e3299ec8877b9759b0ee1fb4
+  new_sha256: e01c837b23e00f27a4e409f1d079e7c220727dbd3018183715b95ba5b85c482b
+  method A: IDENTICAL (853 tokens old, 853 new; stripped-stream sha256 793d2985c93ac5baf75435092ec7450e12db54c70608db4c9bff530b28f7dca6)
+  method B: IDENTICAL (output sha256 old ffda6a173be814e83769b35199559cfd3538fec774d2ade37dc648b9e9acdaae, new ffda6a173be814e83769b35199559cfd3538fec774d2ade37dc648b9e9acdaae; 337 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+file: signed_policy_v2.spthy
+  old_sha256: 1144efac4987e35e3d3a37b7b9a17d25cc451b793f0a4b38780d9012532c1563
+  new_sha256: abbbbabae0cd6c4b79d77f312e8d23615b227a7bd81697bb5d9c1aca724d996f
+  method A: IDENTICAL (875 tokens old, 875 new; stripped-stream sha256 d0799b5ed0b6c5897b3194225de2d6d366c057d197879890274b8a1a8eefc728)
+  method B: IDENTICAL (output sha256 old bb8903e76008fed005bbfd0f686d418de053d7873c74e622e52afe400ac539b4, new bb8903e76008fed005bbfd0f686d418de053d7873c74e622e52afe400ac539b4; 555 lines; wellformedness successful)
+  result: PASS - differs from the pre-edit file only in comments
+
+summary: 19 files, all PASS
