@@ -5,6 +5,9 @@
 > performed, and the formal models are symbolic and partly unfinished. Use it only with
 > **synthetic keys and synthetic data**. Do not use it to protect real secrets, production
 > keys or live traffic. Report security problems as described in [SECURITY.md](SECURITY.md).
+>
+> Most of the code, tests, formal models and documentation were written by AI agents under
+> human direction. No independent human expert has reviewed them.
 
 PQ-Sentinel is a Python workbench for experimenting with post-quantum and hybrid
 (post-quantum + classical) protection of asynchronous data. The `pqenv` package provides
