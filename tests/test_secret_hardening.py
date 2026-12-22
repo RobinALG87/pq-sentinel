@@ -727,6 +727,8 @@ def test_real_windows_acl_user_only(
         return text
 
     sid = user_sid()
+    # SDDL abbreviates the built-in Administrator account (RID 500, used by CI runners).
+    trustee = "LA" if sid.endswith("-500") else sid
     key_file = tmp_path / "k.enc.key.json"
     enc_kp.save(key_file)
     vault_file = tmp_path / "v.pqk"
@@ -736,7 +738,7 @@ def test_real_windows_acl_user_only(
         sddl = sddl_of(f)
         assert "D:P" in sddl, f"inheritance not disabled for {f.name}: {sddl!r}"
         assert sddl.count("(A;") == 1, f"expected exactly one allow-ACE for {f.name}: {sddl!r}"
-        assert f";;;{sid})" in sddl, f"current user SID missing for {f.name}: {sddl!r}"
+        assert f";;;{trustee})" in sddl, f"current user SID missing for {f.name}: {sddl!r}"
 
 
 def test_plaintext_save_atomic_overwrite_and_roundtrip(
