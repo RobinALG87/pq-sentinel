@@ -167,6 +167,11 @@ lemma helper_admin_sig_auth [reuse]:
      | (Ex #r. RevealAdminKey(A) @ #r & #r < #i)
      | (Ex #c #p. BreakClassicalAdminSig() @ #c & BreakPQAdminSig() @ #p & #c < #i & #p < #i)"
 
+lemma helper_route_state_pins_admin [reuse, use_induction, hide_lemma=helper_admin_sig_auth]:
+  "All A R ep_cur ep d #i.
+     PolicyApplied(A, R, ep_cur, ep, d) @ #i
+   ==> Ex apk_pq apk_cl #p. ProvisionRoute(R, A, apk_pq, apk_cl) @ #p & #p < #i"
+
 /* ---------------- Executability (anti-vacuity) lemmas ---------------- */
 
 /* L0a: provision -> sign -> apply, no compromise. */
@@ -197,7 +202,7 @@ lemma L0b_two_updates_reachable:
 
 /* L1a: the applying admin is the admin pinned at provisioning.
  * Negative control: nc5_attacker_admin.spthy. */
-lemma L1a_pinned_admin_identity:
+lemma L1a_pinned_admin_identity [hide_lemma=helper_admin_sig_auth]:
   "All A A0 R apk_pq apk_cl ep_cur ep d #p #i.
      ProvisionRoute(R, A0, apk_pq, apk_cl) @ #p
    & PolicyApplied(A, R, ep_cur, ep, d) @ #i

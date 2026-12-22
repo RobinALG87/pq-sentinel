@@ -396,7 +396,7 @@ lemma Q0e_ack_stale_in_inbox_reachable:
  * SUPERSEDED payload d is still admitted to the inbox and labelled
  * ADMITTED_UNRESOLVED. This is why the previous Q5 ("stale frame never admitted") is
  * not claimed: the code does not guarantee it. */
-lemma Q0f_superseded_payload_admitted_reachable:
+lemma Q0f_superseded_payload_admitted_reachable [heuristic=C]:
   exists-trace
   "Ex m d d2 #j #f #u #k #a #x.
      Published(m, d, 'v0') @ #j & FencePassed(m, d, 'v0') @ #f

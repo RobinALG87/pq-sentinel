@@ -1,6 +1,6 @@
 # PQ-Sentinel (`pqenv`)
 
-> **BETA - version 0.3.0b3. Not externally audited.**
+> **BETA - version 0.3.0b4. Not externally audited.**
 > PQ-Sentinel is experimental software. No independent cryptographic review has been
 > performed, and the formal models are symbolic and partly unfinished. Use it only with
 > **synthetic keys and synthetic data**. Do not use it to protect real secrets, production
@@ -300,7 +300,7 @@ The full threat model, per-claim evidence and the list of non-claims are in
 - **ECDSA-P384 (`0x0002`):** verification accepts high-S signatures for compatibility, so
   older envelopes have a byte-distinct valid twin (admission deduplicates on the header
   hash).
-- **Untested here:** macOS, real message brokers and process crashes, multi-process
+- **Untested here:** real message brokers and process crashes, multi-process
   SQLite contention, the console in a real browser, Argon2id parameter adequacy. Passphrase rules are a heuristic.
 
 Open design questions are listed in [SPEC_V2.md](SPEC_V2.md) Section 14.
@@ -319,10 +319,12 @@ report:
   are PENDING** (the runs did not finish).
 - `pqenv_v2_suite_class.spthy` (hybrid vs PQ-only suite, hybrid stripping): 12 of 12
   lemmas verified.
-- `signed_policy_v2.spthy` (signed policy v2 and store apply): 9 of 10 verified;
-  **`L1a_pinned_admin_identity` is PENDING**; global epoch monotonicity is not proved.
-- `queue_outbox_v1.spthy` (outbox, inbox, consumer): all 5 safety lemmas verified; one
-  reachability lemma (`Q0f_superseded_payload_admitted_reachable`) is PENDING.
+- `signed_policy_v2.spthy` (signed policy v2 and store apply): 11 of 11 lemmas
+  verified (including `L1a_pinned_admin_identity` via an inductive helper lemma);
+  global epoch monotonicity is not proved.
+- `queue_outbox_v1.spthy` (outbox, inbox, consumer): 21 of 21 lemmas verified
+  (all 5 safety lemmas and all 16 reachability lemmas, including
+  `Q0f_superseded_payload_admitted_reachable`).
 - Negative controls `nc1`-`nc11` and `nc15` each remove one guard. `nc5`-`nc8`, `nc10`
   and `nc11` produced the expected attack traces; `nc9` is a redundancy probe (expected
   to verify, and did); **`nc15` is PENDING**, so the final-chunk / truncation binding has

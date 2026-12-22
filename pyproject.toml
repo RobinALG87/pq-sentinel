@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pqenv"
-version = "0.3.0b3"  # PEP 440 beta; keep equal to pqenv.server.SERVICE_VERSION (checked by a test)
+version = "0.3.0b4"  # PEP 440 beta; keep equal to pqenv.server.SERVICE_VERSION (checked by a test)
 description = "PQ-Sentinel (pqenv): experimental post-quantum/hybrid envelope, posture scanner and admission workbench (beta, not externally audited)"
 readme = "README.md"
 license = "Apache-2.0"
