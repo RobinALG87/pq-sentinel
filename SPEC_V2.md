@@ -1,12 +1,12 @@
 # PQ-Sentinel (`pqenv` v2): Architecture and Protocol Specification
 
-> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b1. Experimental; **not
+> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b2. Experimental; **not
 > externally audited**. Use synthetic keys and synthetic data only. No claim of
 > "unhackable" or "quantum-proof" security is made; each control below states its threat
 > model, objective, assumptions and evidence.
 >
 > Evidence vocabulary used throughout: "tested" means automated tests in `tests/` run on
-> one Windows 11 machine; "UNVERIFIED" means not exercised on that machine; "symbolic
+> Windows 11 and in Linux containers; "UNVERIFIED" means not exercised on either; "symbolic
 > model" means a Tamarin model in `formal/`, whose results are stated only in
 > [`formal/PROOF_REPORT.md`](formal/PROOF_REPORT.md). Nothing here has been reviewed by
 > anyone outside the project. Consolidated limitations: Section 12. Changes and migration
@@ -34,7 +34,7 @@ against:
   switch, encrypted key vaults and a tamper-evident hash-chained audit log with an
   in-database head checkpoint.
 
-The integrated test suite passes on the development machine (counts in the README). This
+The integrated test suite passes on Windows 11 and Linux (counts in the README). This
 is not production readiness: the production prerequisites in Section 12 apply in full.
 
 ---
@@ -151,8 +151,8 @@ Security invariants in `open_stream` (plus the entry checks of Section 3.1):
    restrictive ACL is applied to the **empty** temp before the first plaintext byte;
    because the temp is renamed into place, the **published plaintext keeps a user-only
    DACL on Windows** (tested: protected DACL with one allow entry for the process-token
-   user) and mode `0o600` on POSIX (UNVERIFIED). `seal_stream` (ciphertext output) does
-   not apply the ACL. On Windows `open_stream` runs one `icacls` subprocess per call.
+   user) and mode `0o600` on POSIX (key and vault files: tested on Linux).
+   `seal_stream` (ciphertext output) does not apply the ACL. On Windows `open_stream` runs one `icacls` subprocess per call.
 3. **Residual:** a process kill or power loss mid-decryption can leave a `.pqtmp` holding
    the authenticated-so-far plaintext prefix (it carries the user-only ACL from creation).
    There is no automatic sweep; `pqenv.find_stale_secret_temp_files(dir)` lists leftover
@@ -210,8 +210,8 @@ proof or test claim covers `PQEV2` admission.
   Cleanup also runs on `KeyboardInterrupt`/`SystemExit`.
 - **Caveats:** principals with explicit (non-inherited) entries on the parent directory
   are not removed by `/inheritance:r`; the DACL does not protect against same-user
-  processes; the DACL is not read back after `icacls`; POSIX `chmod 0o600` behavior is
-  UNVERIFIED (mock-tested only); no directory fsync after the replace; a hard kill or
+  processes; the DACL is not read back after `icacls`; POSIX mode `0o600` is
+  tested on Linux; no directory fsync after the replace; a hard kill or
   power loss can leave a temp file (`find_stale_secret_temp_files` reports it); no secure
   erasure on SSD/Windows.
 
@@ -680,8 +680,7 @@ Windows the listener uses `SO_EXCLUSIVEADDRUSE` so another socket cannot co-bind
   errors are `SCAN-WALK-ERROR` (INFO); `SCAN-SKIPPED-OVERSIZED` means oversized only. On
   filesystems that report `st_ino == 0` the identity check cannot be applied. An explicit
   single-file target that is itself a symlink is still scanned. Junction handling is
-  tested; the symlink skip path is UNVERIFIED on the development machine (no symlink
-  privilege).
+  tested on Windows, the symlink skip path on Linux.
 - **Format integration:** recognizes `pqenv-vault-v1`/`v2` and
   `pqenv-signed-policy-v1`/`v2` artifacts. Files with extensions in `JSON_EXTENSIONS`,
   including `.pqk`, are parsed as JSON. The CBOM `serialNumber` is a deterministic UUIDv5
@@ -710,7 +709,7 @@ Windows the listener uses `SO_EXCLUSIVEADDRUSE` so another socket cannot co-bind
   helper thread can keep running until the OS resolver returns (daemon thread; does not
   block exit); the HTTP allowlist matches host names, so an allowlisted name that
   resolves to an internal address is probed when `allow_private_tls` is set; the POSIX
-  FIFO / `O_NOFOLLOW` path is tested only on POSIX (skipped on the development machine);
+  FIFO / `O_NOFOLLOW` path is tested only on Linux;
   weak-token context rules and the nginx/Caddy tokenizer are heuristics;
   `/api/v1/posture/scan` returns absolute server paths to bearer-token holders; the
   protocol-refusal reason allowlist was validated against one OpenSSL build only
@@ -841,11 +840,10 @@ with which tool version, and for which file hash. This document states no result
 
 ## 12. Security and deployment limitations (consolidated)
 
-**Evidence status:** automated tests on one Windows 11 machine; symbolic models with
+**Evidence status:** automated tests on Windows 11 and Linux; symbolic models with
 results only in `formal/PROOF_REPORT.md`; **no independent review, no external audit, no
-production readiness**. The test skips on the development machine are environment-gated
-(symlink tests that need a privilege the machine lacks; a POSIX-only FIFO test), so those
-paths are untested there.
+production readiness**. The test skips are platform-gated: symlink, FIFO and file-mode tests
+run on Linux, ACL and exclusive-bind tests on Windows.
 
 **Prerequisites outside this software (must be addressed before any real use):**
 1. **External signed or witnessed audit-head anchor** - the in-database checkpoint does
@@ -858,8 +856,7 @@ paths are untested there.
    UNVERIFIED.
 4. **OS controls** - key, vault and decrypted stream files get a user-only DACL from
    creation (the `seal_stream` ciphertext does not), but explicit ACEs on parent
-   directories are not removed, POSIX mode behavior is UNVERIFIED, and same-user
-   processes are not mitigated; leftover temp files after a hard kill need an operator
+   directories are not removed, and same-user processes are not mitigated; leftover temp files after a hard kill need an operator
    sweep (`find_stale_secret_temp_files` lists them).
 5. **TLS termination and transport** - the HTTP daemon speaks plaintext HTTP and is a
    loopback service; a non-loopback bind is warned about, not prevented.
@@ -880,8 +877,7 @@ databases from earlier versions are unanchored until their first governance even
 upgrading; a bearer-token holder can have the daemon sign as any registered sender;
 archive capability remains an explicit opt-in that must be governed operationally.
 
-**UNVERIFIED (not exercised on the development machine):** POSIX ACL/mode behavior; the
-real symlink skip path and the POSIX FIFO path; real-broker and real process-kill queue
+**UNVERIFIED (not exercised in testing):** macOS; real-broker and real process-kill queue
 behavior; multi-process SQLite contention; the HTTP items listed in Section 8; the CLI
 items listed in Section 10; migration paths for databases from early prototypes
 (fail-closed by code reading); Argon2id parameter adequacy; passphrase thresholds (a

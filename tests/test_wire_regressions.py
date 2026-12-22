@@ -262,7 +262,7 @@ def test_high_s_still_verifies_for_backward_compatibility() -> None:
 def _os_shim(**overrides: Any) -> types.SimpleNamespace:
     base: dict[str, Any] = dict(
         urandom=os.urandom, getpid=os.getpid, open=os.open, write=os.write, close=os.close,
-        replace=os.replace, environ=os.environ, fsync=os.fsync,
+        replace=os.replace, environ=os.environ, fsync=os.fsync, chmod=os.chmod,
     )
     base.update(overrides)
     return types.SimpleNamespace(**base)

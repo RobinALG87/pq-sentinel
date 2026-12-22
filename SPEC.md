@@ -1,6 +1,6 @@
 # PQ-Envelope (`pqenv` v1): Authenticated Post-Quantum/Hybrid Envelope Specification
 
-> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b1. Experimental; **not
+> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b2. Experimental; **not
 > externally audited**. Use synthetic keys and synthetic data only; not for production
 > keys or real traffic.
 >
@@ -248,7 +248,7 @@ store.
 ## 8. Security claims and non-claims
 
 Evidence vocabulary: "tested" means automated tests in `tests/`, run on one Windows 11
-machine. "Symbolic model" means a Tamarin model exists in `formal/`; whether and how it
+machine and in Linux containers. "Symbolic model" means a Tamarin model exists in `formal/`; whether and how it
 was proved is stated only in [`formal/PROOF_REPORT.md`](formal/PROOF_REPORT.md). Nothing
 here has been reviewed by anyone outside the project.
 

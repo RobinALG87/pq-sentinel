@@ -38,7 +38,9 @@ import io
 import json
 import os
 import shutil
+import stat
 import subprocess
+import sys
 import types
 import warnings
 from pathlib import Path
@@ -546,7 +548,7 @@ def test_keys_save_midwrite_failure_cleans_temp(
         # the real _apply_restrictive_acl (which reads os.environ for the Windows
         # user spec) is reached in this test; provide the real environ. All
         # assertions of this test are unchanged.
-        environ=os.environ,
+        environ=os.environ, chmod=os.chmod,
     )
     monkeypatch.setattr(ksm, "os", shim)
     with pytest.raises(OSError):
@@ -615,6 +617,8 @@ def test_acl_windows_invocation_mock(
     """Windows branch invokes icacls without a shell: inheritance disabled and
     only the current user granted full control."""
     monkeypatch.setattr(ksm, "_PLATFORM", "nt")
+    if sys.platform != "win32":
+        monkeypatch.setenv("USERNAME", "alice")  # no process token to read off Windows
     captured: list[list[str]] = []
 
     def fake_run(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess[bytes]:
@@ -645,13 +649,15 @@ def test_acl_windows_failure_mock(
 ) -> None:
     """icacls non-zero exit => fail closed with typed error, temp cleaned."""
     monkeypatch.setattr(ksm, "_PLATFORM", "nt")
+    if sys.platform != "win32":
+        monkeypatch.setenv("USERNAME", "alice")  # reach icacls, not the missing-user error
 
     def fake_run(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess[bytes]:
         return subprocess.CompletedProcess(args, 1, b"", b"failed")
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     target = tmp_path / "k.enc.key.json"
-    with pytest.raises(KeyValidationError, match="ACL"):
+    with pytest.raises(KeyValidationError, match="icacls rejected"):
         enc_kp.save(target)
     assert not target.exists()
     assert not list(tmp_path.glob("*.pqktmp"))
@@ -660,7 +666,7 @@ def test_acl_windows_failure_mock(
 def test_acl_posix_branch_mock(
     enc_kp: EncryptionKeyPair, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """POSIX branch applies chmod 0o600 (effectiveness UNVERIFIED on this host)."""
+    """POSIX branch applies chmod 0o600 (real effect: test_real_posix_mode_user_only)."""
     monkeypatch.setattr(ksm, "_PLATFORM", "posix")
     chmod_calls: list[tuple[Any, int]] = []
     real_chmod = os.chmod
@@ -677,6 +683,25 @@ def test_acl_posix_branch_mock(
     assert target.exists()
     assert len(chmod_calls) == 1
     assert chmod_calls[0][1] == 0o600
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX file modes only")
+def test_real_posix_mode_user_only(enc_kp: EncryptionKeyPair, tmp_path: Path) -> None:
+    """Unmocked: saved keys and vaults are 0o600 even with a permissive umask and a
+    group/world-readable file already at the target path."""
+    key_file = tmp_path / "k.enc.key.json"
+    vault_file = tmp_path / "v.pqk"
+    for f in (key_file, vault_file):
+        f.write_bytes(b"old")
+        f.chmod(0o666)
+    old_umask = os.umask(0)
+    try:
+        enc_kp.save(key_file)
+        save_vault(enc_kp, vault_file, STRONG_PW)
+    finally:
+        os.umask(old_umask)
+    for f in (key_file, vault_file):
+        assert stat.S_IMODE(f.stat().st_mode) == 0o600, f.name
 
 
 @pytest.mark.skipif(os.name != "nt" or shutil.which("icacls") is None, reason="Windows icacls only")

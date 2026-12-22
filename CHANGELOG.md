@@ -3,6 +3,23 @@
 All notable changes to PQ-Sentinel (`pqenv`) are documented here. Versions follow
 [PEP 440](https://peps.python.org/pep-0440/).
 
+## 0.3.0b2 - unreleased
+
+Maintenance release. No change to wire formats, on-disk formats, APIs or CLI. **Not
+externally audited.**
+
+- The test suite now also passes on Linux (Python 3.12, 3.13 and 3.14). Six tests assumed
+  Windows; no library defect was found. File mode `0o600` for saved keys and vaults, FIFO
+  handling and symlink confinement are now tested on Linux.
+- CI runs tests, types and lint on every push and pull request, and must pass before a
+  release is uploaded to PyPI.
+- `vectors/generate_vectors.py` works again (it did not pass the mandatory policy). It has
+  an `--output` option and no longer replaces an existing file without `--force`. The
+  committed vectors are unchanged.
+- The `dev` extra includes `jsonschema` and `cyclonedx-python-lib`, so the CBOM schema test
+  runs instead of being skipped.
+- README: install from PyPI.
+
 ## 0.3.0b1 - 2026-12-22
 
 First public beta. **Not externally audited.** Experimental software for synthetic keys

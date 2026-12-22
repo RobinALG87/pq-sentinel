@@ -20,6 +20,7 @@ import base64
 import http.client
 import json
 import socket
+import sys
 import threading
 import time
 from pathlib import Path
@@ -951,14 +952,22 @@ class TestScanRootFailClosed:
 
     def test_scan_traversal_rejected(self, tmp_path: Path) -> None:
         with ServerFixture(tmp_path) as fx:
-            for target in ("..", "../outside", "..\\..\\outside", "sub/../../outside"):
+            # A backslash is a path separator only on Windows. On POSIX the same string is
+            # an ordinary (missing) file name inside scan_root, so it stays confined.
+            backslash_status = 403 if sys.platform == "win32" else 404
+            for target, expected in (
+                ("..", 403),
+                ("../outside", 403),
+                ("..\\..\\outside", backslash_status),
+                ("sub/../../outside", 403),
+            ):
                 status, _, _ = http_req(
                     fx,
                     "POST",
                     "/api/v1/posture/scan",
                     body={"target": target},
                 )
-                assert status == 403, f"target {target!r}: expected 403, got {status}"
+                assert status == expected, f"target {target!r}: expected {expected}, got {status}"
 
     def test_scan_unc_target_rejected(self, tmp_path: Path) -> None:
         with ServerFixture(tmp_path) as fx:

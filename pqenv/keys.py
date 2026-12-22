@@ -14,8 +14,8 @@ Secret-file and parsing hardening:
   (O_EXCL), owner-only mode 0o600, explicit restrictive ACL
   (`_apply_restrictive_acl`) applied immediately after temp creation and BEFORE
   any payload bytes are written, atomic `os.replace`, temp
-  cleanup on failure. Overwrite semantics are preserved. POSIX mode-bit
-  effectiveness is UNVERIFIED (tested on Windows only); Windows ACL handling uses
+  cleanup on failure. Overwrite semantics are preserved. The POSIX
+  mode is tested on Linux; Windows ACL handling uses
   `icacls` (no shell, no network) and fails closed if the restrictive ACL cannot
   be applied.
 - Strict canonical base64url decoding (alphabet-validated + re-encode check).
@@ -317,8 +317,8 @@ def _apply_restrictive_acl(path: Path) -> None:
     — verified on Windows that icacls can set the DACL under
     those conditions; the pre-ACL window therefore exposes only an empty file.
 
-    - POSIX: `chmod 0o600` (owner read/write only). Effectiveness of POSIX mode
-      bits is UNVERIFIED (development testing ran on Windows only).
+    - POSIX: `chmod 0o600` (owner read/write only). The resulting mode is
+      tested on Linux.
     - Windows: `icacls <path> /inheritance:r /grant:r <current-user>:F` — disables
       inheritance (removing inherited broad ACEs such as BUILTIN\\Users) and grants
       only the current user full control. Invoked without a shell and with no
