@@ -3,7 +3,7 @@
 All notable changes to PQ-Sentinel (`pqenv`) are documented here. Versions follow
 [PEP 440](https://peps.python.org/pep-0440/).
 
-## 0.3.0b2 - unreleased
+## 0.3.0b2 - 2026-12-22
 
 Maintenance release. No change to wire formats, on-disk formats, APIs or CLI. **Not
 externally audited.**
