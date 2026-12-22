@@ -17,9 +17,11 @@ from __future__ import annotations
 
 import datetime
 import json
+import shutil
 import socket
 import ssl
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -559,6 +561,10 @@ def test_signed_policy_v2_bundle_detected(tmp_path: Path) -> None:
 
 
 def _make_junction(link: Path, target: Path) -> bool:
+    """Directory link the walk must not follow: a junction on Windows, a symlink on POSIX."""
+    if sys.platform != "win32":
+        link.symlink_to(target, target_is_directory=True)
+        return True
     r = subprocess.run(
         ["cmd", "/c", "mklink", "/J", str(link), str(target)],
         capture_output=True, timeout=30,
@@ -567,6 +573,9 @@ def _make_junction(link: Path, target: Path) -> bool:
 
 
 def _rmtree_cmd(path: Path) -> None:
+    if sys.platform != "win32":
+        shutil.rmtree(path)
+        return
     subprocess.run(["cmd", "/c", "rmdir", "/s", "/q", str(path)],
                    capture_output=True, timeout=120)
 

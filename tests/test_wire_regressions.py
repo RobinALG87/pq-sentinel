@@ -262,7 +262,7 @@ def test_high_s_still_verifies_for_backward_compatibility() -> None:
 def _os_shim(**overrides: Any) -> types.SimpleNamespace:
     base: dict[str, Any] = dict(
         urandom=os.urandom, getpid=os.getpid, open=os.open, write=os.write, close=os.close,
-        replace=os.replace, environ=os.environ, fsync=os.fsync,
+        replace=os.replace, environ=os.environ, fsync=os.fsync, chmod=os.chmod,
     )
     base.update(overrides)
     return types.SimpleNamespace(**base)
@@ -404,11 +404,14 @@ def test_open_stream_acl_applied_before_first_plaintext_byte(
 # ---------------------------------------------------------------------------
 
 
-def _user_sid() -> str:
+def _user_trustee() -> str:
+    """The current user as SDDL prints it: the SID, or `LA` for the built-in
+    Administrator account (RID 500, used by CI runners)."""
     proc = subprocess.run(["whoami", "/user", "/fo", "csv"], capture_output=True, timeout=60)
     assert proc.returncode == 0
     rows = list(csv.reader(io.StringIO(proc.stdout.decode("mbcs", errors="replace"))))
-    return rows[1][1]
+    sid = rows[1][1]
+    return "LA" if sid.endswith("-500") else sid
 
 
 def _sddl(path: Path) -> str:
@@ -424,7 +427,7 @@ def _sddl(path: Path) -> str:
 def test_spoofed_username_env_cannot_redirect_acl_grant(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    sid = _user_sid()
+    trustee = _user_trustee()
     monkeypatch.setenv("USERNAME", "*S-1-1-0")  # Everyone
     monkeypatch.setenv("USERDOMAIN", "")
     kp = generate_encryption_keypair(1)
@@ -438,7 +441,7 @@ def test_spoofed_username_env_cannot_redirect_acl_grant(
         return
     sddl = _sddl(target)
     assert "S-1-1-0" not in sddl and ";;;WD)" not in sddl, sddl
-    assert sddl.count("(A;") == 1 and f";;;{sid})" in sddl, sddl
+    assert sddl.count("(A;") == 1 and f";;;{trustee})" in sddl, sddl
 
 
 @pytest.mark.skipif(os.name != "nt" or shutil.which("icacls") is None, reason="Windows icacls only")
@@ -451,7 +454,7 @@ def test_open_stream_output_dacl_user_only_on_windows(tmp_path: Path) -> None:
     open_stream(sealed, out, recipient=rcpt, sender=sender.public, policy=pol)
     assert out.read_bytes() == pt
     sddl = _sddl(out)
-    assert "D:P" in sddl and sddl.count("(A;") == 1 and f";;;{_user_sid()})" in sddl, sddl
+    assert "D:P" in sddl and sddl.count("(A;") == 1 and f";;;{_user_trustee()})" in sddl, sddl
 
 
 # ---------------------------------------------------------------------------

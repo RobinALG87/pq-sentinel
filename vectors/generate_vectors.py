@@ -3,10 +3,15 @@
 Uses fixed synthetic seeds (NEVER real keys!) so any future implementation
 (e.g., Rust or Go) can verify exact key IDs, wire framing, signature verification,
 and decryption interoperability.
+
+Key material is deterministic. Envelopes are not: KEM encapsulation and nonces are
+random, so each run writes different, equally valid envelopes. The committed
+`test_vectors_v1.json` is pinned; an existing file is only replaced with `--force`.
 """
 
 from __future__ import annotations
 
+import argparse
 import base64
 import hashlib
 import json
@@ -17,6 +22,7 @@ from cryptography.hazmat.primitives.asymmetric import ec, ed25519, mldsa, mlkem,
 from pqenv import (
     EncryptionKeyPair,
     EncryptionPublicKey,
+    PeerPolicy,
     SigningKeyPair,
     SigningPublicKey,
     SuiteId,
@@ -88,10 +94,22 @@ def _make_det_sign_key(suite_id: SuiteId) -> SigningKeyPair:
     return SigningKeyPair(suite=spec, seed_pq=seed_pq, sk_cl=sk_cl, public=pub)
 
 
+DEFAULT_OUTPUT = Path(__file__).resolve().parent / "test_vectors_v1.json"
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate synthetic pqenv v1 test vectors.")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="output JSON file")
+    parser.add_argument("--force", action="store_true", help="replace the output file if it exists")
+    args = parser.parse_args()
+    out_path: Path = args.output
+    if out_path.exists() and not args.force:
+        parser.error(f"{out_path} already exists; use --output for another file or --force to replace it")
+
     vectors = []
     plaintext = b"PQ Protocol Lab -- synthetic test vector v1"
     context = "pqenv/test-vector/v1"
+    policy = PeerPolicy.default(policy_id="pqenv-test-vector-v1")
 
     for sid in (
         SuiteId.HYBRID_MLKEM768_X25519_MLDSA65_ED25519,
@@ -100,8 +118,8 @@ def main() -> None:
     ):
         sk = _make_det_sign_key(sid)
         ek = _make_det_enc_key(sid)
-        env = seal_envelope(plaintext, sender=sk, recipient=ek.public, context=context)
-        pt, info = open_envelope(env, recipient=ek, sender=sk.public, expected_context=context)
+        env = seal_envelope(plaintext, sender=sk, recipient=ek.public, context=context, policy=policy)
+        pt, info = open_envelope(env, recipient=ek, sender=sk.public, expected_context=context, policy=policy)
         assert pt == plaintext
         vectors.append(
             {
@@ -118,7 +136,6 @@ def main() -> None:
             }
         )
 
-    out_path = Path(__file__).resolve().parent / "test_vectors_v1.json"
     out_path.write_text(
         json.dumps(
             {

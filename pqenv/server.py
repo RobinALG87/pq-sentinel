@@ -147,7 +147,7 @@ from .suites import SUITE_BY_ID, SuiteId, SuiteSpec, get_suite
 from .tls_probe import probe_tls_endpoint
 
 MAX_REQUEST_BODY_BYTES = 1_048_576  # 1 MiB
-SERVICE_VERSION = "0.3.0b1"
+SERVICE_VERSION = "0.3.0b2"
 
 # --- Admin authz --------------------------------------------------------------
 ADMIN_TOKEN_HEADER = "X-PQEnv-Admin-Token"

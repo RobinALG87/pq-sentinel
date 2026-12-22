@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pqenv"
-version = "0.3.0b1"  # PEP 440 beta; keep equal to pqenv.server.SERVICE_VERSION (checked by a test)
+version = "0.3.0b2"  # PEP 440 beta; keep equal to pqenv.server.SERVICE_VERSION (checked by a test)
 description = "PQ-Sentinel (pqenv): experimental post-quantum/hybrid envelope, posture scanner and admission workbench (beta, not externally audited)"
 readme = "README.md"
 license = "Apache-2.0"
@@ -32,7 +32,9 @@ Changelog = "https://github.com/RobinALG87/pq-sentinel/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
+    "cyclonedx-python-lib>=8.0",  # bundled CycloneDX 1.6 schema for the CBOM test
     "hypothesis>=6.0",
+    "jsonschema>=4.18",
     "mypy>=1.10",
     "pytest>=8.0",
     "ruff>=0.5",

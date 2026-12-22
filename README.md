@@ -1,6 +1,6 @@
 # PQ-Sentinel (`pqenv`)
 
-> **BETA - version 0.3.0b1. Not externally audited.**
+> **BETA - version 0.3.0b2. Not externally audited.**
 > PQ-Sentinel is experimental software. No independent cryptographic review has been
 > performed, and the formal models are symbolic and partly unfinished. Use it only with
 > **synthetic keys and synthetic data**. Do not use it to protect real secrets, production
@@ -40,15 +40,21 @@ operation, which is what this beta is for.
 ## Install
 
 Requirements: Python 3.12 or newer and `cryptography>=48.0.0` (installed automatically).
-Development and testing so far used Windows 11 with Python 3.12.10 and `cryptography`
-48.0.1 (bundled OpenSSL 4.0.1). Other platforms are expected to work but have not been
+The test suite passes on Windows 11 (Python 3.12, `cryptography` 48.0.1) and on Linux
+(Debian containers, Python 3.12, 3.13 and 3.14, `cryptography` 51.0.1). macOS has not been
 tested; see [Known limitations](#known-limitations).
 
-From a source checkout:
+From PyPI (`--pre` because only beta versions exist):
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    POSIX: source .venv/bin/activate
+python -m pip install --pre pqenv
+```
+
+From a source checkout:
+
+```bash
 python -m pip install .
 # with test and lint tools (pytest, hypothesis, mypy, ruff):
 python -m pip install ".[dev]"
@@ -63,7 +69,7 @@ equivalent.
 ## Quick start (CLI)
 
 The walkthrough below was run end to end in Git Bash on Windows 11 against an installed
-0.3.0b1 wheel, with freshly generated synthetic keys, on 2026-12-22 (every step exited 0;
+0.3.0b2 wheel, with freshly generated synthetic keys, on 2026-12-22 (every step exited 0;
 the round trip in step 3 produced identical plaintext). Run it in an empty scratch
 directory.
 
@@ -134,7 +140,7 @@ pqenv serve --host 127.0.0.1 --port 8443 --data-dir ./srv \
 ```
 
 Step 8 was checked by starting the daemon on a loopback port and requesting
-`/api/v1/health` (HTTP 200, reported version `0.3.0b1`). The other HTTP routes are
+`/api/v1/health` (HTTP 200, reported version `0.3.0b2`). The other HTTP routes are
 covered by the test suite, not by this walkthrough. Interactive passphrase and token
 prompts were not exercised (no terminal in the test runs).
 
@@ -146,7 +152,7 @@ unencrypted.
 
 ## Library usage
 
-This example was run against the installed 0.3.0b1 package:
+This example was run against the installed 0.3.0b2 package:
 
 ```python
 from pqenv import (
@@ -250,13 +256,15 @@ What backs each claim today:
 
 - **Composition argument:** standardized primitives combined as described in the specs;
   no computational security proof of the combiner or the composition exists.
-- **Local tests:** unit, adversarial and property-based tests on one Windows 11 machine.
+- **Local tests:** unit, adversarial and property-based tests on one Windows 11 machine
+  and in Linux containers on that machine.
 - **Symbolic models:** Tamarin models of parts of the protocol (next section).
 - **Not yet:** any independent review by people outside the project, or any audit.
 
 The web console and the `serve` banner say "NOT EXTERNALLY AUDITED". Scanner and
-TLS-probe results carry an `evidence_level` field (E0 or E1): E0 means a design claim without supporting evidence and E1 means a claim
-backed by a primary standard and/or local tests. Higher levels (independent review,
+TLS-probe results carry an `evidence_level` field (E0 or E1): E0 means a design claim
+without supporting evidence and E1 means a claim backed by a primary standard and/or
+local tests. Higher levels (independent review,
 verification tied to the implementation) are not claimed anywhere.
 
 The full threat model, per-claim evidence and the list of non-claims are in
@@ -289,9 +297,8 @@ The full threat model, per-claim evidence and the list of non-claims are in
 - **ECDSA-P384 (`0x0002`):** verification accepts high-S signatures for compatibility, so
   older envelopes have a byte-distinct valid twin (admission deduplicates on the header
   hash).
-- **Untested here:** POSIX file modes and FIFO handling, real symlink handling, real
-  message brokers and process crashes, multi-process SQLite contention, the console in a
-  real browser, Argon2id parameter adequacy. Passphrase rules are a heuristic.
+- **Untested here:** macOS, real message brokers and process crashes, multi-process
+  SQLite contention, the console in a real browser, Argon2id parameter adequacy. Passphrase rules are a heuristic.
 
 Open design questions are listed in [SPEC_V2.md](SPEC_V2.md) Section 14.
 
@@ -335,15 +342,17 @@ under `formal/logs/`.
 
 ```bash
 python -m pip install ".[dev]"
-python -m pytest -q
+python -m pytest -q --basetemp=.pytest_tmp
 python -m mypy --strict pqenv tests vectors
 python -m ruff check pqenv tests vectors
 ```
 
-On the development machine (Windows 11, 2026-12-22) the suite reported **819 passed,
-3 skipped**; `mypy --strict` and `ruff` reported no issues. The three skips are host
-limitations (two tests need the privilege to create symlinks, one is POSIX-only), so
-those code paths are untested here. Test vectors for both wire formats are in
+On 2026-12-22 the suite reported **821 passed, 4 skipped** both on Windows 11 and on Linux
+(Python 3.12, 3.13 and 3.14); `mypy --strict` and `ruff` reported no issues. The skips are
+platform-specific tests: Windows ACLs and exclusive port binding are covered only on
+Windows, POSIX file modes, FIFOs and symlinks only on Linux. `--basetemp` keeps the ACL
+test out of `%TEMP%`, where it can fail on Windows because of inherited permissions.
+[CI](.github/workflows/ci.yml) runs the same checks on every push and pull request. Test vectors for both wire formats are in
 [`vectors/`](vectors/).
 
 ---
