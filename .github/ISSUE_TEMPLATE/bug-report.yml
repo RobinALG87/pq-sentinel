@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible bug in pqenv CLI, library, daemon, or packaging
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version & Environment
+      placeholder: "e.g. pqenv 0.3.0b2, Python 3.12, Windows 11 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Use synthetic keys/data only. Never paste real secrets or private paths.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true

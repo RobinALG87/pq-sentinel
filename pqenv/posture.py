@@ -44,7 +44,6 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import (
     dh,
-    dsa,
     ec,
     ed448,
     ed25519,
@@ -52,6 +51,15 @@ from cryptography.hazmat.primitives.asymmetric import (
     x448,
     x25519,
 )
+
+# `dsa` was deprecated in cryptography 51.0.0; import tolerantly so future removals
+# do not break module loading.
+try:
+    from cryptography.hazmat.primitives.asymmetric import dsa as _dsa
+
+    _DSA_PUBLIC_KEY_TYPES: tuple[type[Any], ...] = (_dsa.DSAPublicKey,)
+except ImportError:
+    _DSA_PUBLIC_KEY_TYPES = ()
 
 from .envelope import inspect_envelope
 from .errors import EnvelopeFormatError
@@ -1101,7 +1109,7 @@ def _assess_classical_pubkey(
                     profile_rule=profile,
                 )
             )
-    elif isinstance(pub, dsa.DSAPublicKey):
+    elif _DSA_PUBLIC_KEY_TYPES and isinstance(pub, _DSA_PUBLIC_KEY_TYPES):
         alg = f"DSA-{pub.key_size}"
         assets.append(
             CryptoAsset(

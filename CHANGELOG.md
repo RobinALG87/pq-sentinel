@@ -3,6 +3,19 @@
 All notable changes to PQ-Sentinel (`pqenv`) are documented here. Versions follow
 [PEP 440](https://peps.python.org/pep-0440/).
 
+## 0.3.0b3 - 2026-12-22
+
+Maintenance and community-readiness release. No change to wire formats, on-disk formats,
+APIs or CLI. **Not externally audited.**
+
+- `README.md`: refined the top notice for clarity (also updates the PyPI project page).
+- Added `CONTRIBUTING.md` and GitHub issue templates (`design-or-proof-flaw`, `bug-report`,
+  and private vulnerability reporting link).
+- `pqenv/posture.py` and `pqenv/tls_probe.py`: import `cryptography`'s deprecated `dsa`
+  module tolerantly so future removals do not break module loading.
+- Updated GitHub Actions workflows to current major versions (`checkout@v7`,
+  `setup-python@v7`, `upload-artifact@v7`, `download-artifact@v8`).
+
 ## 0.3.0b2 - 2026-12-22
 
 Maintenance release. No change to wire formats, on-disk formats, APIs or CLI. **Not

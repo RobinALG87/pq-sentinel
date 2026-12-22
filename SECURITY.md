@@ -2,7 +2,7 @@
 
 ## Status
 
-PQ-Sentinel (`pqenv`) is **beta** software (0.3.0b2). It has **not been externally
+PQ-Sentinel (`pqenv`) is **beta** software (0.3.0b3). It has **not been externally
 audited**, and no independent cryptographic review has taken place. It is experimental
 and intended for synthetic keys and synthetic data only. Do not use it to protect real
 secrets, production keys or live traffic.
@@ -16,8 +16,9 @@ concrete impact beyond what is documented.
 
 | Version | Supported |
 |---|---|
-| 0.3.0b2 | Yes (current beta) |
-| 0.3.0b1 | No (upgrade to 0.3.0b2) |
+| 0.3.0b3 | Yes (current beta) |
+| 0.3.0b2 | No (upgrade to 0.3.0b3) |
+| 0.3.0b1 | No (upgrade to 0.3.0b3) |
 | Earlier versions | No (never published) |
 
 Security fixes are made on the latest beta only.

@@ -33,7 +33,16 @@ from typing import Any
 
 from cryptography import x509
 from cryptography.exceptions import UnsupportedAlgorithm
-from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed448, ed25519, rsa
+from cryptography.hazmat.primitives.asymmetric import ec, ed448, ed25519, rsa
+
+# `dsa` was deprecated in cryptography 51.0.0; import tolerantly so future removals
+# do not break module loading.
+try:
+    from cryptography.hazmat.primitives.asymmetric import dsa as _dsa
+
+    _DSA_PUBLIC_KEY_TYPES: tuple[type[Any], ...] = (_dsa.DSAPublicKey,)
+except ImportError:
+    _DSA_PUBLIC_KEY_TYPES = ()
 
 from .posture import SEVERITY_ORDER, _cipher_name_is_cbc_or_static_rsa, _openssl_cipher_meta, validate_profile
 
@@ -168,7 +177,7 @@ def _parse_leaf_certificate(der_bytes: bytes) -> TlsCertificateInfo:
     if isinstance(pub, rsa.RSAPublicKey):
         pub_type = "RSA"
         pub_bits = pub.key_size
-    elif isinstance(pub, dsa.DSAPublicKey):
+    elif _DSA_PUBLIC_KEY_TYPES and isinstance(pub, _DSA_PUBLIC_KEY_TYPES):
         pub_type = "DSA"
         pub_bits = pub.key_size
     elif isinstance(pub, ec.EllipticCurvePublicKey):
