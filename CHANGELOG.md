@@ -3,6 +3,29 @@
 All notable changes to PQ-Sentinel (`pqenv`) are documented here. Versions follow
 [PEP 440](https://peps.python.org/pep-0440/).
 
+## 0.3.0b4 - 2026-12-22
+
+Maintenance release. No change to wire formats, on-disk formats, APIs or CLI. **Not
+externally audited.**
+
+- Eliminated the `CryptographyDeprecationWarning: DSA is deprecated` stderr noise on
+  every CLI invocation by resolving `dsa.DSAPublicKey` lazily through a shared helper
+  (`pqenv.posture._dsa_public_key_types`), reused by `pqenv/tls_probe.py`. Added a
+  regression test asserting clean CLI `--help` stderr.
+- Added `macos-latest` (Python 3.12) to the GitHub Actions CI matrix alongside Ubuntu
+  (3.12, 3.13, 3.14) and Windows (3.12).
+- Formal models (`formal/`): closed 2 of the 5 previously `PENDING` Tamarin lemmas
+  (no protocol rules or security statements changed).
+  - `signed_policy_v2.spthy`: **11 of 11** lemmas verified in a single `--prove` run
+    (3 s), closing `L1a_pinned_admin_identity` via inductive helper
+    `helper_route_state_pins_admin`.
+  - `queue_outbox_v1.spthy`: **21 of 21** lemmas verified in a single `--prove` run
+    (75 s), closing `Q0f_superseded_payload_admitted_reachable` via `[heuristic=C]`.
+  - Three items remain honestly `PENDING`: `L2b_anti_surreptitious_forwarding`,
+    `L3_chunk_position_binding` (`pqenv_v2_hardened.spthy`), and
+    `nc15_no_final_flag_binding.spthy`. See `formal/PROOF_REPORT.md` for SHA-256s and
+    raw logs.
+
 ## 0.3.0b3 - 2026-12-22
 
 Maintenance and community-readiness release. No change to wire formats, on-disk formats,

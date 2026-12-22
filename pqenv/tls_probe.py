@@ -35,16 +35,13 @@ from cryptography import x509
 from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives.asymmetric import ec, ed448, ed25519, rsa
 
-# `dsa` was deprecated in cryptography 51.0.0; import tolerantly so future removals
-# do not break module loading.
-try:
-    from cryptography.hazmat.primitives.asymmetric import dsa as _dsa
-
-    _DSA_PUBLIC_KEY_TYPES: tuple[type[Any], ...] = (_dsa.DSAPublicKey,)
-except ImportError:
-    _DSA_PUBLIC_KEY_TYPES = ()
-
-from .posture import SEVERITY_ORDER, _cipher_name_is_cbc_or_static_rsa, _openssl_cipher_meta, validate_profile
+from .posture import (
+    SEVERITY_ORDER,
+    _cipher_name_is_cbc_or_static_rsa,
+    _dsa_public_key_types,
+    _openssl_cipher_meta,
+    validate_profile,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,9 +174,6 @@ def _parse_leaf_certificate(der_bytes: bytes) -> TlsCertificateInfo:
     if isinstance(pub, rsa.RSAPublicKey):
         pub_type = "RSA"
         pub_bits = pub.key_size
-    elif _DSA_PUBLIC_KEY_TYPES and isinstance(pub, _DSA_PUBLIC_KEY_TYPES):
-        pub_type = "DSA"
-        pub_bits = pub.key_size
     elif isinstance(pub, ec.EllipticCurvePublicKey):
         pub_type = "EC"
         pub_bits = pub.curve.key_size
@@ -190,6 +184,9 @@ def _parse_leaf_certificate(der_bytes: bytes) -> TlsCertificateInfo:
     elif isinstance(pub, ed448.Ed448PublicKey):
         pub_type = "Ed448"
         pub_bits = 448
+    elif (dsa_types := _dsa_public_key_types()) and isinstance(pub, dsa_types):
+        pub_type = "DSA"
+        pub_bits = pub.key_size
 
     try:
         sig_hash_obj = cert.signature_hash_algorithm

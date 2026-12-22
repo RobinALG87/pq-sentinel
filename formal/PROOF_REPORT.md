@@ -1,4 +1,4 @@
-Status: beta 0.3.0b1 · Symbolic Tamarin results, single run set, not independently reviewed · Date of runs: 2026-12-21
+Status: beta 0.3.0b1 · Symbolic Tamarin results, not independently reviewed · Date of runs: 2026-12-21, updated 2026-12-22
 
 # PQ-Sentinel / `pqenv` (PQ-Envelope): formal models and Tamarin results
 
@@ -49,11 +49,11 @@ The released files differ from them only in comments; see section 2.1.
 | `nc10_no_revocation_check.spthy` (new) | `b592c96d6d9f21a9fe154cef4bed633737f95bf6aee1ad01c296789ebc92dd15` | NC for L6/L7 |
 | `nc11_no_classical_sig_check.spthy` (new) | `7c3ec931ecffdba8b0ac97eef7957d2be9b20f2b7d72faa6cc7504af39da45ff` | NC for L10h |
 | `nc15_no_final_flag_binding.spthy` (new) | `47f435d64db4da6e01910d1082210569ac38778b5bac5a86a493a6ecccbb9d2e` | NC for L3 |
-| `signed_policy_v2.spthy` | `1144efac4987e35e3d3a37b7b9a17d25cc451b793f0a4b38780d9012532c1563` | signed policy v2 + store apply |
+| `signed_policy_v2.spthy` | `5370814e15b23d49139cd94466e76032a6d7c9ff1d1593f4d0abc8acd55836a5` | signed policy v2 + store apply (2026-12-22: added inductive `[reuse]` helper `helper_route_state_pins_admin` + `hide_lemma=helper_admin_sig_auth` on `L1a`; rules and security lemmas unchanged; supersedes `1144efac...` / released `abbbbaba...`) |
 | `nc5_attacker_admin.spthy` | `874c84d07f0a215a724707fa14dbee20e0b622e42acf74fd3f2cce146922e961` | NC for L1a |
 | `nc6_cross_route_replay.spthy` | `1ec2b344967821ce62dffd57f3602716f4b2a0336720fa442763a15ab7d6eb1f` | NC for L2 (double mutation, documented) |
 | `nc8_same_epoch.spthy` | `51db4482cbe99932668f47450f799b0bef58295b833109853de98e4a3529a6c3` | NC for L3_step |
-| `queue_outbox_v1.spthy` | `d144f316be3cc1e0f194698d4fc691a11d11900c6f5fb664a19beb32431fd6bd` | queue outbox/inbox/consumer |
+| `queue_outbox_v1.spthy` | `c6a4d24e9ae1b39a09b3874f27ce92d0c0fc8a0bdfad473c2721417beeb4b00c` | queue outbox/inbox/consumer (2026-12-22: added `[heuristic=C]` on `Q0f`; rules and all lemma statements unchanged; supersedes `d144f316...` / released `fdc26080...`) |
 | `nc7_no_confirm_fence.spthy` | `16bc6bcb478e8a90dc7ea503dae5db8c8ee08dee774e3e0f13e93e43f0fda0ab` | NC for Q1/Q6 |
 | `queue_outbox_v1_digest_reuse.spthy` (new) | `4816f059a16275c2b414e5de7efaf2d04fbf72d4e3299ec8877b9759b0ee1fb4` | digest-reuse variant; generated from an EARLIER queue revision (`28bc95c5...`), stale, not run |
 | `pqenv_v1.spthy` | `28cfe964cbafb3eb898870078b42e78258c051aa64df33f806cea0bd1fdc21da` | baseline, unchanged, not re-run |
@@ -76,11 +76,11 @@ stay tied to the sha256 they were produced on.
 - `nc10_no_revocation_check.spthy`: released sha256 `bac0fed072e9f5c920937079223570a097b9dea851970d82ecfd258594b20c4a`. This file differs from the proved file (`b592c96d...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
 - `nc11_no_classical_sig_check.spthy`: released sha256 `16d045093664d6f15d944fba4741eb1c974503cb03fd2dc4cb69608ff5f816cb`. This file differs from the proved file (`7c3ec931...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
 - `nc15_no_final_flag_binding.spthy`: released sha256 `c0faa72d6c7cbdcebfb7318f9506c09ff91d59f61a188272fdf349ae31249a8a`. This file differs from the run file (`47f435d6...`, result PENDING) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
-- `signed_policy_v2.spthy`: released sha256 `abbbbabae0cd6c4b79d77f312e8d23615b227a7bd81697bb5d9c1aca724d996f`. This file differs from the proved file (`1144efac...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
+- `signed_policy_v2.spthy`: updated on 2026-12-22 to sha256 `5370814e15b23d49139cd94466e76032a6d7c9ff1d1593f4d0abc8acd55836a5` (added `[reuse, use_induction, hide_lemma=helper_admin_sig_auth]` helper `helper_route_state_pins_admin` and `[hide_lemma=helper_admin_sig_auth]` on `L1a_pinned_admin_identity`; all 11 lemmas re-proved in one `--prove` run on this exact sha256, section 3.4; previously `abbbbabae0cd6c4b79d77f312e8d23615b227a7bd81697bb5d9c1aca724d996f` comment-equivalent to `1144efac...`).
 - `nc5_attacker_admin.spthy`: released sha256 `240fc98e252fd7a02de10782c816812c12e11d4481181b3a9b8057bcd2cfde1a`. This file differs from the proved file (`874c84d0...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
 - `nc6_cross_route_replay.spthy`: released sha256 `7ede958f9a753202ff72dee3bb41214b416370ca88755adb72e45f05edc0820f`. This file differs from the proved file (`1ec2b344...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
 - `nc8_same_epoch.spthy`: released sha256 `ae2c0e411fc0b9e6c0d58bf4d6742e2e9500c2ca9e49c00879b90c6b1b2d7c32`. This file differs from the proved file (`51db4482...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
-- `queue_outbox_v1.spthy`: released sha256 `fdc260803c256133ff9daad5ae153191b750b2a393dd5c8c046929f84bfd60a1`. This file differs from the proved file (`d144f316...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
+- `queue_outbox_v1.spthy`: updated on 2026-12-22 to sha256 `c6a4d24e9ae1b39a09b3874f27ce92d0c0fc8a0bdfad473c2721417beeb4b00c` (added `[heuristic=C]` attribute on `Q0f_superseded_payload_admitted_reachable`; all 21 lemmas re-proved in one `--prove` run on this exact sha256, section 3.5; previously `fdc260803c256133ff9daad5ae153191b750b2a393dd5c8c046929f84bfd60a1` comment-equivalent to `d144f316...`).
 - `nc7_no_confirm_fence.spthy`: released sha256 `d2cf1af0d475fb77775f1b5a4d7c46a4504c1cf03ab29386d0c67750787aae65`. This file differs from the proved file (`16bc6bcb...`) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
 - `queue_outbox_v1_digest_reuse.spthy`: released sha256 `e01c837b23e00f27a4e409f1d079e7c220727dbd3018183715b95ba5b85c482b`. This file differs from the listed file (`4816f059...`, stale, not run) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
 - `pqenv_v1.spthy`: released sha256 `f9788ac56fd0b4bf14242def7698b8bffc184e388577960a2bfbf2df478d9a9d`. This file differs from the listed file (`28cfe964...`, not re-run) only in comments; comment-stripped token streams are identical and Tamarin parses both to the same theory (check log: `formal/logs/scrub_equivalence.log`).
@@ -183,47 +183,83 @@ analyzed: /work/nc9_no_chunk_count.spthy
 
 Because NC15 is PENDING and L3 positive is PENDING, the is_final / truncation binding (L3) has **no** machine-checked result yet.
 
-### 3.4 `signed_policy_v2.spthy` (sha256 `1144efac...`) and NC5/NC6/NC8, per-lemma runs
+### 3.4 `signed_policy_v2.spthy` (sha256 `5370814e...`) and NC5/NC6/NC8
 
-From logs `formal/logs/policy__<model>__<lemma>.log`. 9 of 10 verified, 1 PENDING. All three `[reuse]` helpers and L1b are verified.
+On 2026-12-22, a minimal inductive `[reuse]` helper (`helper_route_state_pins_admin [reuse, use_induction, hide_lemma=helper_admin_sig_auth]`) and `[hide_lemma=helper_admin_sig_auth]` on `L1a_pinned_admin_identity` were added without changing any protocol rule or security statement. All **11 of 11** lemmas were verified in a single `--prove` (ALL) run with 0 warnings:
 
-| Lemma | Kind | Result | Wall-clock |
+Log `formal/logs/policy__signed_policy_v2__ALL_2026-12-22.log`, start `2026-12-22T12:17:52Z`, end `2026-12-22T12:17:55Z`, wall-clock **3 s**, `EXIT_CODE=0`:
+Command: `docker run --rm --name tam_b4_sp_all2 -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" --cpus=4 infsec/tamarin-prover:latest +RTS -N4 -RTS --prove /work/signed_policy_v2.spthy`
+
+```text
+summary of summaries:
+
+analyzed: /work/signed_policy_v2.spthy
+
+  helper_admin_sk_pq_secrecy (all-traces): verified (4 steps)
+  helper_admin_sk_cl_secrecy (all-traces): verified (4 steps)
+  helper_admin_sig_auth (all-traces): verified (11 steps)
+  helper_route_state_pins_admin (all-traces): verified (31 steps)
+  L0a_reachable (exists-trace): verified (11 steps)
+  L0b_two_updates_reachable (exists-trace): verified (19 steps)
+  L1a_pinned_admin_identity (all-traces): verified (2 steps)
+  L1b_policy_content_authentic (all-traces): verified (5 steps)
+  L2_route_binding (all-traces): verified (12 steps)
+  L3_step_epoch_strictly_increasing (all-traces): verified (2 steps)
+  L4_policy_id_continuity (all-traces): verified (11 steps)
+```
+
+Negative controls (from 2026-12-21 per-lemma logs `formal/logs/policy__<model>__<lemma>.log`; rules unchanged):
+
+| Model / Lemma | Kind | Result | Wall-clock |
 |---|---|---|---|
-| helper_admin_sk_pq_secrecy | AT | verified (4 steps) | 5 s |
-| helper_admin_sk_cl_secrecy | AT | verified (4 steps) | 2 s |
-| helper_admin_sig_auth | AT | verified (11 steps) | 5 s |
-| L0a_reachable | ET | verified (11 steps) | 4 s |
-| L0b_two_updates_reachable | ET | verified (18 steps) | 7 s |
-| L1a_pinned_admin_identity | AT | **PENDING**: not completed in 485 s (attempt 1, `formal/logs/policy__signed_policy_v2__L1a_pinned_admin_identity__attempt1_cap480s.log`) or 1633 s (stopped at 22:55:06Z, `formal/logs/policy__signed_policy_v2__L1a_pinned_admin_identity.log`) | - |
-| L1b_policy_content_authentic | AT | verified (5 steps) | 4 s |
-| L2_route_binding | AT | verified (11 steps) | 2 s |
-| L3_step_epoch_strictly_increasing | AT | verified (2 steps). This is a **step property that restates the restriction `Epoch_Strictly_Greater`**: global epoch monotonicity is NOT proved. | 4 s |
-| L4_policy_id_continuity | AT | verified (10 steps) | 5 s |
+| `L3_step_epoch_strictly_increasing` note | AT | verified (2 steps). This is a **step property that restates the restriction `Epoch_Strictly_Greater`**: global epoch monotonicity is NOT proved. | (in 3 s ALL run) |
 | nc5_attacker_admin: L1a | AT | falsified - found trace (7 steps), as intended | 4 s |
 | nc6_cross_route_replay: L2_route_binding | AT | falsified - found trace (7 steps), as intended (double mutation) | 5 s |
 | nc8_same_epoch: L3_step_epoch_strictly_increasing | AT | falsified - found trace (7 steps), as intended | 4 s |
 
-Note: NC5 falsifies L1a while the positive L1a is PENDING, so the NC shows only that the guard matters if L1a holds.
+`L1a_pinned_admin_identity` is now closed on both sides: verified (2 steps) on `signed_policy_v2.spthy` (sha256 `5370814e...`) and falsified (7 steps) on `nc5_attacker_admin.spthy`.
 
-### 3.5 `queue_outbox_v1.spthy` (sha256 `d144f316...`) and NC7, per-lemma runs
+### 3.5 `queue_outbox_v1.spthy` (sha256 `c6a4d24e...`) and NC7
 
-From logs `formal/logs/queue_v2__<lemma>.log` and `formal/logs/nc7_v2__<lemma>.log` (the model
-follows `pqenv/queue_sim.py` sha256 `337C1ACD...`: fence read, inbox commit in a separate DB,
-re-read, confirm). 5 of 5 safety lemmas verified; 15 of 16 exists-trace lemmas verified, 1 PENDING.
+On 2026-12-22, the per-lemma search heuristic `[heuristic=C]` was added to `Q0f_superseded_payload_admitted_reachable` (no protocol rules and no lemma statements changed). All **21 of 21** lemmas (5 of 5 safety lemmas and 16 of 16 exists-trace lemmas) were verified in a single `--prove` (ALL) run with 0 warnings (the standalone `Q0f` check also completed in 14 s, `formal/logs/queue_v2__Q0f_superseded_payload_admitted_reachable__2026-12-22.log`):
 
-| Lemma | Result | Wall-clock |
-|---|---|---|
-| Q1_confirm_requires_publish | verified (28 steps) | 3 s |
-| Q2_no_confirm_after_supersede | verified (654 steps) | 12 s |
-| Q5_admitted_digest_was_published (restated Q5) | verified (14 steps) | 3 s |
-| Q5b_superseded_admission_never_confirmed | verified (646 steps) | 11 s |
-| Q6_consumer_confirms_only_inbox_digests | verified (6 steps); its replay branch follows from restriction `Inbox_Lookup` | 3 s |
-| Q0a, Q0b, Q0c, Q0d, Q0e, Q0f2, Q0g, Q0h, Q0i, Q0j, Q0k, Q0l, Q0m, Q0n, Q0o (exists-trace) | each verified (13, 16, 20, 16, 15, 14, 15, 18, 12, 9, 13, 11, 2, 7, 6 steps) | 3-51 s |
-| Q0f_superseded_payload_admitted_reachable | **PENDING**: not completed in 908 s (`formal/logs/queue_v2__Q0f_superseded_payload_admitted_reachable.log`) | - |
-| nc7: Q1_confirm_requires_publish | falsified - found trace (4 steps), as intended | 3 s |
-| nc7: Q6_consumer_confirms_only_inbox_digests | falsified - found trace (16 steps), as intended | 16 s |
+Log `formal/logs/queue_v2__ALL_2026-12-22.log`, start `2026-12-22T12:26:51Z`, end `2026-12-22T12:28:06Z`, wall-clock **75 s**, `EXIT_CODE=0`:
+Command: `docker run --rm --name tam_b4_q_all -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" --cpus=4 infsec/tamarin-prover:latest +RTS -N4 -RTS --prove /work/queue_outbox_v1.spthy`
 
-The old claim "stale frame never admitted" is **not** made: Q0f2 shows a superseded payload can be admitted (labelled ADMITTED_UNRESOLVED); Q5b says it is never confirmed. Logs from an earlier queue revision (sha256 `28bc95c5...` / `89186fea...`) are superseded and are not included in `formal/logs/`.
+```text
+summary of summaries:
+
+analyzed: /work/queue_outbox_v1.spthy
+
+  Q0a_reachable (exists-trace): verified (13 steps)
+  Q0b_reissue_then_confirm_reachable (exists-trace): verified (16 steps)
+  Q0c_replay_path_confirms_reachable (exists-trace): verified (20 steps)
+  Q0d_ack_duplicate_unresolved_reachable (exists-trace): verified (16 steps)
+  Q0e_ack_stale_in_inbox_reachable (exists-trace): verified (15 steps)
+  Q0f_superseded_payload_admitted_reachable (exists-trace): verified (31 steps)
+  Q0f2_superseded_admitted_minimal_reachable (exists-trace): verified (14 steps)
+  Q0g_two_digests_of_one_msg_admitted_reachable (exists-trace): verified (15 steps)
+  Q0h_duplicate_safe_reachable (exists-trace): verified (18 steps)
+  Q0i_replay_duplicate_unresolved_reachable (exists-trace): verified (12 steps)
+  Q0j_admit_idempotent_reachable (exists-trace): verified (9 steps)
+  Q0k_confirm_failed_reachable (exists-trace): verified (13 steps)
+  Q0l_rejected_stale_reachable (exists-trace): verified (11 steps)
+  Q0m_rejected_unknown_reachable (exists-trace): verified (2 steps)
+  Q0n_mark_unresolved_from_pending_reachable (exists-trace): verified (7 steps)
+  Q0o_operator_confirm_reachable (exists-trace): verified (6 steps)
+  Q1_confirm_requires_publish (all-traces): verified (28 steps)
+  Q2_no_confirm_after_supersede (all-traces): verified (654 steps)
+  Q5_admitted_digest_was_published (all-traces): verified (14 steps)
+  Q5b_superseded_admission_never_confirmed (all-traces): verified (646 steps)
+  Q6_consumer_confirms_only_inbox_digests (all-traces): verified (6 steps)
+```
+
+Negative control NC7 (from 2026-12-21 per-lemma logs `formal/logs/nc7_v2__<lemma>.log`; rules unchanged):
+- `nc7: Q1_confirm_requires_publish`: `falsified - found trace (4 steps)`, as intended (3 s)
+- `nc7: Q6_consumer_confirms_only_inbox_digests`: `falsified - found trace (16 steps)`, as intended (16 s)
+- Note on `Q6_consumer_confirms_only_inbox_digests`: its replay branch follows from restriction `Inbox_Lookup`.
+
+The old claim "stale frame never admitted" is **not** made: both `Q0f` (31 steps) and the minimal `Q0f2` (14 steps) show a superseded payload can be admitted (labelled ADMITTED_UNRESOLVED); `Q5b` (646 steps) says it is never confirmed. Logs from an earlier queue revision (sha256 `28bc95c5...` / `89186fea...`) are superseded and are not included in `formal/logs/`.
 
 ### 3.6 Not re-run for this release
 
@@ -241,22 +277,16 @@ Commands (PowerShell or Git Bash; give each container its own `--name`; `<formal
 host path of this directory):
 `docker run --rm --name <container-name> -e LC_ALL=C.UTF-8 -v "<formal-dir>:/work:ro" --cpus=4 infsec/tamarin-prover:latest +RTS -N4 -RTS --prove=<lemma> /work/<file>.spthy`
 
-1. `pqenv_v2_hardened.spthy` `--prove=L3_chunk_position_binding` and `--prove=L2b_anti_surreptitious_forwarding`. Each failed in about 11 and 8 minutes; give them 1 hour or more, or add helper lemmas. Any change outside comments invalidates the section 3.1 and 3.3 runs; a comment-only change alters the sha256 and needs the section 2.1 equivalence check.
-2. `nc15_no_final_flag_binding.spthy` `--prove` (ALL): did not finish in 48 or 25 minutes. Try a longer run, or a `[reuse]` helper that fixes the chunk-key origin.
-3. `signed_policy_v2.spthy` `--prove=L1a_pinned_admin_identity` (PENDING after 1633 s).
-4. `queue_outbox_v1.spthy` `--prove=Q0f_superseded_payload_admitted_reachable` (PENDING after 908 s; the minimal Q0f2 is verified).
-5. Regenerate `queue_outbox_v1_digest_reuse.spthy` from the current queue model and run Q1/Q5/Q6 (digest-reuse scenario).
-6. Re-run the baseline files (`pqenv_v1`, `pqenv_v2`, `nc1`..`nc4`) into this log set.
-7. Partial-deconstruction probe for the policy and queue models.
-8. Known modelling gaps not addressed here: a weak-binding KEM model; the v1-to-v2 policy lift (no v1 signing rule is modelled); cross-protocol key use between PQEV1, PQEV2 and policy signing; a PQEV1 admission model; revocation, archive mode and required_context in the v1 model.
+1. `pqenv_v2_hardened.spthy` `--prove=L3_chunk_position_binding` and `--prove=L2b_anti_surreptitious_forwarding` (still PENDING). Each stalled in default heuristics because Tamarin solves `!KU(sign_pq(...))`, `!KU(sign_cl(...))`, and secondary chunk ciphertexts before discharging the disjunction produced by `L1_hybrid_confidentiality` / `helper_aead_binds_*`. Any change outside comments invalidates the section 3.1 and 3.3 runs; a comment-only change alters the sha256 and needs the section 2.1 equivalence check.
+2. `nc15_no_final_flag_binding.spthy` `--prove` (ALL, still PENDING): did not finish in 48 or 25 minutes; Tamarin enters the `Sender_Seal_Stream_1` + `Recipient_Open_Stream_2` branch before reaching the `Sender_Seal_Stream_2` + `Recipient_Open_Stream_1` truncation counterexample.
+3. Regenerate `queue_outbox_v1_digest_reuse.spthy` from the current queue model and run Q1/Q5/Q6 (digest-reuse scenario).
+4. Re-run the baseline files (`pqenv_v1`, `pqenv_v2`, `nc1`..`nc4`) into this log set.
+5. Partial-deconstruction probe for the policy and queue models.
+6. Known modelling gaps not addressed here: a weak-binding KEM model; the v1-to-v2 policy lift (no v1 signing rule is modelled); cross-protocol key use between PQEV1, PQEV2 and policy signing; a PQEV1 admission model; revocation, archive mode and required_context in the v1 model.
 
 ## 6. Log set
 
-`formal/logs/` holds 74 raw run logs: every log cited above, including the stopped and timed-out
-runs behind each PENDING entry, the partial-deconstruction probes (`*.pdcheck.log`) and the
-queue/NC7 wellformedness runs. Superseded runs and runs on earlier model revisions are not
-included. It also holds `scrub_equivalence.log`, the comment-only equivalence check of section 2.1
-(written after the runs; not a proof run).
+`formal/logs/` holds 77 raw run logs plus `scrub_equivalence.log` (78 files total): the 74 raw run logs from 2026-12-21 (including the stopped and timed-out runs behind each PENDING entry, the partial-deconstruction probes `*.pdcheck.log`, and the queue/NC7 wellformedness runs) plus 3 new raw run logs from 2026-12-22 (`policy__signed_policy_v2__ALL_2026-12-22.log`, `queue_v2__Q0f_superseded_payload_admitted_reachable__2026-12-22.log`, and `queue_v2__ALL_2026-12-22.log`). Superseded runs from earlier model drafts are not included. `scrub_equivalence.log` is the comment-only equivalence check of section 2.1 (written after the 2026-12-21 runs; not a proof run).
 
 The 74 run logs were edited after the runs in exactly these ways, and in no other:
 

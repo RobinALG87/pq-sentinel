@@ -33,7 +33,9 @@ import re
 import ssl
 import stat
 import struct
+import threading
 import uuid
+import warnings
 from importlib import metadata as importlib_metadata
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -52,20 +54,39 @@ from cryptography.hazmat.primitives.asymmetric import (
     x25519,
 )
 
-# `dsa` was deprecated in cryptography 51.0.0; import tolerantly so future removals
-# do not break module loading.
-try:
-    from cryptography.hazmat.primitives.asymmetric import dsa as _dsa
-
-    _DSA_PUBLIC_KEY_TYPES: tuple[type[Any], ...] = (_dsa.DSAPublicKey,)
-except ImportError:
-    _DSA_PUBLIC_KEY_TYPES = ()
-
 from .envelope import inspect_envelope
 from .errors import EnvelopeFormatError
 from .keys import KEY_FORMAT_VERSION
 from .policy import POLICY_FORMAT_VERSION
 from .suites import SUITE_BY_ID, SuiteSpec
+
+
+# `dsa` was deprecated in cryptography 51.0.0; resolve lazily and thread-safely
+# under a module lock so normal CLI invocations emit no deprecation noise and
+# future removals degrade cleanly without global warning-filter races.
+_DSA_TYPES_LOCK = threading.Lock()
+_DSA_TYPES_CACHE: tuple[type[Any], ...] | None = None
+
+
+def _dsa_public_key_types() -> tuple[type[Any], ...]:
+    global _DSA_TYPES_CACHE
+    cached = _DSA_TYPES_CACHE
+    if cached is not None:
+        return cached
+    with _DSA_TYPES_LOCK:
+        if _DSA_TYPES_CACHE is not None:
+            return _DSA_TYPES_CACHE
+        try:
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", category=UserWarning, module=r"cryptography\.")
+                warnings.filterwarnings("ignore", category=DeprecationWarning, module=r"cryptography\.")
+                from cryptography.hazmat.primitives.asymmetric import dsa as _dsa
+
+                resolved: tuple[type[Any], ...] = (_dsa.DSAPublicKey,)
+        except (ImportError, AttributeError):
+            resolved = ()
+        _DSA_TYPES_CACHE = resolved
+        return resolved
 
 SUPPORTED_PROFILES: frozenset[str] = frozenset(
     {"nsa-pp-26-4956", "cnsa-2.0", "eu-nis2", "ncsc-uk"}
@@ -1109,34 +1130,6 @@ def _assess_classical_pubkey(
                     profile_rule=profile,
                 )
             )
-    elif _DSA_PUBLIC_KEY_TYPES and isinstance(pub, _DSA_PUBLIC_KEY_TYPES):
-        alg = f"DSA-{pub.key_size}"
-        assets.append(
-            CryptoAsset(
-                bom_ref=_make_bom_ref("key-dsa", location, alg, idx),
-                name=alg,
-                asset_type="algorithm",
-                algorithm=alg,
-                location=location,
-                primitive="signature",
-                parameter_set=str(pub.key_size),
-                nist_quantum_security_level=0,
-                quantum_safe=False,
-            )
-        )
-        findings.append(
-            PostureFinding(
-                finding_id="CRYPTO-DSA-DEPRECATED",
-                severity="CRITICAL",
-                category=category,
-                file_path=location,
-                title=f"Deprecated {alg} key in {source_desc}",
-                detail="DSA is explicitly disallowed by NSA PP-26-4956 and FIPS 186-5.",
-                recommendation="Decommission DSA and replace with ML-DSA or hybrid ML-DSA+P-384.",
-                algorithm=alg,
-                profile_rule=profile,
-            )
-        )
     elif isinstance(pub, ec.EllipticCurvePublicKey):
         curve = pub.curve.name
         bits = pub.curve.key_size
@@ -1272,6 +1265,34 @@ def _assess_classical_pubkey(
                 title=f"Finite-field DH key in {source_desc}",
                 detail="Classical DH groups are flagged under NSA PP-26-4956 and lack PQ resistance.",
                 recommendation="Replace DH with ML-KEM or X25519MLKEM768.",
+                algorithm=alg,
+                profile_rule=profile,
+            )
+        )
+    elif (dsa_types := _dsa_public_key_types()) and isinstance(pub, dsa_types):
+        alg = f"DSA-{pub.key_size}"
+        assets.append(
+            CryptoAsset(
+                bom_ref=_make_bom_ref("key-dsa", location, alg, idx),
+                name=alg,
+                asset_type="algorithm",
+                algorithm=alg,
+                location=location,
+                primitive="signature",
+                parameter_set=str(pub.key_size),
+                nist_quantum_security_level=0,
+                quantum_safe=False,
+            )
+        )
+        findings.append(
+            PostureFinding(
+                finding_id="CRYPTO-DSA-DEPRECATED",
+                severity="CRITICAL",
+                category=category,
+                file_path=location,
+                title=f"Deprecated {alg} key in {source_desc}",
+                detail="DSA is explicitly disallowed by NSA PP-26-4956 and FIPS 186-5.",
+                recommendation="Decommission DSA and replace with ML-DSA or hybrid ML-DSA+P-384.",
                 algorithm=alg,
                 profile_rule=profile,
             )

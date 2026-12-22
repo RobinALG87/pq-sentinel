@@ -1267,18 +1267,85 @@ def test_weak_cipher_per_distinct_token_reporting_bounded(tmp_path: Path) -> Non
 
 
 def test_dsa_import_fallback_tolerates_missing_module(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """When cryptography omits deprecated `dsa`, posture and tls_probe degrade cleanly."""
+    """When cryptography omits deprecated `dsa`, the real helper returns () and EC still works."""
+    import sys
+    from cryptography.hazmat.primitives import asymmetric as asym_mod
+
     key = ec.generate_private_key(ec.SECP384R1())
     cert_pem, _ = _self_signed_cert_pem(key)
     cert_file = tmp_path / "cert.pem"
     cert_file.write_bytes(cert_pem)
 
-    monkeypatch.setattr(posture, "_DSA_PUBLIC_KEY_TYPES", ())
-    monkeypatch.setattr(tp, "_DSA_PUBLIC_KEY_TYPES", ())
+    monkeypatch.setattr(posture, "_DSA_TYPES_CACHE", None)
+    monkeypatch.setitem(sys.modules, "cryptography.hazmat.primitives.asymmetric.dsa", None)
+    monkeypatch.delattr(asym_mod, "dsa", raising=False)
+    assert posture._dsa_public_key_types() == ()
 
     report = scan_path(cert_file)
     assert report.scanned_files == 1
+    assert any("EC" in a.algorithm for a in report.assets)
 
     cert_der = x509.load_pem_x509_certificate(cert_pem).public_bytes(serialization.Encoding.DER)
     info = tp._parse_leaf_certificate(cert_der)
     assert info.public_key_type == "EC"
+
+
+def test_dsa_positive_detection_when_available(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """When cryptography exposes `dsa`, posture flags CRYPTO-DSA-DEPRECATED and tls_probe labels DSA."""
+    import warnings
+
+    monkeypatch.setattr(posture, "_DSA_TYPES_CACHE", None)
+    try:
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", category=UserWarning, module=r"cryptography\.")
+            from cryptography.hazmat.primitives.asymmetric import dsa as _dsa
+    except ImportError:
+        pytest.skip("dsa module removed in this cryptography version")
+
+    dsa_types = posture._dsa_public_key_types()
+    assert dsa_types == (_dsa.DSAPublicKey,)
+
+    dsa_key = _dsa.generate_private_key(key_size=2048)
+    dsa_pub_file = tmp_path / "dsa_pub.pem"
+    dsa_pub_file.write_bytes(
+        dsa_key.public_key().public_bytes(
+            serialization.Encoding.PEM,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+    )
+    report = scan_path(dsa_pub_file)
+    assert any(f.finding_id == "CRYPTO-DSA-DEPRECATED" for f in report.findings)
+
+    now = datetime.datetime.now(datetime.UTC)
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "dsa.local")])
+    ca_key = ec.generate_private_key(ec.SECP256R1())
+    dsa_cert = (
+        x509.CertificateBuilder()
+        .subject_name(name)
+        .issuer_name(name)
+        .public_key(dsa_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(now - datetime.timedelta(days=1))
+        .not_valid_after(now + datetime.timedelta(days=30))
+        .sign(ca_key, hashes.SHA256())
+    )
+    info = tp._parse_leaf_certificate(dsa_cert.public_bytes(serialization.Encoding.DER))
+    assert info.public_key_type == "DSA"
+    assert info.public_key_bits == 2048
+
+
+def test_cli_help_emits_no_dsa_deprecation_warning() -> None:
+    """Importing pqenv CLI must not emit cryptography's DSA deprecation warning on stderr."""
+    import subprocess
+    import sys
+
+    proc = subprocess.run(
+        [sys.executable, "-m", "pqenv", "--help"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert proc.returncode == 0
+    assert "DSA is deprecated" not in proc.stderr
+    assert "CryptographyDeprecationWarning" not in proc.stderr
