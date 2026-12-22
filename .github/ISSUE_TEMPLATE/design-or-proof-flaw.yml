@@ -1,0 +1,39 @@
+name: Design or proof flaw
+description: Report a protocol composition question, spec ambiguity, or Tamarin modelling/proof issue
+labels: ["review", "formal-verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For exploitable vulnerabilities, please use [private vulnerability reporting](https://github.com/RobinALG87/pq-sentinel/security/advisories/new) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Envelope / Wire format (PQEV1 / PQEV2)
+        - Keystore / Secret hygiene
+        - Policy / Admission / Audit
+        - Queue simulator / Cutover semantics
+        - Posture scanner / TLS probe
+        - Tamarin formal model / Proof report
+        - Specification (SPEC.md / SPEC_V2.md)
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary & Question
+      description: Describe the flaw, ambiguity, counterexample or non-termination clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimal Reproducer / References
+      description: Exact file/line references, test snippet, or reduced `.spthy` model if applicable.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Proposed Direction (optional)
+      description: Suggested fix, helper lemma, or trade-off analysis.

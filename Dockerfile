@@ -1,4 +1,4 @@
-# PQ-Sentinel (pqenv) 0.3.0b2 - beta, not externally audited.
+# PQ-Sentinel (pqenv) 0.3.0b3 - beta, not externally audited.
 # Base image is tag-pinned, not digest-pinned.
 FROM python:3.12-slim
 

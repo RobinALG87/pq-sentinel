@@ -1,6 +1,6 @@
 # PQ-Envelope (`pqenv` v1): Authenticated Post-Quantum/Hybrid Envelope Specification
 
-> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b2. Experimental; **not
+> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b3. Experimental; **not
 > externally audited**. Use synthetic keys and synthetic data only; not for production
 > keys or real traffic.
 >

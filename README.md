@@ -1,13 +1,13 @@
 # PQ-Sentinel (`pqenv`)
 
-> **BETA - version 0.3.0b2. Not externally audited.**
+> **BETA - version 0.3.0b3. Not externally audited.**
 > PQ-Sentinel is experimental software. No independent cryptographic review has been
 > performed, and the formal models are symbolic and partly unfinished. Use it only with
 > **synthetic keys and synthetic data**. Do not use it to protect real secrets, production
 > keys or live traffic. Report security problems as described in [SECURITY.md](SECURITY.md).
 >
-> Most of the code, tests, formal models and documentation were written by AI agents under
-> human direction. No independent human expert has reviewed them.
+> Built with AI-assisted development and review under human direction; not independently
+> audited or externally benchmarked.
 
 PQ-Sentinel is a Python workbench for experimenting with post-quantum and hybrid
 (post-quantum + classical) protection of asynchronous data. The `pqenv` package provides

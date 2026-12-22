@@ -1264,3 +1264,21 @@ def test_weak_cipher_per_distinct_token_reporting_bounded(tmp_path: Path) -> Non
     ctl.write_bytes(b"# ssl_ciphers RC4:MD5:NULL;\nssl_protocols TLSv1.3;\n")
     report_c = scan_path(ctl)
     assert not any(f.finding_id == "CFG-WEAK-CIPHER" for f in report_c.findings)
+
+
+def test_dsa_import_fallback_tolerates_missing_module(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """When cryptography omits deprecated `dsa`, posture and tls_probe degrade cleanly."""
+    key = ec.generate_private_key(ec.SECP384R1())
+    cert_pem, _ = _self_signed_cert_pem(key)
+    cert_file = tmp_path / "cert.pem"
+    cert_file.write_bytes(cert_pem)
+
+    monkeypatch.setattr(posture, "_DSA_PUBLIC_KEY_TYPES", ())
+    monkeypatch.setattr(tp, "_DSA_PUBLIC_KEY_TYPES", ())
+
+    report = scan_path(cert_file)
+    assert report.scanned_files == 1
+
+    cert_der = x509.load_pem_x509_certificate(cert_pem).public_bytes(serialization.Encoding.DER)
+    info = tp._parse_leaf_certificate(cert_der)
+    assert info.public_key_type == "EC"

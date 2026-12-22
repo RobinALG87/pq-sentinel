@@ -1,6 +1,6 @@
 # PQ-Sentinel (`pqenv` v2): Architecture and Protocol Specification
 
-> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b2. Experimental; **not
+> **Status:** beta specification for PQ-Sentinel `pqenv` 0.3.0b3. Experimental; **not
 > externally audited**. Use synthetic keys and synthetic data only. No claim of
 > "unhackable" or "quantum-proof" security is made; each control below states its threat
 > model, objective, assumptions and evidence.
